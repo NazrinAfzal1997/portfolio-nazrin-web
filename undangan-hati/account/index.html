@@ -518,7 +518,7 @@ body.lang-loading .card button,body.lang-loading .back{opacity:.4}
         <div class="card-body center" data-view="already" hidden>
           <div class="big-ico" aria-hidden="true">👋</div>
           <div class="head"><h1 data-i18n="in.title"></h1><p id="alreadyText"></p></div>
-          <a class="btn btn-primary" href="../" style="margin-top:22px"><span data-i18n="in.home"></span><svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-primary" href="../dashboard/" id="alreadyGo" style="margin-top:22px"><span data-i18n="in.home"></span><svg class="icon"><use href="#i-arrow"/></svg></a>
           <button class="ghost-btn" type="button" id="logoutBtn" data-i18n="in.logout"></button>
         </div>
       </div>
@@ -579,7 +579,7 @@ const I18N = {
     "rp.expT": "Pautan telah tamat tempoh", "rp.expS": "Pautan tetapan semula hanya sah selama 30 minit dan boleh digunakan sekali sahaja. Minta pautan baharu di bawah.",
     "rp.again": "Minta Pautan Baharu",
     "demo.label": "Demo sahaja", "demo.open": "📧 Buka pautan dari e-mel", "demo.expired": "Lihat contoh pautan tamat tempoh",
-    "in.title": "Anda sudah log masuk", "in.as": "Anda log masuk sebagai {name}.", "in.home": "Ke Laman Utama", "in.logout": "Log keluar",
+    "in.title": "Anda sudah log masuk", "in.as": "Anda log masuk sebagai {name}.", "in.home": "Ke Papan Pemuka", "in.logout": "Log keluar",
     "note": "Mockup sahaja: tiada data dihantar atau disimpan di pelayan. Log masuk Google, Facebook & Apple sebenar akan disambung kemudian."
   },
   en: {
@@ -625,7 +625,7 @@ const I18N = {
     "rp.expT": "This link has expired", "rp.expS": "Reset links are valid for 30 minutes and can only be used once. Request a new one below.",
     "rp.again": "Request a New Link",
     "demo.label": "Demo only", "demo.open": "📧 Open the link from the email", "demo.expired": "See an expired link example",
-    "in.title": "You're already logged in", "in.as": "You're logged in as {name}.", "in.home": "Go to Home", "in.logout": "Log out",
+    "in.title": "You're already logged in", "in.as": "You're logged in as {name}.", "in.home": "Go to Dashboard", "in.logout": "Log out",
     "note": "Mockup only: no data is sent or stored on a server. Real Google, Facebook & Apple sign-in will be connected later."
   }
 };
@@ -682,7 +682,7 @@ window.addEventListener('pageshow', e => { if (e.persisted) hidePageLoader(); })
 $('#demoReset').addEventListener('click', () => {
   try {
     ['uh-lang', 'uh-auth'].forEach(k => localStorage.removeItem(k));
-    ['uh-auth', 'uh-promo-seen'].forEach(k => sessionStorage.removeItem(k));
+    ['uh-auth', 'uh-promo-seen', 'uh-new-user'].forEach(k => sessionStorage.removeItem(k));
   } catch(e){}
   go('../');
 });
@@ -837,6 +837,19 @@ const card = $('#card');
 const PROVIDERS = { google:'Google', facebook:'Facebook', apple:'Apple' };
 
 // register tab shows the same social buttons
+/* where to go after logging in: ?next= (only paths inside this system), else dashboard / welcome */
+const ROOT = new URL('../', location.href).pathname;
+function nextUrl(){
+  const n = new URLSearchParams(location.search).get('next');
+  if (!n) return null;
+  try { const u = new URL(n, location.href); if (u.origin === location.origin && u.pathname.startsWith(ROOT)) return u.pathname + u.search + u.hash; } catch(e){}
+  return null;
+}
+function afterAuth(isNew){
+  if (isNew) { try { sessionStorage.setItem('uh-new-user', '1'); } catch(e){} }
+  go(nextUrl() || (isNew ? '../?welcome=1' : '../dashboard/'));
+}
+
 $('#regSocials').innerHTML = $('.card-body[data-view="login"] .socials').innerHTML;
 
 document.addEventListener('click', async e => {
@@ -848,7 +861,7 @@ document.addEventListener('click', async e => {
   await wait(1400);
   setAuth({ name: (lang === 'bm' ? 'Pengguna ' : '') + name + (lang === 'bm' ? '' : ' user'), provider: p }, true);
   done(); b.removeAttribute('aria-busy');
-  go(fromRegister ? '../?welcome=1' : '../');
+  afterAuth(fromRegister);
 });
 
 $('#loginForm').addEventListener('submit', async e => {
@@ -859,7 +872,7 @@ $('#loginForm').addEventListener('submit', async e => {
   const email = $('#lEmail').value.trim();
   const name = email.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
   setAuth({ name, email, provider:'email' }, $('#lRemember').checked);
-  done(); go('../');
+  done(); afterAuth(false);
 });
 
 $('#regForm').addEventListener('submit', async e => {
@@ -868,7 +881,7 @@ $('#regForm').addEventListener('submit', async e => {
   const done = showLocal(card);
   await wait(1300);
   setAuth({ name: $('#rName').value.trim(), email: $('#rEmail').value.trim(), provider:'email' }, true);
-  done(); go('../?welcome=1');
+  done(); afterAuth(true);
 });
 
 let sentTo = '';
@@ -920,7 +933,7 @@ if (mode === 'reset'){
   // a real backend would check the token here; the mockup accepts any non-empty token
   setView(new URLSearchParams(location.search).get('token') ? 'reset' : 'expired', { noFocus:true });
 }
-else if (getAuth()) setView('already', { noFocus:true });
+else if (getAuth()) { if (nextUrl()) location.replace(nextUrl()); else setView('already', { noFocus:true }); }
 else setView(mode === 'daftar' || mode === 'register' ? 'register' : 'login', { noFocus:true });
 
 let started = false;

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kongsi · Undangan Hati</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFF8F3">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='3' y='12' width='34' height='23' rx='5' fill='%23F7C6CE' stroke='%239E2A4B' stroke-width='2.2'/%3E%3Cpath d='M4.5 14 20 25 35.5 14' fill='none' stroke='%239E2A4B' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M20 19C13.5 14 11.5 7.5 16 6.2c2-.5 3.5.8 4 2.2.5-1.4 2-2.7 4-2.2 4.5 1.3 2.5 7.8-4 12.8Z' fill='%239E2A4B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/core.css">
+<link rel="stylesheet" href="../assets/card.css">
+<style>
+.wrap{display:grid;gap:28px;padding:30px 0 90px}
+@media (min-width:980px){ .wrap{grid-template-columns:1fr 360px;align-items:start} .side{position:sticky;top:96px} }
+.head h1{font-size:clamp(28px,5vw,40px);margin-top:8px}
+.head p{color:var(--muted);margin-top:6px}
+.celebrate{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:20px;background:linear-gradient(120deg,var(--ok-soft),var(--gold-soft));margin-bottom:22px;animation:fadeUp .5s ease both}
+.celebrate .big{font-size:34px}
+.celebrate b{display:block;font-size:15.5px}
+.celebrate small{color:var(--muted);font-size:13px}
+.blk{margin-bottom:18px}
+.blk h2{font-size:19px;display:flex;align-items:center;gap:8px}
+.blk h2 .icon{width:20px;height:20px;color:var(--rose)}
+.blk .sub{font-size:13.5px;color:var(--muted);margin:4px 0 14px}
+.linkbox{display:flex;gap:8px;align-items:center;padding:6px 6px 6px 16px;border-radius:999px;background:var(--cream);border:1.5px solid var(--line)}
+.linkbox code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 14px "Poppins",sans-serif;color:var(--rose-dark)}
+.linkbox .btn{flex:none}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.app{display:grid;justify-items:center;gap:6px;padding:14px 6px;border-radius:16px;border:1.5px solid var(--line);background:var(--white);font-size:12.5px;font-weight:600;color:var(--ink);text-decoration:none;transition:transform .2s, box-shadow .2s}
+.app:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.app i{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.app i .icon{width:21px;height:21px}
+.msgbox textarea{width:100%;min-height:150px;padding:14px;border-radius:16px;border:1.5px solid var(--line);background:var(--cream);font:14px/1.6 "Poppins",sans-serif;color:var(--ink);resize:vertical}
+.msgbox textarea:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 4px rgba(158,42,75,.1)}
+.msg-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.gadd{display:flex;gap:8px}
+.gadd input{flex:1;min-width:0;padding:12px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--cream);font:inherit;font-size:14px}
+.gadd input:focus{outline:none;border-color:var(--rose)}
+.glist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.glist li{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;border-radius:14px;background:var(--cream)}
+.glist .av{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--blush);color:var(--rose-dark);font-size:12px;font-weight:700}
+.glist .nm{flex:1;min-width:0;font-weight:500;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.glist .icon-btn{width:34px;height:34px}
+.glist .wa{color:#1f9d55}
+.qr{display:grid;justify-items:center;gap:14px;text-align:center}
+.qr-box{padding:16px;border-radius:20px;background:#fff;box-shadow:var(--shadow-sm);border:1px solid var(--line)}
+.qr-box canvas,.qr-box img{display:block;width:200px;height:200px}
+.side .phone{width:300px;height:620px;margin:0 auto}
+.side .stage-note{text-align:center;font-size:12.5px;color:var(--muted);margin-top:12px}
+.notpub{display:flex;gap:14px;align-items:center;padding:18px;border-radius:20px;background:var(--gold-soft);margin-bottom:22px}
+.notpub .txt{flex:1}
+@media (max-width:560px){ .apps{grid-template-columns:repeat(2,1fr)} .linkbox .lbl-long{display:none} }
+</style>
+</head>
+<body>
+<div class="page-loader" id="pageLoader"></div>
+<script src="../assets/core.js"></script>
+
+<header id="appbar"></header>
+
+<main class="container" id="main"></main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/card.js"></script>
+<script>
+const I18N = {
+  bm: {
+    "s.page": "Kongsi Kad · Undangan Hati", "s.eyebrow": "Langkah 3 · Kongsi", "s.title": "Kongsi jemputan anda",
+    "s.sub": "Hantar pautan kepada keluarga dan sahabat. RSVP akan masuk terus ke papan pemuka anda.",
+    "s.yay": "Tahniah! Kad anda sudah diterbitkan 🎉", "s.yayS": "Bayaran berjaya. Jom kongsi dengan tetamu anda sekarang.",
+    "s.notpub": "Kad ini belum diterbitkan", "s.notpubS": "Pilih pakej dan terbitkan dahulu supaya tetamu boleh membukanya.", "s.publish": "Terbitkan sekarang",
+    "s.link": "Pautan jemputan", "s.linkS": "Salin dan tampal di mana-mana sahaja.", "s.copy": "Salin pautan", "s.open": "Buka",
+    "s.apps": "Kongsi terus", "s.email": "E-mel",
+    "s.msg": "Mesej jemputan", "s.msgS": "Ubah suai mesej sebelum hantar. {nama} akan ditukar kepada nama tetamu.",
+    "s.msgCopy": "Salin mesej", "s.msgWa": "Hantar di WhatsApp", "s.msgReset": "Guna mesej asal",
+    "s.guests": "Pautan peribadi tetamu", "s.guestsS": "Tetamu akan nampak nama mereka di sampul jemputan.",
+    "s.guestPh": "Nama tetamu, cth. Mak Long Senah", "s.add": "Tambah", "s.noGuests": "Belum ada tetamu ditambah.",
+    "s.guestCopy": "Salin pautan", "s.guestWa": "Hantar WhatsApp", "s.guestDel": "Buang",
+    "s.qr": "Kod QR", "s.qrS": "Cetak dan letak di meja tetamu atau kad fizikal.", "s.qrDl": "Muat turun PNG",
+    "s.preview": "Inilah yang tetamu anda nampak", "s.dash": "Ke papan pemuka", "s.edit": "Sunting kad",
+    "s.nf": "Kad tidak ditemui", "s.nfS": "Kad ini mungkin telah dipadam.", "s.mock": "Mockup: pautan ini membawa data kad supaya boleh dibuka di peranti lain.",
+    "s.defMsg": "Assalamualaikum & salam sejahtera {nama},\n\nDengan penuh kesyukuran, kami menjemput anda ke {majlis} {pasangan} pada {tarikh}.\n\nButiran penuh & RSVP:\n{pautan}\n\nKehadiran dan doa anda amat kami hargai. 🤍",
+    "s.you": "tuan/puan"
+  },
+  en: {
+    "s.page": "Share Card · Undangan Hati", "s.eyebrow": "Step 3 · Share", "s.title": "Share your invitation",
+    "s.sub": "Send the link to family and friends. RSVPs go straight to your dashboard.",
+    "s.yay": "Congratulations! Your card is live 🎉", "s.yayS": "Payment successful. Share it with your guests now.",
+    "s.notpub": "This card isn't published yet", "s.notpubS": "Choose a package and publish first so guests can open it.", "s.publish": "Publish now",
+    "s.link": "Invitation link", "s.linkS": "Copy and paste it anywhere.", "s.copy": "Copy link", "s.open": "Open",
+    "s.apps": "Share directly", "s.email": "Email",
+    "s.msg": "Invitation message", "s.msgS": "Edit the message before sending. {nama} becomes the guest's name.",
+    "s.msgCopy": "Copy message", "s.msgWa": "Send on WhatsApp", "s.msgReset": "Use default message",
+    "s.guests": "Personal guest links", "s.guestsS": "Guests will see their name on the invitation envelope.",
+    "s.guestPh": "Guest name, e.g. Aunty Mary", "s.add": "Add", "s.noGuests": "No guests added yet.",
+    "s.guestCopy": "Copy link", "s.guestWa": "Send WhatsApp", "s.guestDel": "Remove",
+    "s.qr": "QR code", "s.qrS": "Print it for guest tables or physical cards.", "s.qrDl": "Download PNG",
+    "s.preview": "This is what your guests see", "s.dash": "Go to dashboard", "s.edit": "Edit card",
+    "s.nf": "Card not found", "s.nfS": "This card may have been deleted.", "s.mock": "Mockup: this link carries the card data so it opens on other devices.",
+    "s.defMsg": "Hi {nama},\n\nWe would be delighted to have you at the {majlis} of {pasangan} on {tarikh}.\n\nFull details & RSVP:\n{pautan}\n\nYour presence and prayers mean the world to us. 🤍",
+    "s.you": "there"
+  }
+};
+
+const { $, $$, esc, t } = UH;
+const D = UHData;
+const params = new URLSearchParams(location.search);
+let card = D.cards.get(params.get('c') || '');
+
+function cardLink(guest) {
+  const u = new URL(UH.path('card/'), location.origin);
+  u.searchParams.set('c', card.slug || card.id);
+  if (guest) u.searchParams.set('to', guest);
+  u.hash = 'd=' + D.encode(card);
+  return u.href;
+}
+const shortLink = () => location.host + UH.path('card/') + '?c=' + (card.slug || card.id);
+
+function fillMsg(tpl, guest) {
+  const ex = UHCard;
+  return tpl.split('{nama}').join(guest || t('s.you'))
+    .split('{majlis}').join(ex.labels[card.lang === 'en' ? 'en' : 'bm'].kick[card.event].toLowerCase())
+    .split('{pasangan}').join([card.names.a, card.names.b].filter(Boolean).join(' & '))
+    .split('{tarikh}').join(ex.fmtDate(card.date, card.lang))
+    .split('{pautan}').join(cardLink(guest));
+}
+
+function render() {
+  if (!card) {
+    $('#main').innerHTML = `<div class="empty" style="margin:60px auto"><div class="big">💌</div><h3>${t('s.nf')}</h3><p>${t('s.nfS')}</p><a class="btn btn-primary" href="../dashboard/">${t('s.dash')}</a></div>`;
+    return;
+  }
+  const pub = card.status === 'published';
+  const guests = card.guests || [];
+  $('#main').innerHTML = `<div class="wrap">
+    <div>
+      <div class="head"><span class="eyebrow">${t('s.eyebrow')}</span><h1>${t('s.title')}</h1><p>${t('s.sub')}</p></div>
+      <div style="height:22px"></div>
+      ${params.get('new') && pub ? `<div class="celebrate"><span class="big">🎉</span><div><b>${t('s.yay')}</b><small>${t('s.yayS')}</small></div></div>` : ''}
+      ${!pub ? `<div class="notpub"><span style="font-size:28px">🔒</span><div class="txt"><b>${t('s.notpub')}</b><p class="muted" style="font-size:13px">${t('s.notpubS')}</p></div><a class="btn btn-primary btn-sm" href="../checkout/?c=${encodeURIComponent(card.id)}">${t('s.publish')}</a></div>` : ''}
+
+      <section class="panel blk">
+        <h2><svg class="icon"><use href="#i-share"/></svg>${t('s.link')}</h2><p class="sub">${t('s.linkS')}</p>
+        <div class="linkbox"><code title="${esc(shortLink())}">${esc(shortLink())}</code>
+          <a class="btn btn-ghost btn-sm" href="${esc(cardLink())}" target="_blank" rel="noopener"><svg class="icon"><use href="#i-eye"/></svg><span class="lbl-long">${t('s.open')}</span></a>
+          <button class="btn btn-primary btn-sm" type="button" data-copy-link><svg class="icon"><use href="#i-copy"/></svg>${t('s.copy')}</button></div>
+        <div class="apps">
+          <a class="app" target="_blank" rel="noopener" data-app="wa"><i style="background:#25D366"><svg class="icon"><use href="#i-wa"/></svg></i>WhatsApp</a>
+          <a class="app" target="_blank" rel="noopener" data-app="fb"><i style="background:#1877F2"><svg class="icon"><use href="#i-fb"/></svg></i>Facebook</a>
+          <a class="app" target="_blank" rel="noopener" data-app="tg"><i style="background:#229ED9"><svg class="icon"><use href="#i-tg"/></svg></i>Telegram</a>
+          <a class="app" data-app="mail"><i style="background:var(--rose)"><svg class="icon"><use href="#i-mail"/></svg></i>${t('s.email')}</a>
+        </div>
+        <p class="demo-note" style="margin-top:14px">${t('s.mock')}</p>
+      </section>
+
+      <section class="panel blk msgbox">
+        <h2><svg class="icon"><use href="#i-edit"/></svg>${t('s.msg')}</h2><p class="sub">${t('s.msgS')}</p>
+        <textarea id="msg" aria-label="${t('s.msg')}"></textarea>
+        <div class="msg-actions">
+          <button class="btn btn-primary btn-sm" type="button" id="msgWa"><svg class="icon"><use href="#i-wa"/></svg>${t('s.msgWa')}</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="msgCopy"><svg class="icon"><use href="#i-copy"/></svg>${t('s.msgCopy')}</button>
+          <button class="btn btn-soft btn-sm" type="button" id="msgReset">${t('s.msgReset')}</button>
+        </div>
+      </section>
+
+      <section class="panel blk">
+        <h2><svg class="icon"><use href="#i-users"/></svg>${t('s.guests')}</h2><p class="sub">${t('s.guestsS')}</p>
+        <form class="gadd" id="gadd"><input id="gname" maxlength="50" placeholder="${t('s.guestPh')}" aria-label="${t('s.guestPh')}"><button class="btn btn-primary btn-sm" type="submit"><svg class="icon"><use href="#i-plus"/></svg>${t('s.add')}</button></form>
+        <ul class="glist" id="glist">${guests.length ? guests.map((g, i) => `<li><span class="av">${esc(UH.initials(g))}</span><span class="nm">${esc(g)}</span>
+            <button class="icon-btn wa" type="button" data-gwa="${i}" aria-label="${t('s.guestWa')}" title="${t('s.guestWa')}"><svg class="icon"><use href="#i-wa"/></svg></button>
+            <button class="icon-btn" type="button" data-gcopy="${i}" aria-label="${t('s.guestCopy')}" title="${t('s.guestCopy')}"><svg class="icon"><use href="#i-copy"/></svg></button>
+            <button class="icon-btn" type="button" data-gdel="${i}" aria-label="${t('s.guestDel')}" title="${t('s.guestDel')}"><svg class="icon"><use href="#i-trash"/></svg></button></li>`).join('')
+          : `<li class="muted" style="justify-content:center;font-size:13.5px">${t('s.noGuests')}</li>`}</ul>
+      </section>
+
+      <section class="panel blk">
+        <div class="qr">
+          <div><h2 style="justify-content:center"><svg class="icon"><use href="#i-grid"/></svg>${t('s.qr')}</h2><p class="sub">${t('s.qrS')}</p></div>
+          <div class="qr-box" id="qr"></div>
+          <button class="btn btn-ghost btn-sm" type="button" id="qrDl"><svg class="icon"><use href="#i-download"/></svg>${t('s.qrDl')}</button>
+        </div>
+      </section>
+    </div>
+
+    <aside class="side">
+      <div class="phone"><div class="phone-screen" id="pv"></div></div>
+      <p class="stage-note">${t('s.preview')}</p>
+      <div style="display:grid;gap:8px;margin-top:16px">
+        <a class="btn btn-ghost btn-block" href="../editor/?c=${encodeURIComponent(card.id)}"><svg class="icon"><use href="#i-edit"/></svg>${t('s.edit')}</a>
+        <a class="btn btn-soft btn-block" href="../dashboard/"><svg class="icon"><use href="#i-grid"/></svg>${t('s.dash')}</a>
+      </div>
+    </aside>
+  </div>`;
+
+  $('#msg').value = card.shareMsg || t('s.defMsg');
+  UHCard.mount($('#pv'), card, { mode: 'preview' });
+
+  const text = fillMsg($('#msg').value);
+  const link = cardLink();
+  const names = [card.names.a, card.names.b].filter(Boolean).join(' & ');
+  $('[data-app="wa"]').href = 'https://wa.me/?text=' + encodeURIComponent(text);
+  $('[data-app="fb"]').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(link);
+  $('[data-app="tg"]').href = 'https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(names);
+  $('[data-app="mail"]').href = 'mailto:?subject=' + encodeURIComponent(UHCard.kicker(card) + ' · ' + names) + '&body=' + encodeURIComponent(text);
+
+  if (window.QRCode) {
+    new QRCode($('#qr'), { text: shortQR(), width: 400, height: 400, colorDark: '#3A2A30', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+  } else $('#qr').innerHTML = `<p class="muted" style="width:200px;font-size:13px">QR</p>`;
+}
+/* QR codes get hard to scan when the link is very long, so the QR uses the short link (works where the card is saved) */
+const shortQR = () => location.origin + UH.path('card/') + '?c=' + encodeURIComponent(card.slug || card.id);
+
+function saveCard() { D.cards.save(card); }
+
+document.addEventListener('click', e => {
+  if (!card) return;
+  if (e.target.closest('[data-copy-link]')) UH.copyText(cardLink());
+  if (e.target.closest('#msgCopy')) UH.copyText(fillMsg($('#msg').value));
+  if (e.target.closest('#msgWa')) window.open('https://wa.me/?text=' + encodeURIComponent(fillMsg($('#msg').value)), '_blank', 'noopener');
+  if (e.target.closest('#msgReset')) { delete card.shareMsg; saveCard(); $('#msg').value = t('s.defMsg'); refreshApps(); }
+  const g = e.target.closest('[data-gwa],[data-gcopy],[data-gdel]');
+  if (g) {
+    const i = +(g.dataset.gwa ?? g.dataset.gcopy ?? g.dataset.gdel), name = card.guests[i];
+    if (g.dataset.gwa !== undefined) window.open('https://wa.me/?text=' + encodeURIComponent(fillMsg($('#msg').value, name)), '_blank', 'noopener');
+    if (g.dataset.gcopy !== undefined) UH.copyText(cardLink(name));
+    if (g.dataset.gdel !== undefined) { card.guests.splice(i, 1); saveCard(); render(); }
+  }
+  if (e.target.closest('#qrDl')) {
+    const c = $('#qr canvas'); if (!c) return;
+    const a = document.createElement('a'); a.download = 'qr-' + (card.slug || 'jemputan') + '.png'; a.href = c.toDataURL('image/png'); a.dataset.noLoader = '';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+});
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'gadd') return;
+  e.preventDefault();
+  const v = $('#gname').value.trim(); if (!v) { $('#gname').focus(); return; }
+  card.guests = card.guests || [];
+  if (!card.guests.includes(v)) card.guests.unshift(v);
+  saveCard(); render(); $('#gname').focus();
+});
+let msgT;
+function refreshApps() { const text = fillMsg($('#msg').value); $('[data-app="wa"]').href = 'https://wa.me/?text=' + encodeURIComponent(text); }
+document.addEventListener('input', e => {
+  if (e.target.id !== 'msg') return;
+  clearTimeout(msgT); msgT = setTimeout(() => { card.shareMsg = e.target.value; saveCard(); refreshApps(); }, 400);
+});
+
+if (UH.init({ i18n: I18N, title: 's.page', requireAuth: true, active: 'dashboard', onLang: render })) render();
+</script>
+</body>
+</html>

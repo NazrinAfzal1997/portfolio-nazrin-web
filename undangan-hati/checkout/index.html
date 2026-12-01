@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pembayaran · Undangan Hati</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFF8F3">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='3' y='12' width='34' height='23' rx='5' fill='%23F7C6CE' stroke='%239E2A4B' stroke-width='2.2'/%3E%3Cpath d='M4.5 14 20 25 35.5 14' fill='none' stroke='%239E2A4B' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M20 19C13.5 14 11.5 7.5 16 6.2c2-.5 3.5.8 4 2.2.5-1.4 2-2.7 4-2.2 4.5 1.3 2.5 7.8-4 12.8Z' fill='%239E2A4B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/core.css">
+<link rel="stylesheet" href="../assets/card.css">
+<style>
+.wrap{display:grid;gap:24px;padding:30px 0 100px}
+@media (min-width:980px){ .wrap{grid-template-columns:1fr 380px;align-items:start} .summary{position:sticky;top:96px} }
+.head h1{font-size:clamp(28px,5vw,40px);margin-top:8px}
+.head p{color:var(--muted);margin-top:6px}
+.steps{display:flex;gap:8px;align-items:center;font-size:12.5px;font-weight:600;color:var(--muted);margin-top:14px;flex-wrap:wrap}
+.steps span{display:inline-flex;align-items:center;gap:6px}
+.steps i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;background:var(--ok);color:#fff}
+.steps .cur i{background:var(--rose)}
+.steps .cur{color:var(--ink)}
+.steps .sep{width:18px;height:1px;background:var(--line)}
+.sec{margin-top:18px}
+.sec h2{font-size:19px;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sec h2 .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--rose);color:#fff;font:600 13px "Poppins",sans-serif}
+.plans{display:grid;gap:12px}
+@media (min-width:720px){ .plans{grid-template-columns:repeat(3,1fr)} }
+.plan{position:relative;display:block;padding:18px 16px;border-radius:20px;border:2px solid var(--line);background:var(--white);cursor:pointer;transition:all .2s}
+.plan:hover{border-color:rgba(158,42,75,.4)}
+.plan input{position:absolute;opacity:0;width:1px;height:1px}
+.plan:has(input:checked){border-color:var(--rose);box-shadow:0 0 0 4px rgba(158,42,75,.1), var(--shadow-sm)}
+.plan:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+.plan .pop{position:absolute;top:-11px;right:14px}
+.plan b{display:block;font-family:var(--f-serif);font-size:18px}
+.plan .price{font-family:var(--f-serif);font-size:30px;font-weight:700;color:var(--rose);margin:4px 0 2px;font-variant-numeric:lining-nums}
+.plan .price small{font:500 13px "Poppins",sans-serif;color:var(--muted)}
+.plan ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:5px;font-size:12.5px}
+.plan li{display:flex;gap:6px}
+.plan li .icon{width:14px;height:14px;color:var(--ok);margin-top:3px}
+.plan li.no{color:var(--muted);text-decoration:line-through}
+.plan li.no .icon{color:var(--muted)}
+.plan .tick{position:absolute;top:16px;right:16px;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center}
+.plan:has(input:checked) .tick{background:var(--rose);border-color:var(--rose);color:#fff}
+.plan .tick .icon{width:13px;height:13px;opacity:0}
+.plan:has(input:checked) .tick .icon{opacity:1}
+.warn{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--gold-soft);font-size:13px}
+.methods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.method{display:grid;justify-items:center;gap:4px;padding:14px 8px;border-radius:16px;border:2px solid var(--line);background:var(--white);font-size:13px;font-weight:600;cursor:pointer;text-align:center}
+.method input{position:absolute;opacity:0;width:1px;height:1px}
+.method span.e{font-size:22px}
+.method small{font-weight:400;color:var(--muted);font-size:11.5px}
+.method:has(input:checked){border-color:var(--rose);background:var(--blush-soft)}
+.method:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+.wallets{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.wallet{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;border:1.5px solid var(--line);background:var(--cream);cursor:pointer;font-size:13.5px;font-weight:500}
+.wallet input{accent-color:var(--rose)}
+.wallet:has(input:checked){border-color:var(--rose);background:var(--white)}
+.wallet i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700;font-size:12px}
+.pay-err:empty{display:none}
+.secure{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:12.5px;color:var(--muted)}
+.secure .icon{width:15px;height:15px;color:var(--ok)}
+
+.summary .panel{padding:22px}
+.sum-card{display:flex;gap:14px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.sum-card .uc-thumb{width:84px;flex:none;padding:8px 6px;border-radius:12px}
+.sum-card .uc-thumb .t-n{font-size:calc(14px * var(--uc-fs, 1))}
+.sum-card .uc-thumb .t-k,.sum-card .uc-thumb .t-d{font-size:5.5px}
+.sum-card .uc-thumb .t-orn{font-size:9px;letter-spacing:3px}
+.sum-card .uc-thumb .t-l{width:24px;margin:4px 0}
+.sum-card .uc-thumb .t-ph{width:26px;height:26px;margin-bottom:3px}
+.sum-card .uc-thumb::before{inset:5px;border-radius:8px}
+.sum-card b{display:block;font-family:var(--f-serif);font-size:17px}
+.sum-card small{color:var(--muted);font-size:12.5px}
+.promo{display:flex;gap:8px;margin:16px 0 4px}
+.promo input{flex:1;min-width:0;padding:11px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--cream);font:600 14px "Poppins",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-variant-numeric:lining-nums}
+.promo input:focus{outline:none;border-color:var(--rose)}
+.promo-msg{font-size:12.5px;min-height:18px;margin:4px 4px 6px}
+.promo-msg.ok{color:var(--ok)}
+.promo-msg.bad{color:var(--err)}
+.applied{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 8px;padding:10px 14px;border-radius:14px;background:var(--ok-soft);font-size:13.5px}
+.applied b{letter-spacing:.06em;font-variant-numeric:lining-nums}
+.applied button{border:0;background:none;color:var(--err);font-size:12.5px;font-weight:600;text-decoration:underline}
+.lines{display:grid;gap:8px;margin:12px 0 16px;font-size:14px}
+.lines div{display:flex;justify-content:space-between;gap:10px}
+.lines .disc{color:var(--ok)}
+.lines .tot{padding-top:12px;margin-top:4px;border-top:1px dashed var(--line);font-weight:600;font-size:15px}
+.lines .tot b{font-family:var(--f-serif);font-size:26px;color:var(--rose);font-variant-numeric:lining-nums}
+.terms{font-size:11.5px;color:var(--muted);text-align:center;margin-top:10px}
+
+/* gateway simulation */
+.gw{position:fixed;inset:0;z-index:160;display:grid;place-items:center;padding:16px;background:rgba(30,22,26,.6);backdrop-filter:blur(4px)}
+.gw-card{width:min(400px,100%);border-radius:24px;background:#fff;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.6);animation:popIn .35s cubic-bezier(.2,.8,.2,1.1)}
+.gw-top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:#1d2b4f;color:#fff;font-size:13px}
+.gw-top b{font-size:15px}
+.gw-body{padding:24px 22px;text-align:center}
+.gw-amt{font-family:var(--f-serif);font-size:34px;font-weight:700;margin:6px 0 2px;font-variant-numeric:lining-nums}
+.gw-tag{display:inline-block;margin-bottom:14px;padding:4px 10px;border-radius:999px;background:#FFF2CC;color:#7a5b00;font-size:11.5px;font-weight:600}
+.gw-rows{display:grid;gap:6px;margin:16px 0 20px;padding:14px;border-radius:14px;background:#f5f6fa;font-size:13px;text-align:left}
+.gw-rows div{display:flex;justify-content:space-between;gap:10px}
+.gw-rows span{color:#666}
+.gw-act{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+.gw-act button{padding:12px;border-radius:12px;border:0;font:600 14px "Poppins",sans-serif;cursor:pointer}
+.gw-act .no{background:#eee;color:#333}
+.gw-act .yes{background:#1d2b4f;color:#fff}
+.gw-spin{width:44px;height:44px;margin:10px auto 14px;border-radius:50%;border:4px solid #e3e6ef;border-top-color:#1d2b4f;animation:spin .8s linear infinite}
+.ok-ring{width:78px;height:78px;margin:6px auto 14px;border-radius:50%;display:grid;place-items:center;background:var(--ok-soft);color:var(--ok);animation:popIn .45s cubic-bezier(.2,.8,.2,1.3)}
+.ok-ring .icon{width:38px;height:38px}
+.receipt{display:grid;gap:6px;margin:16px 0 18px;padding:14px;border-radius:14px;background:var(--cream);font-size:13px;text-align:left}
+.receipt div{display:flex;justify-content:space-between;gap:10px}
+.receipt span{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="page-loader" id="pageLoader"></div>
+<script src="../assets/core.js"></script>
+
+<header id="appbar"></header>
+<main class="container" id="main"></main>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/card.js"></script>
+<script>
+const I18N = {
+  bm: {
+    "k.page": "Pembayaran · Undangan Hati", "k.eyebrow": "Langkah terakhir", "k.title": "Pilih pakej & terbitkan",
+    "k.sub": "Bayar sekali sahaja. Tiada langganan bulanan.", "k.s1": "Pilih", "k.s2": "Reka", "k.s3": "Bayar", "k.s4": "Kongsi",
+    "k.pick": "Pilih pakej", "k.pay": "Kaedah pembayaran", "k.days": "{n} hari aktif", "k.popular": "Paling popular",
+    "k.f.card": "Kad digital lengkap", "k.f.map": "Peta, kalendar & kiraan detik", "k.f.rsvp": "RSVP & senarai tetamu", "k.f.music": "Muzik latar & gambar",
+    "k.f.gift": "Salam kaut digital", "k.f.export": "Eksport CSV tanpa had",
+    "k.warn": "Kad anda menggunakan ciri Istimewa ({f}). Ciri ini akan disembunyikan jika anda memilih pakej Asas.",
+    "k.fpx": "FPX", "k.fpxS": "Perbankan online", "k.ew": "E-Dompet", "k.ewS": "TnG, GrabPay…", "k.cc": "Kad", "k.ccS": "Debit / kredit",
+    "k.bank": "Pilih bank anda", "k.bankPh": "— Pilih bank —", "k.ccNum": "Nombor kad", "k.ccExp": "Tamat (BB/TT)", "k.ccCvc": "CVV", "k.ccName": "Nama pada kad",
+    "k.secure": "Pembayaran selamat. Mockup: tiada wang sebenar akan ditolak.",
+    "k.summary": "Ringkasan pesanan", "k.promo": "Kod promo", "k.promoPh": "Kod promo", "k.apply": "Guna", "k.applied": "Kod {c} digunakan (−{p}%)", "k.remove": "Buang",
+    "k.bad": "Kod tidak sah. Cuba HATI10.", "k.subtotal": "Jumlah kecil", "k.discount": "Diskaun ({c})", "k.total": "Jumlah",
+    "k.payBtn": "Bayar {a}", "k.terms": "Dengan membayar, anda bersetuju dengan Terma & Syarat Undangan Hati.",
+    "k.eBank": "Sila pilih bank anda.", "k.eWallet": "Sila pilih e-dompet.", "k.eCard": "Sila lengkapkan butiran kad.",
+    "k.redirect": "Menghubungkan ke {b}…", "k.gwDemo": "PERSEKITARAN DEMO", "k.merchant": "Peniaga", "k.ref": "Rujukan", "k.method": "Kaedah",
+    "k.cancel": "Batal", "k.approve": "Sahkan Bayaran", "k.processing": "Memproses bayaran…",
+    "k.okT": "Bayaran berjaya!", "k.okS": "Kad anda kini diterbitkan dan sedia dikongsi.", "k.receipt": "No. resit", "k.plan": "Pakej", "k.paid": "Dibayar", "k.validUntil": "Aktif hingga",
+    "k.toShare": "Kongsi Kad Sekarang", "k.cancelled": "Pembayaran dibatalkan. Tiada caj dikenakan.",
+    "k.nf": "Kad tidak ditemui", "k.nfS": "Kembali ke editor dan cuba lagi.", "k.dash": "Ke papan pemuka", "k.newUser": "🎁 Kod HATI10 untuk pengguna baharu telah digunakan!"
+  },
+  en: {
+    "k.page": "Checkout · Undangan Hati", "k.eyebrow": "Final step", "k.title": "Choose a package & publish",
+    "k.sub": "Pay once. No monthly subscription.", "k.s1": "Choose", "k.s2": "Design", "k.s3": "Pay", "k.s4": "Share",
+    "k.pick": "Choose a package", "k.pay": "Payment method", "k.days": "Active for {n} days", "k.popular": "Most popular",
+    "k.f.card": "Full digital card", "k.f.map": "Map, calendar & countdown", "k.f.rsvp": "RSVP & guest list", "k.f.music": "Background music & photo",
+    "k.f.gift": "Digital money gift", "k.f.export": "Unlimited CSV export",
+    "k.warn": "Your card uses Premium features ({f}). They will be hidden if you choose the Basic package.",
+    "k.fpx": "FPX", "k.fpxS": "Online banking", "k.ew": "E-Wallet", "k.ewS": "TnG, GrabPay…", "k.cc": "Card", "k.ccS": "Debit / credit",
+    "k.bank": "Choose your bank", "k.bankPh": "— Choose bank —", "k.ccNum": "Card number", "k.ccExp": "Expiry (MM/YY)", "k.ccCvc": "CVV", "k.ccName": "Name on card",
+    "k.secure": "Secure payment. Mockup: no real money will be charged.",
+    "k.summary": "Order summary", "k.promo": "Promo code", "k.promoPh": "Promo code", "k.apply": "Apply", "k.applied": "Code {c} applied (−{p}%)", "k.remove": "Remove",
+    "k.bad": "Invalid code. Try HATI10.", "k.subtotal": "Subtotal", "k.discount": "Discount ({c})", "k.total": "Total",
+    "k.payBtn": "Pay {a}", "k.terms": "By paying, you agree to the Undangan Hati Terms & Conditions.",
+    "k.eBank": "Please choose your bank.", "k.eWallet": "Please choose an e-wallet.", "k.eCard": "Please complete your card details.",
+    "k.redirect": "Connecting to {b}…", "k.gwDemo": "DEMO ENVIRONMENT", "k.merchant": "Merchant", "k.ref": "Reference", "k.method": "Method",
+    "k.cancel": "Cancel", "k.approve": "Approve Payment", "k.processing": "Processing payment…",
+    "k.okT": "Payment successful!", "k.okS": "Your card is now published and ready to share.", "k.receipt": "Receipt no.", "k.plan": "Package", "k.paid": "Paid", "k.validUntil": "Active until",
+    "k.toShare": "Share Card Now", "k.cancelled": "Payment cancelled. You were not charged.",
+    "k.nf": "Card not found", "k.nfS": "Go back to the editor and try again.", "k.dash": "Go to dashboard", "k.newUser": "🎁 Your new-user code HATI10 has been applied!"
+  }
+};
+
+const { $, $$, esc, t } = UH;
+const D = UHData;
+const params = new URLSearchParams(location.search);
+const card = D.cards.get(params.get('c') || '');
+const premiumUsed = card ? D.usesPremium(card) : [];
+const featLabel = { rsvp: 'RSVP', gift: { bm: 'salam kaut', en: 'money gift' }, music: { bm: 'muzik', en: 'music' }, photo: { bm: 'gambar', en: 'photo' } };
+const fl = f => typeof featLabel[f] === 'string' ? featLabel[f] : featLabel[f][UH.lang];
+
+let state = {
+  plan: premiumUsed.length ? 'istimewa' : (D.PLANS.find(p => p.popular) || D.PLANS[0]).id,
+  method: 'fpx', bank: '', wallet: '', promo: null
+};
+let newUserPromo = false;
+try { if (sessionStorage.getItem('uh-new-user') === '1' && localStorage.getItem('uh-promo-used') !== '1') { state.promo = D.PROMO.code; newUserPromo = true; } } catch (e) {}
+
+const RM = n => 'RM ' + (Math.round(n * 100) / 100).toFixed(2).replace(/\.00$/, '');
+const plan = () => D.PLANS.find(p => p.id === state.plan);
+const totals = () => {
+  const sub = plan().price, disc = state.promo ? sub * D.PROMO.percent / 100 : 0;
+  return { sub, disc, total: Math.max(0, sub - disc) };
+};
+const PLAN_FEATS = { asas: ['card', 'map'], istimewa: ['card', 'map', 'rsvp', 'music', 'gift'], eksklusif: ['card', 'map', 'rsvp', 'music', 'gift', 'export'] };
+const ALL_FEATS = ['card', 'map', 'rsvp', 'music', 'gift', 'export'];
+
+function render() {
+  if (!card) {
+    $('#main').innerHTML = `<div class="empty" style="margin:60px auto"><div class="big">💌</div><h3>${t('k.nf')}</h3><p>${t('k.nfS')}</p><a class="btn btn-primary" href="../dashboard/">${t('k.dash')}</a></div>`;
+    return;
+  }
+  const name = [card.names.a, card.names.b].filter(Boolean).join(' & ');
+  $('#main').innerHTML = `<div class="wrap">
+    <div>
+      <div class="head"><span class="eyebrow">${t('k.eyebrow')}</span><h1>${t('k.title')}</h1><p>${t('k.sub')}</p>
+        <div class="steps"><span><i>✓</i>${t('k.s1')}</span><span class="sep"></span><span><i>✓</i>${t('k.s2')}</span><span class="sep"></span><span class="cur"><i>3</i>${t('k.s3')}</span><span class="sep"></span><span><i style="background:var(--line);color:var(--muted)">4</i>${t('k.s4')}</span></div></div>
+
+      <section class="sec panel">
+        <h2><span class="n">1</span>${t('k.pick')}</h2>
+        <div class="plans">${D.PLANS.map(p => `<label class="plan">
+          <input type="radio" name="plan" value="${p.id}" ${state.plan === p.id ? 'checked' : ''}>
+          ${p.popular ? `<span class="badge badge-gold pop">⭐ ${t('k.popular')}</span>` : ''}
+          <span class="tick"><svg class="icon"><use href="#i-check"/></svg></span>
+          <b>${t('plan.' + p.id)}</b><div class="price">${RM(p.price)}</div><small class="muted">${t('k.days', { n: p.days })}</small>
+          <ul>${ALL_FEATS.map(f => `<li class="${PLAN_FEATS[p.id].includes(f) ? '' : 'no'}"><svg class="icon"><use href="#i-${PLAN_FEATS[p.id].includes(f) ? 'check' : 'x'}"/></svg>${t('k.f.' + f)}</li>`).join('')}</ul>
+        </label>`).join('')}</div>
+        <div class="warn" id="warn" ${premiumUsed.length && !plan().premium ? '' : 'hidden'}><span>⚠️</span><span>${t('k.warn', { f: premiumUsed.map(fl).join(', ') })}</span></div>
+      </section>
+
+      <section class="sec panel">
+        <h2><span class="n">2</span>${t('k.pay')}</h2>
+        <div class="methods">
+          <label class="method"><input type="radio" name="method" value="fpx" ${state.method === 'fpx' ? 'checked' : ''}><span class="e">🏦</span>${t('k.fpx')}<small>${t('k.fpxS')}</small></label>
+          <label class="method"><input type="radio" name="method" value="ewallet" ${state.method === 'ewallet' ? 'checked' : ''}><span class="e">📱</span>${t('k.ew')}<small>${t('k.ewS')}</small></label>
+          <label class="method"><input type="radio" name="method" value="card" ${state.method === 'card' ? 'checked' : ''}><span class="e">💳</span>${t('k.cc')}<small>${t('k.ccS')}</small></label>
+        </div>
+        <div data-m="fpx" ${state.method === 'fpx' ? '' : 'hidden'}>
+          <div class="field" style="margin:0"><label for="bank">${t('k.bank')}</label>
+            <select id="bank"><option value="">${t('k.bankPh')}</option>${D.BANKS.map(b => `<option ${state.bank === b ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select><p class="err" id="eBank"></p></div>
+        </div>
+        <div data-m="ewallet" ${state.method === 'ewallet' ? '' : 'hidden'}>
+          <div class="wallets">${D.EWALLETS.map((w, i) => `<label class="wallet"><input type="radio" name="wallet" value="${esc(w)}" ${state.wallet === w ? 'checked' : ''}><i style="background:${['#005ABB', '#00B14F', '#EE2E24', '#EE4D2D'][i]}">${esc(w[0])}</i>${esc(w)}</label>`).join('')}</div>
+          <p class="pay-err" id="eWallet" style="font-size:12.5px;color:var(--err);margin-top:6px"></p>
+        </div>
+        <div data-m="card" ${state.method === 'card' ? '' : 'hidden'}>
+          <div class="field"><label for="ccNum">${t('k.ccNum')}</label><input id="ccNum" inputmode="numeric" autocomplete="cc-number" placeholder="4242 4242 4242 4242" maxlength="19"></div>
+          <div class="row2"><div class="field"><label for="ccExp">${t('k.ccExp')}</label><input id="ccExp" inputmode="numeric" autocomplete="cc-exp" placeholder="12/28" maxlength="5"></div>
+            <div class="field"><label for="ccCvc">${t('k.ccCvc')}</label><input id="ccCvc" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4"></div></div>
+          <div class="field" style="margin:0"><label for="ccName">${t('k.ccName')}</label><input id="ccName" autocomplete="cc-name"></div>
+          <p class="pay-err" id="eCard" style="font-size:12.5px;color:var(--err);margin-top:6px"></p>
+        </div>
+        <p class="secure"><svg class="icon"><use href="#i-lock"/></svg>${t('k.secure')}</p>
+      </section>
+    </div>
+
+    <aside class="summary"><div class="panel">
+      <h2 style="font-size:19px;margin-bottom:14px">${t('k.summary')}</h2>
+      <div class="sum-card">${UHCard.thumb(card)}<div><b>${esc(name)}</b><small>${t('ev.' + card.event)} · ${esc(UHCard.fmtDate(card.date, UH.lang, { day: 'numeric', month: 'short', year: 'numeric' }))}</small></div></div>
+      <div id="promoBox"></div>
+      <div class="lines" id="lines"></div>
+      <button class="btn btn-primary btn-block" type="button" id="payBtn"></button>
+      <p class="terms">${t('k.terms')}</p>
+    </div></aside>
+  </div>`;
+  renderSummary();
+}
+
+function renderSummary() {
+  const tt = totals();
+  $('#promoBox').innerHTML = state.promo
+    ? `<div class="applied"><span>🎉 ${t('k.applied', { c: `<b>${state.promo}</b>`, p: D.PROMO.percent })}</span><button type="button" id="promoRm">${t('k.remove')}</button></div>`
+    : `<form class="promo" id="promoForm"><input id="promoIn" placeholder="${t('k.promoPh')}" aria-label="${t('k.promo')}" maxlength="12"><button class="btn btn-ghost btn-sm" type="submit">${t('k.apply')}</button></form><p class="promo-msg" id="promoMsg"></p>`;
+  $('#lines').innerHTML = `<div><span>${t('plan.' + state.plan)} · ${t('k.days', { n: plan().days })}</span><span>${RM(tt.sub)}</span></div>
+    ${state.promo ? `<div class="disc"><span>${t('k.discount', { c: state.promo })}</span><span>− ${RM(tt.disc)}</span></div>` : ''}
+    <div class="tot"><span>${t('k.total')}</span><b>${RM(tt.total)}</b></div>`;
+  $('#payBtn').innerHTML = `<svg class="icon"><use href="#i-lock"/></svg>${t('k.payBtn', { a: RM(tt.total) })}`;
+}
+
+/* ---------- events ---------- */
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (el.name === 'plan') { state.plan = el.value; $('#warn').hidden = !(premiumUsed.length && !plan().premium); renderSummary(); }
+  if (el.name === 'method') { state.method = el.value; $$('[data-m]').forEach(d => { d.hidden = d.dataset.m !== el.value; }); }
+  if (el.name === 'wallet') { state.wallet = el.value; $('#eWallet').textContent = ''; }
+  if (el.id === 'bank') { state.bank = el.value; $('#eBank').textContent = ''; $('#bank').closest('.field').classList.remove('invalid'); }
+});
+document.addEventListener('input', e => {
+  const el = e.target;
+  if (el.id === 'ccNum') el.value = el.value.replace(/\D/g, '').slice(0, 16).replace(/(.{4})(?=.)/g, '$1 ');
+  if (el.id === 'ccExp') { let v = el.value.replace(/\D/g, '').slice(0, 4); if (v.length > 2) v = v.slice(0, 2) + '/' + v.slice(2); el.value = v; }
+  if (el.id === 'ccCvc') el.value = el.value.replace(/\D/g, '').slice(0, 4);
+});
+document.addEventListener('submit', async e => {
+  if (e.target.id !== 'promoForm') return;
+  e.preventDefault();
+  const v = $('#promoIn').value.trim().toUpperCase();
+  const done = UH.showLocal($('.summary .panel'));
+  await UH.wait(500); done();
+  if (v === D.PROMO.code) { state.promo = v; renderSummary(); }
+  else { const m = $('#promoMsg'); m.className = 'promo-msg bad'; m.textContent = t('k.bad'); $('#promoIn').focus(); }
+});
+document.addEventListener('click', e => {
+  if (e.target.closest('#promoRm')) { state.promo = null; renderSummary(); }
+  if (e.target.closest('#payBtn')) pay();
+});
+
+function validatePay() {
+  if (state.method === 'fpx' && !state.bank) { $('#eBank').textContent = t('k.eBank'); $('#bank').closest('.field').classList.add('invalid'); $('#bank').focus(); return false; }
+  if (state.method === 'ewallet' && !state.wallet) { $('#eWallet').textContent = t('k.eWallet'); return false; }
+  if (state.method === 'card') {
+    const ok = $('#ccNum').value.replace(/\s/g, '').length >= 15 && /^\d\d\/\d\d$/.test($('#ccExp').value) && $('#ccCvc').value.length >= 3 && $('#ccName').value.trim();
+    if (!ok) { $('#eCard').textContent = t('k.eCard'); return false; }
+    $('#eCard').textContent = '';
+  }
+  return true;
+}
+
+function pay() {
+  if (!validatePay()) return;
+  const tt = totals();
+  const via = state.method === 'fpx' ? state.bank : state.method === 'ewallet' ? state.wallet : 'Visa / Mastercard';
+  const ref = 'UH' + Date.now().toString().slice(-8);
+  const gw = document.createElement('div'); gw.className = 'gw';
+  gw.innerHTML = `<div class="gw-card" role="dialog" aria-modal="true"><div class="gw-top"><b>${esc(via)}</b><span>🔒 Secure</span></div>
+    <div class="gw-body"><div class="gw-spin"></div><p>${t('k.redirect', { b: esc(via) })}</p></div></div>`;
+  document.body.appendChild(gw); document.body.classList.add('modal-open');
+  const body = $('.gw-body', gw);
+  setTimeout(() => {
+    body.innerHTML = `<span class="gw-tag">${t('k.gwDemo')}</span><p class="muted" style="font-size:13px">${t('k.total')}</p><div class="gw-amt">${RM(tt.total)}</div>
+      <div class="gw-rows"><div><span>${t('k.merchant')}</span><b>Undangan Hati</b></div><div><span>${t('k.ref')}</span><b>${ref}</b></div><div><span>${t('k.method')}</span><b>${esc(via)}</b></div></div>
+      <div class="gw-act"><button class="no" type="button" data-gw="no">${t('k.cancel')}</button><button class="yes" type="button" data-gw="yes">${t('k.approve')}</button></div>`;
+    $('[data-gw="yes"]', gw).focus();
+  }, UH.reduceMotion ? 0 : 1300);
+  gw.addEventListener('click', e => {
+    const b = e.target.closest('[data-gw]'); if (!b) return;
+    if (b.dataset.gw === 'no') { gw.remove(); document.body.classList.remove('modal-open'); UH.toast(t('k.cancelled'), 3000); return; }
+    body.innerHTML = `<div class="gw-spin"></div><p>${t('k.processing')}</p>`;
+    setTimeout(() => succeed(gw, ref, tt, via), UH.reduceMotion ? 0 : 1400);
+  });
+}
+
+function succeed(gw, ref, tt, via) {
+  const p = plan();
+  card.status = 'published'; card.plan = p.id; card.paidAt = Date.now();
+  card.receipt = { ref, total: tt.total, promo: state.promo, via };
+  if (!p.premium) for (const f of D.PREMIUM_FEATURES) { if (f === 'music') card.music = 'none'; else if (f === 'photo') card.photo = null; else card.features[f] = false; }
+  D.cards.save(card);
+  if (state.promo) { try { localStorage.setItem('uh-promo-used', '1'); sessionStorage.removeItem('uh-new-user'); } catch (e) {} }
+  const until = new Date(Date.now() + p.days * 864e5);
+  $('.gw-top', gw).style.background = 'var(--ok)';
+  $('.gw-top b', gw).textContent = 'Undangan Hati';
+  $('.gw-body', gw).innerHTML = `<div class="ok-ring"><svg class="icon"><use href="#i-check"/></svg></div>
+    <h3 style="font-size:22px">${t('k.okT')}</h3><p class="muted" style="font-size:13.5px;margin-top:4px">${t('k.okS')}</p>
+    <div class="receipt"><div><span>${t('k.receipt')}</span><b>${ref}</b></div><div><span>${t('k.plan')}</span><b>${t('plan.' + p.id)}</b></div>
+      <div><span>${t('k.paid')}</span><b>${RM(tt.total)}</b></div><div><span>${t('k.validUntil')}</span><b>${esc(UHCard.fmtDate(until.toISOString().slice(0, 10), UH.lang, { day: 'numeric', month: 'short', year: 'numeric' }))}</b></div></div>
+    <a class="btn btn-primary btn-block" href="../share/?c=${encodeURIComponent(card.id)}&new=1">${t('k.toShare')}<svg class="icon"><use href="#i-arrow"/></svg></a>`;
+}
+
+if (card && card.status === 'published' && !params.get('again')) location.replace(UH.path('share/') + '?c=' + encodeURIComponent(card.id));
+else if (UH.init({ i18n: I18N, title: 'k.page', requireAuth: true, onLang: render, onReady: () => { if (newUserPromo) UH.toast(t('k.newUser'), 3500); } })) render();
+</script>
+</body>
+</html>

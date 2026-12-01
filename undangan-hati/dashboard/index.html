@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Papan Pemuka · Undangan Hati</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFF8F3">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='3' y='12' width='34' height='23' rx='5' fill='%23F7C6CE' stroke='%239E2A4B' stroke-width='2.2'/%3E%3Cpath d='M4.5 14 20 25 35.5 14' fill='none' stroke='%239E2A4B' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M20 19C13.5 14 11.5 7.5 16 6.2c2-.5 3.5.8 4 2.2.5-1.4 2-2.7 4-2.2 4.5 1.3 2.5 7.8-4 12.8Z' fill='%239E2A4B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/core.css">
+<link rel="stylesheet" href="../assets/card.css">
+<style>
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:32px 0 20px}
+.top h1{font-size:clamp(28px,5vw,40px);margin-top:6px}
+.top p{color:var(--muted);margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:24px}
+@media (min-width:820px){ .stats{grid-template-columns:repeat(4,1fr)} }
+.stat{display:flex;gap:12px;align-items:center;padding:16px;border-radius:20px;background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.stat i{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-style:normal;font-size:20px;background:var(--c)}
+.stat b{display:block;font-family:var(--f-serif);font-size:26px;line-height:1.1;font-variant-numeric:lining-nums}
+.stat span{font-size:12.5px;color:var(--muted)}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--white);border:1px solid var(--line);width:max-content;max-width:100%;margin-bottom:20px}
+.tabs button{border:0;background:none;padding:9px 20px;border-radius:999px;font-weight:600;font-size:14px;color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--rose);color:#fff}
+.tabs .n{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:999px;background:rgba(0,0,0,.08);font-size:11.5px}
+.tabs button[aria-selected="true"] .n{background:rgba(255,255,255,.25)}
+.view{padding-bottom:90px;position:relative;min-height:200px}
+
+/* cards grid */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.ccard{display:flex;flex-direction:column;border-radius:22px;background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow-sm);overflow:hidden;animation:fadeUp .4s ease both;transition:box-shadow .25s, transform .25s}
+.ccard:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.ccard .th{position:relative;padding:12px 12px 0}
+.ccard .th .uc-thumb{aspect-ratio:4/3.4;border-radius:14px}
+.ccard .th .badge{position:absolute;top:20px;left:20px;z-index:2}
+.ccard .bd{padding:12px 16px 4px;flex:1}
+.ccard h3{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ccard .meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--muted);margin-top:4px}
+.ccard .meta span{display:inline-flex;align-items:center;gap:4px}
+.ccard .meta .icon{width:13px;height:13px}
+.ccard .ft{display:flex;gap:6px;align-items:center;padding:12px 16px 14px}
+.ccard .ft .btn{flex:1;min-width:0;padding:9px 8px;font-size:13px}
+.ccard .ft .more{flex:none}
+.more{position:relative}
+.more-menu{position:absolute;right:0;bottom:calc(100% + 6px);z-index:10;min-width:180px;padding:6px;border-radius:16px;background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow-lg)}
+.more-menu button,.more-menu a{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border:0;border-radius:10px;background:none;font-size:13.5px;color:var(--ink);text-decoration:none;text-align:left}
+.more-menu button:hover,.more-menu a:hover{background:var(--blush-soft)}
+.more-menu .icon{width:16px;height:16px;color:var(--rose)}
+.more-menu .danger,.more-menu .danger .icon{color:var(--err)}
+.newcard{display:grid;place-items:center;align-content:center;gap:10px;min-height:300px;border-radius:22px;border:2px dashed rgba(158,42,75,.3);color:var(--rose);text-decoration:none;font-weight:600;transition:background .2s}
+.newcard:hover{background:var(--blush-soft)}
+.newcard i{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--blush-soft)}
+.newcard .icon{width:24px;height:24px}
+
+/* rsvp */
+.rbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.rbar select,.rbar input{padding:10px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);font:inherit;font-size:14px;color:var(--ink)}
+.rbar select{max-width:100%}
+.rbar input{flex:1;min-width:180px}
+.rbar .btn{margin-left:auto}
+.rsum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.rsum div{padding:14px;border-radius:16px;text-align:center;background:var(--c)}
+.rsum b{display:block;font-family:var(--f-serif);font-size:24px;font-variant-numeric:lining-nums}
+.rsum span{font-size:12px;color:var(--muted)}
+.rbar2{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tbl-wrap{border-radius:20px;background:var(--white);border:1px solid var(--line);overflow:hidden;box-shadow:var(--shadow-sm)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:12px 16px;text-align:left;vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--cream);font-weight:600}
+tr + tr td{border-top:1px solid rgba(158,42,75,.08)}
+td .nm{font-weight:600}
+td .msg{color:var(--muted);font-size:13px;margin-top:2px;max-width:420px}
+td.num{font-variant-numeric:tabular-nums lining-nums}
+@media (max-width:640px){
+  thead{display:none}
+  table,tbody,tr,td{display:block}
+  tr{padding:12px 14px}
+  td{padding:0}
+  td.c-pax,td.c-when{display:inline-block;font-size:12.5px;color:var(--muted);margin-right:12px;margin-top:6px}
+  td.c-st{float:right}
+}
+</style>
+</head>
+<body>
+<div class="page-loader" id="pageLoader"></div>
+<script src="../assets/core.js"></script>
+
+<header id="appbar"></header>
+
+<main class="container">
+  <div class="top">
+    <div><span class="eyebrow" data-i18n="d.eyebrow"></span><h1 id="hello"></h1><p data-i18n="d.sub"></p></div>
+    <a class="btn btn-primary" href="../templates/"><svg class="icon"><use href="#i-plus"/></svg><span data-i18n="d.new"></span></a>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tabCards" aria-selected="true" data-tab="cards"><span data-i18n="d.tabCards"></span><span class="n" id="nCards">0</span></button>
+    <button type="button" role="tab" id="tabRsvp" aria-selected="false" data-tab="rsvp"><span data-i18n="d.tabRsvp"></span><span class="n" id="nRsvp">0</span></button>
+  </div>
+  <section class="view" id="view" role="tabpanel"></section>
+</main>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/card.js"></script>
+<script>
+const I18N = {
+  bm: {
+    "d.page": "Papan Pemuka · Undangan Hati", "d.eyebrow": "Papan pemuka", "d.hello": "Hai, {name}", "d.sub": "Urus kad jemputan dan senarai RSVP anda di sini.",
+    "d.new": "Kad Baharu", "d.tabCards": "Kad Saya", "d.tabRsvp": "RSVP",
+    "d.sCards": "Jumlah kad", "d.sPub": "Diterbitkan", "d.sRsvp": "Jawapan RSVP", "d.sPax": "Tetamu hadir",
+    "d.emptyT": "Belum ada kad lagi", "d.emptyS": "Pilih templat dan cipta kad pertama anda dalam beberapa minit.",
+    "d.pick": "Pilih Templat", "d.seed": "Muat data contoh", "d.seeded": "Data contoh dimuatkan",
+    "d.edit": "Sunting", "d.share": "Kongsi", "d.publish": "Terbitkan", "d.view": "Lihat kad", "d.rsvps": "Lihat RSVP", "d.dup": "Salin kad", "d.del": "Padam",
+    "d.delT": "Padam “{n}”?", "d.delS": "Kad dan semua RSVP akan dipadam. Tindakan ini tidak boleh dibatalkan.", "d.deleted": "Kad dipadam",
+    "d.copyOf": "(salinan)", "d.duped": "Kad disalin sebagai draf", "d.updated": "Dikemas kini {d}", "d.newCard": "Cipta kad baharu",
+    "d.rCard": "Pilih kad", "d.rSearch": "Cari nama…", "d.csv": "Muat turun CSV", "d.rAll": "Semua", "d.rYes": "Hadir", "d.rNo": "Tidak hadir",
+    "d.rTotal": "Jawapan", "d.rPax": "Jumlah tetamu", "d.rNone": "Belum ada RSVP", "d.rNoneS": "Kongsi kad anda dan jawapan tetamu akan muncul di sini.",
+    "d.rNoMatch": "Tiada padanan untuk carian ini.", "d.rNoCards": "Tiada kad dengan RSVP", "d.rNoCardsS": "Hidupkan RSVP dalam editor untuk mula mengumpul jawapan.",
+    "d.cName": "Nama", "d.cSt": "Status", "d.cPax": "Tetamu", "d.cWhen": "Diterima", "d.pax": "{n} orang",
+    "d.share1": "Kongsi kad", "d.rsvpOff": "RSVP dimatikan untuk kad ini."
+  },
+  en: {
+    "d.page": "Dashboard · Undangan Hati", "d.eyebrow": "Dashboard", "d.hello": "Hi, {name}", "d.sub": "Manage your invitation cards and RSVP lists here.",
+    "d.new": "New Card", "d.tabCards": "My Cards", "d.tabRsvp": "RSVP",
+    "d.sCards": "Total cards", "d.sPub": "Published", "d.sRsvp": "RSVP replies", "d.sPax": "Guests attending",
+    "d.emptyT": "No cards yet", "d.emptyS": "Pick a template and create your first card in minutes.",
+    "d.pick": "Choose a Template", "d.seed": "Load sample data", "d.seeded": "Sample data loaded",
+    "d.edit": "Edit", "d.share": "Share", "d.publish": "Publish", "d.view": "View card", "d.rsvps": "View RSVPs", "d.dup": "Duplicate", "d.del": "Delete",
+    "d.delT": "Delete “{n}”?", "d.delS": "The card and all its RSVPs will be deleted. This can't be undone.", "d.deleted": "Card deleted",
+    "d.copyOf": "(copy)", "d.duped": "Card duplicated as a draft", "d.updated": "Updated {d}", "d.newCard": "Create a new card",
+    "d.rCard": "Choose card", "d.rSearch": "Search name…", "d.csv": "Download CSV", "d.rAll": "All", "d.rYes": "Attending", "d.rNo": "Not attending",
+    "d.rTotal": "Replies", "d.rPax": "Total guests", "d.rNone": "No RSVPs yet", "d.rNoneS": "Share your card and guest replies will appear here.",
+    "d.rNoMatch": "Nothing matches this search.", "d.rNoCards": "No cards with RSVP", "d.rNoCardsS": "Turn on RSVP in the editor to start collecting replies.",
+    "d.cName": "Name", "d.cSt": "Status", "d.cPax": "Guests", "d.cWhen": "Received", "d.pax": "{n} pax",
+    "d.share1": "Share card", "d.rsvpOff": "RSVP is turned off for this card."
+  }
+};
+
+const { $, $$, esc, t } = UH;
+const D = UHData;
+const params = new URLSearchParams(location.search);
+let tab = params.get('tab') === 'rsvp' ? 'rsvp' : 'cards';
+let rCard = params.get('c') || '', rFilter = 'all', rQuery = '';
+
+const cardName = c => [c.names.a, c.names.b].filter(Boolean).join(' & ') || '—';
+const when = ts => new Intl.DateTimeFormat(UH.lang === 'en' ? 'en-GB' : 'ms-MY', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(ts));
+
+function renderStats() {
+  const list = D.cards.list();
+  const all = list.flatMap(c => D.rsvps.list(c.id));
+  const pax = all.reduce((s, r) => s + (r.attend === 'yes' ? r.pax : 0), 0);
+  $('#stats').innerHTML = [
+    ['💌', 'var(--blush-soft)', list.length, 'd.sCards'],
+    ['✅', 'var(--ok-soft)', list.filter(c => c.status === 'published').length, 'd.sPub'],
+    ['📋', 'var(--gold-soft)', all.length, 'd.sRsvp'],
+    ['👥', 'var(--lav-soft)', pax, 'd.sPax']
+  ].map(([e, c, n, k]) => `<div class="stat"><i style="--c:${c}">${e}</i><div><b>${n}</b><span>${t(k)}</span></div></div>`).join('');
+  $('#nCards').textContent = list.length;
+  $('#nRsvp').textContent = all.length;
+  const a = UH.auth.get();
+  $('#hello').textContent = t('d.hello', { name: (a?.name || '').split(' ')[0] });
+}
+
+function renderCards() {
+  const list = D.cards.list();
+  if (!list.length) {
+    $('#view').innerHTML = `<div class="empty panel"><div class="big">💌</div><h3>${t('d.emptyT')}</h3><p>${t('d.emptyS')}</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn btn-primary" href="../templates/">${t('d.pick')}</a>
+      <button class="btn btn-ghost" type="button" id="seed">${t('d.seed')}</button></div></div>`;
+    return;
+  }
+  $('#view').innerHTML = `<div class="cgrid">${list.map((c, i) => {
+    const pub = c.status === 'published', n = D.rsvps.list(c.id).length;
+    return `<article class="ccard" style="animation-delay:${i * .05}s">
+      <div class="th"><span class="badge ${pub ? 'badge-ok' : 'badge-grey'}">${t('st.' + c.status)}</span>${UHCard.thumb(c)}</div>
+      <div class="bd"><h3>${esc(cardName(c))}</h3>
+        <div class="meta"><span>${t('ev.' + c.event)}</span><span><svg class="icon"><use href="#i-cal"/></svg>${esc(UHCard.fmtDate(c.date, UH.lang, { day: 'numeric', month: 'short', year: 'numeric' }))}</span>
+        ${c.features?.rsvp ? `<span><svg class="icon"><use href="#i-users"/></svg>${n} RSVP</span>` : ''}${c.plan ? `<span>👑 ${t('plan.' + c.plan)}</span>` : ''}</div></div>
+      <div class="ft">
+        <a class="btn btn-ghost" href="../editor/?c=${encodeURIComponent(c.id)}"><svg class="icon"><use href="#i-edit"/></svg>${t('d.edit')}</a>
+        <a class="btn btn-primary" href="../${pub ? 'share' : 'checkout'}/?c=${encodeURIComponent(c.id)}">${pub ? `<svg class="icon"><use href="#i-share"/></svg>${t('d.share')}` : t('d.publish')}</a>
+        <div class="more"><button class="icon-btn" type="button" data-more="${esc(c.id)}" aria-haspopup="true" aria-expanded="false" aria-label="More"><span aria-hidden="true" style="font-size:20px;line-height:1">⋯</span></button></div>
+      </div></article>`;
+  }).join('')}
+    <a class="newcard" href="../templates/"><i><svg class="icon"><use href="#i-plus"/></svg></i>${t('d.newCard')}</a></div>`;
+}
+
+function openMore(btn) {
+  closeMore();
+  const c = D.cards.get(btn.dataset.more); if (!c) return;
+  const m = document.createElement('div'); m.className = 'more-menu'; m.setAttribute('role', 'menu');
+  m.innerHTML = `<a href="../card/?c=${encodeURIComponent(c.id)}${c.status === 'published' ? '' : '&preview=1'}" target="_blank" rel="noopener"><svg class="icon"><use href="#i-eye"/></svg>${t('d.view')}</a>
+    ${c.features?.rsvp ? `<button type="button" data-act="rsvp"><svg class="icon"><use href="#i-users"/></svg>${t('d.rsvps')}</button>` : ''}
+    <button type="button" data-act="dup"><svg class="icon"><use href="#i-copy"/></svg>${t('d.dup')}</button>
+    <button type="button" data-act="del" class="danger"><svg class="icon"><use href="#i-trash"/></svg>${t('d.del')}</button>`;
+  m.dataset.id = c.id;
+  btn.parentElement.appendChild(m); btn.setAttribute('aria-expanded', 'true');
+}
+function closeMore() { $$('.more-menu').forEach(m => { m.previousElementSibling?.setAttribute('aria-expanded', 'false'); m.remove(); }); }
+
+function renderRsvp() {
+  const withRsvp = D.cards.list().filter(c => c.features?.rsvp || D.rsvps.list(c.id).length);
+  if (!withRsvp.length) {
+    $('#view').innerHTML = `<div class="empty panel"><div class="big">📋</div><h3>${t('d.rNoCards')}</h3><p>${t('d.rNoCardsS')}</p></div>`;
+    return;
+  }
+  if (!withRsvp.some(c => c.id === rCard)) rCard = withRsvp[0].id;
+  const card = D.cards.get(rCard);
+  const all = D.rsvps.list(rCard);
+  const yes = all.filter(r => r.attend === 'yes'), no = all.filter(r => r.attend === 'no');
+  const q = rQuery.trim().toLowerCase();
+  const rows = all.filter(r => (rFilter === 'all' || r.attend === rFilter) && (!q || r.name.toLowerCase().includes(q) || (r.msg || '').toLowerCase().includes(q)));
+  $('#view').innerHTML = `
+    <div class="rbar">
+      <select id="rCard" aria-label="${t('d.rCard')}">${withRsvp.map(c => `<option value="${esc(c.id)}" ${c.id === rCard ? 'selected' : ''}>${esc(cardName(c))} · ${t('ev.' + c.event)}</option>`).join('')}</select>
+      <a class="btn btn-ghost btn-sm" href="../share/?c=${encodeURIComponent(rCard)}"><svg class="icon"><use href="#i-share"/></svg>${t('d.share1')}</a>
+      <button class="btn btn-primary btn-sm" type="button" id="csv" ${all.length ? '' : 'disabled'}><svg class="icon"><use href="#i-download"/></svg>${t('d.csv')}</button>
+    </div>
+    ${card && !card.features?.rsvp ? `<p class="demo-note" style="margin-bottom:14px">${t('d.rsvpOff')}</p>` : ''}
+    <div class="rsum">
+      <div style="--c:var(--gold-soft)"><b>${all.length}</b><span>${t('d.rTotal')}</span></div>
+      <div style="--c:var(--ok-soft)"><b>${yes.length}</b><span>${t('d.rYes')}</span></div>
+      <div style="--c:var(--lav-soft)"><b>${yes.reduce((s, r) => s + r.pax, 0)}</b><span>${t('d.rPax')}</span></div>
+    </div>
+    ${all.length ? `<div class="rbar2">
+      <div class="chips" role="group">${[['all', 'd.rAll', all.length], ['yes', 'd.rYes', yes.length], ['no', 'd.rNo', no.length]].map(([v, k, n]) =>
+        `<button type="button" class="chip" data-rf="${v}" aria-pressed="${rFilter === v}">${t(k)} · ${n}</button>`).join('')}</div>
+      <div class="rbar" style="margin:0;flex:1;justify-content:flex-end"><input type="search" id="rq" value="${esc(rQuery)}" placeholder="${t('d.rSearch')}" aria-label="${t('d.rSearch')}" style="max-width:280px"></div>
+    </div>
+    <div class="tbl-wrap">${rows.length ? `<table><thead><tr><th>${t('d.cName')}</th><th>${t('d.cSt')}</th><th>${t('d.cPax')}</th><th>${t('d.cWhen')}</th></tr></thead><tbody>
+      ${rows.map(r => `<tr><td><div class="nm">${esc(r.name)}</div>${r.msg ? `<div class="msg">“${esc(r.msg)}”</div>` : ''}</td>
+        <td class="c-st"><span class="badge ${r.attend === 'yes' ? 'badge-ok' : 'badge-grey'}">${t(r.attend === 'yes' ? 'd.rYes' : 'd.rNo')}</span></td>
+        <td class="c-pax num">${r.attend === 'yes' ? t('d.pax', { n: r.pax }) : '—'}</td><td class="c-when num">${esc(when(r.at))}</td></tr>`).join('')}
+      </tbody></table>` : `<p class="muted" style="padding:28px;text-align:center">${t('d.rNoMatch')}</p>`}</div>`
+    : `<div class="empty panel"><div class="big">💬</div><h3>${t('d.rNone')}</h3><p>${t('d.rNoneS')}</p><a class="btn btn-primary" href="../share/?c=${encodeURIComponent(rCard)}">${t('d.share1')}</a></div>`}`;
+}
+
+function exportCsv() {
+  const card = D.cards.get(rCard), rows = D.rsvps.list(rCard);
+  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const head = [t('d.cName'), t('d.cSt'), t('d.cPax'), 'Message', t('d.cWhen')];
+  const lines = [head.map(q).join(','), ...rows.map(r => [r.name, t(r.attend === 'yes' ? 'd.rYes' : 'd.rNo'), r.pax, r.msg, new Date(r.at).toISOString()].map(q).join(','))];
+  const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'rsvp-' + (card?.slug || 'kad') + '.csv'; a.dataset.noLoader = '';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+async function render(withLoader) {
+  renderStats();
+  const done = withLoader ? UH.showLocal($('#view')) : null;
+  if (tab === 'cards') renderCards(); else renderRsvp();
+  $$('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+  if (done) { await UH.wait(350); done(); }
+}
+function setUrl() {
+  const u = new URLSearchParams(); if (tab === 'rsvp') { u.set('tab', 'rsvp'); if (rCard) u.set('c', rCard); }
+  history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u : ''));
+}
+
+/* ---------- events ---------- */
+$$('.tabs button').forEach(b => b.addEventListener('click', () => { if (tab === b.dataset.tab) return; tab = b.dataset.tab; setUrl(); render(true); }));
+document.addEventListener('click', async e => {
+  if (e.target.closest('#seed')) { D.seedDemo(); UH.toast(t('d.seeded')); render(true); return; }
+  const mb = e.target.closest('[data-more]');
+  if (mb) { e.stopPropagation(); mb.getAttribute('aria-expanded') === 'true' ? closeMore() : openMore(mb); return; }
+  const act = e.target.closest('[data-act]');
+  if (act) {
+    const id = act.closest('.more-menu').dataset.id, c = D.cards.get(id); closeMore(); if (!c) return;
+    if (act.dataset.act === 'rsvp') { tab = 'rsvp'; rCard = id; rFilter = 'all'; setUrl(); render(true); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    if (act.dataset.act === 'dup') {
+      const copy = D.newCard(c.template, { ...JSON.parse(JSON.stringify(c)), id: undefined, status: 'draft', plan: null, paidAt: null, guests: [], createdAt: Date.now() });
+      copy.id = 'c-' + Math.random().toString(36).slice(2, 10);
+      copy.names = { ...copy.names, a: copy.names.a + ' ' + t('d.copyOf') };
+      copy.slug = D.slugify(copy.names.a + ' ' + copy.id.slice(-4));
+      D.cards.save(copy); UH.toast(t('d.duped')); render(true);
+    }
+    if (act.dataset.act === 'del') {
+      const ok = await UH.confirmBox({ title: t('d.delT', { n: cardName(c) }), text: t('d.delS'), ok: t('d.del'), danger: true });
+      if (ok) { D.cards.remove(id); UH.toast(t('d.deleted')); render(true); }
+    }
+    return;
+  }
+  if (!e.target.closest('.more-menu')) closeMore();
+  const rf = e.target.closest('[data-rf]'); if (rf) { rFilter = rf.dataset.rf; renderRsvp(); }
+  if (e.target.closest('#csv')) exportCsv();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMore(); });
+document.addEventListener('change', e => { if (e.target.id === 'rCard') { rCard = e.target.value; rFilter = 'all'; rQuery = ''; setUrl(); render(true); } });
+let rqT;
+document.addEventListener('input', e => {
+  if (e.target.id !== 'rq') return;
+  clearTimeout(rqT); rqT = setTimeout(() => { rQuery = e.target.value; renderRsvp(); const i = $('#rq'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }, 250);
+});
+
+if (UH.init({ i18n: I18N, title: 'd.page', requireAuth: true, active: 'dashboard', onLang: () => render() })) render();
+</script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jemputan · Undangan Hati</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFF8F3">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='3' y='12' width='34' height='23' rx='5' fill='%23F7C6CE' stroke='%239E2A4B' stroke-width='2.2'/%3E%3Cpath d='M4.5 14 20 25 35.5 14' fill='none' stroke='%239E2A4B' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M20 19C13.5 14 11.5 7.5 16 6.2c2-.5 3.5.8 4 2.2.5-1.4 2-2.7 4-2.2 4.5 1.3 2.5 7.8-4 12.8Z' fill='%239E2A4B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/core.css">
+<link rel="stylesheet" href="../assets/card.css">
+<style>
+body{background:#2b1d22}
+.stage{min-height:100vh;display:flex;justify-content:center}
+.stage::before{content:"";position:fixed;inset:0;background:var(--page-bg, var(--cream));filter:blur(0);opacity:.9;z-index:-1}
+.sheet{width:100%;max-width:480px;min-height:100vh;box-shadow:0 0 80px -20px rgba(0,0,0,.45)}
+.sheet .uc{min-height:100vh}
+.pv-banner{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:9px 14px;background:var(--ink);color:#fff;font-size:12.5px;text-align:center}
+.pv-banner a{color:var(--gold);font-weight:600}
+
+/* envelope overlay */
+.env{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;background:var(--uc-bg);color:var(--uc-fg);transition:opacity .7s ease .5s, visibility .7s ease .5s}
+.env.open{opacity:0;visibility:hidden}
+.env-to{font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.env-guest{font-family:"Playfair Display", serif;font-size:22px;font-weight:600;margin-top:4px}
+.env-box{position:relative;width:min(300px,78vw);aspect-ratio:1.45;perspective:900px}
+.env-back{position:absolute;inset:0;border-radius:12px;background:color-mix(in srgb, var(--uc-ac) 30%, #fff);box-shadow:0 30px 60px -25px rgba(0,0,0,.5)}
+.env-letter{position:absolute;left:8%;right:8%;top:10%;bottom:8%;border-radius:8px;background:#fffdf9;color:#5a3a44;display:grid;place-items:center;transition:transform .8s cubic-bezier(.3,.7,.2,1) .35s;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.env-letter span{font-family:var(--uc-script, "Great Vibes"), cursive;font-style:var(--uc-nstyle, normal);font-size:calc(28px * var(--uc-fs, 1));color:var(--uc-ac);padding:0 8px;text-align:center;line-height:1.2}
+.env-front{position:absolute;inset:0;border-radius:12px;overflow:hidden;pointer-events:none}
+.env-front::before,.env-front::after{content:"";position:absolute;bottom:0;width:60%;height:100%;background:color-mix(in srgb, var(--uc-ac) 42%, #fff)}
+.env-front::before{left:0;clip-path:polygon(0 0, 100% 62%, 100% 100%, 0 100%)}
+.env-front::after{right:0;clip-path:polygon(100% 0, 0 62%, 0 100%, 100% 100%);background:color-mix(in srgb, var(--uc-ac) 36%, #fff)}
+.env-flap{position:absolute;left:0;right:0;top:0;height:62%;transform-origin:top;transition:transform .6s ease, z-index 0s .3s;z-index:3;
+  background:color-mix(in srgb, var(--uc-ac) 55%, #fff);clip-path:polygon(0 0, 100% 0, 50% 100%);border-radius:12px 12px 0 0}
+.env-seal{position:absolute;z-index:4;left:50%;top:62%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;
+  background:radial-gradient(circle at 35% 30%, #c4405f, #7C1E3A);color:#fff;box-shadow:0 6px 18px -4px rgba(0,0,0,.45);transition:transform .3s, opacity .3s;animation:sealPulse 2s ease-in-out infinite}
+.env-seal svg{width:24px;height:24px;fill:currentColor}
+@keyframes sealPulse{0%,100%{box-shadow:0 6px 18px -4px rgba(0,0,0,.45),0 0 0 0 rgba(196,64,95,.45)}50%{box-shadow:0 6px 18px -4px rgba(0,0,0,.45),0 0 0 14px rgba(196,64,95,0)}}
+.env.opening .env-seal{opacity:0;transform:translate(-50%,-50%) scale(.6)}
+.env.opening .env-flap{transform:rotateX(180deg);z-index:0}
+.env.opening .env-letter{transform:translateY(-38%)}
+.env-btn{padding:13px 26px;border-radius:999px;border:0;background:var(--uc-fg);color:#fff;font:600 14.5px "Poppins", sans-serif;cursor:pointer;box-shadow:0 12px 26px -12px rgba(0,0,0,.5)}
+.env.is-dark .env-btn{background:var(--uc-ac);color:#2b1a12}
+.env-kick{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--uc-ac);font-weight:600}
+.env-names{font-family:var(--uc-script, "Great Vibes"), cursive;font-style:var(--uc-nstyle, normal);font-weight:var(--uc-nweight, 400);font-size:calc(44px * var(--uc-fs, 1));line-height:1.2;margin-top:6px;word-break:break-word}
+
+/* floating music button */
+.mbtn{position:fixed;z-index:60;right:max(16px, calc(50% - 240px + 16px));bottom:20px;width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;
+  background:rgba(255,255,255,.92);color:var(--rose);box-shadow:0 10px 24px -8px rgba(0,0,0,.35)}
+.mbtn svg{width:20px;height:20px;fill:currentColor}
+.mbtn.on{animation:spinSlow 6s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.notfound{min-height:100vh;display:grid;place-items:center;background:var(--cream);padding:24px}
+@media (prefers-reduced-motion:reduce){ .mbtn.on{animation:none} .env-seal{animation:none} }
+</style>
+</head>
+<body>
+<div class="page-loader" id="pageLoader"></div>
+<script src="../assets/core.js"></script>
+<div id="root"></div>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/card.js"></script>
+<script>
+const I18N = {
+  bm: { "c.page": "Jemputan · Undangan Hati", "c.preview": "Mod pratonton. Tetamu tidak akan nampak bar ini.", "c.draft": "Kad ini masih draf.", "c.edit": "Kembali sunting",
+    "c.nf": "Jemputan tidak ditemui", "c.nfS": "Pautan mungkin salah atau kad telah dipadam.", "c.home": "Ke laman utama" },
+  en: { "c.page": "Invitation · Undangan Hati", "c.preview": "Preview mode. Guests won't see this bar.", "c.draft": "This card is still a draft.", "c.edit": "Back to editor",
+    "c.nf": "Invitation not found", "c.nfS": "The link may be wrong or the card was deleted.", "c.home": "Go to home page" }
+};
+const ENV = {
+  bm: { to: 'Kepada', guest: 'Tetamu yang dihormati', open: 'Buka Jemputan', tap: 'Tekan meterai untuk membuka' },
+  en: { to: 'Dear', guest: 'Honoured guest', open: 'Open Invitation', tap: 'Tap the seal to open' }
+};
+
+const { $, esc, t } = UH;
+const D = UHData;
+const params = new URLSearchParams(location.search);
+const hash = new URLSearchParams(location.hash.slice(1));
+const isPreview = params.get('preview') === '1';
+
+/* the card comes from this browser's storage, or from the link itself (#d=...) so it opens on any device */
+let card = params.get('c') ? D.cards.get(params.get('c')) : null;
+if (!card && hash.get('d')) card = D.decode(hash.get('d'));
+
+if (!card) {
+  UH.init({ i18n: I18N, title: 'c.page', demoReset: false });
+  $('#root').innerHTML = `<div class="notfound"><div class="empty"><div class="big">💌</div><h3 data-i18n="c.nf"></h3><p data-i18n="c.nfS"></p>
+    <a class="btn btn-primary" href="../" data-i18n="c.home"></a></div></div>`;
+  UH.apply();
+} else {
+  const P = D.PALETTES[card.palette] || D.PALETTES.rose;
+  const e = ENV[card.lang === 'en' ? 'en' : 'bm'];
+  const guest = (params.get('to') || '').trim().slice(0, 50);
+  const names = [card.names.a, card.names.b].filter(Boolean).join(' & ');
+  document.documentElement.style.setProperty('--page-bg', P.bg);
+  const F = UHCard.fontOf(card); UHCard.loadFont(F.gf);
+
+  const showBanner = isPreview || card.status !== 'published';
+  $('#root').innerHTML = `
+    ${showBanner ? `<div class="pv-banner"><span>👁 ${t(card.status !== 'published' && !isPreview ? 'c.draft' : 'c.preview')}</span>${D.cards.get(card.id) ? `<a href="../editor/?c=${encodeURIComponent(card.id)}">${t('c.edit')}</a>` : ''}</div>` : ''}
+    <div class="env ${P.dark ? 'is-dark' : ''}" id="env" style="--uc-bg:${P.bg};--uc-fg:${P.fg};--uc-ac:${P.ac};--uc-script:${F.css};--uc-nstyle:${F.italic ? 'italic' : 'normal'};--uc-nweight:${F.weight || 400};--uc-fs:${F.scale}">
+      <div><p class="env-kick">${esc(UHCard.kicker(card))}</p><p class="env-names">${esc(names)}</p></div>
+      <div class="env-box">
+        <div class="env-back"></div>
+        <div class="env-letter"><span>${esc(names)}</span></div>
+        <div class="env-front"></div>
+        <div class="env-flap"></div>
+        <button class="env-seal" type="button" aria-label="${e.open}"><svg aria-hidden="true"><use href="#i-heart"/></svg></button>
+      </div>
+      <div><p class="env-to">${e.to}</p><p class="env-guest">${esc(guest || e.guest)}</p></div>
+      <button class="env-btn" type="button" id="envBtn">${e.open}</button>
+    </div>
+    <div class="stage"><div class="sheet" id="sheet"></div></div>
+    ${card.music && card.music !== 'none' ? `<button class="mbtn" type="button" id="mbtn" aria-label="Music" hidden><svg aria-hidden="true"><use href="#i-music"/></svg></button>` : ''}`;
+
+  UHCard.mount($('#sheet'), card, { mode: 'full' });
+  document.title = names + ' · ' + UHCard.kicker(card);
+  UH.init({ i18n: I18N, demoReset: false, minLoader: 600 });
+  document.body.classList.add('modal-open');
+
+  const env = $('#env');
+  const open = () => {
+    if (env.classList.contains('opening')) return;
+    env.classList.add('opening');
+    if (card.music && card.music !== 'none') { UHCard.Music.play(card.music); const m = $('#mbtn'); m.hidden = false; m.classList.add('on'); }
+    setTimeout(() => { env.classList.add('open'); document.body.classList.remove('modal-open'); }, UH.reduceMotion ? 0 : 900);
+    setTimeout(() => env.remove(), UH.reduceMotion ? 50 : 2200);
+  };
+  $('.env-seal').addEventListener('click', open);
+  $('#envBtn').addEventListener('click', open);
+
+  const mb = $('#mbtn');
+  if (mb) mb.addEventListener('click', () => {
+    const M = UHCard.Music;
+    if (M.playing) { M.stop(); mb.classList.remove('on'); mb.querySelector('use').setAttribute('href', '#i-pause'); }
+    else { M.play(card.music); mb.classList.add('on'); mb.querySelector('use').setAttribute('href', '#i-music'); }
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && UHCard.Music.playing) { UHCard.Music.stop(); mb && (mb.classList.remove('on'), mb.querySelector('use').setAttribute('href', '#i-pause')); } });
+}
+</script>
+</body>
+</html>

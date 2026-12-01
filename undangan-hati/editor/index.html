@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor · Undangan Hati</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFF8F3">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='3' y='12' width='34' height='23' rx='5' fill='%23F7C6CE' stroke='%239E2A4B' stroke-width='2.2'/%3E%3Cpath d='M4.5 14 20 25 35.5 14' fill='none' stroke='%239E2A4B' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M20 19C13.5 14 11.5 7.5 16 6.2c2-.5 3.5.8 4 2.2.5-1.4 2-2.7 4-2.2 4.5 1.3 2.5 7.8-4 12.8Z' fill='%239E2A4B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/core.css">
+<link rel="stylesheet" href="../assets/card.css">
+<style>
+/* ===== top bar ===== */
+.ed-bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;height:64px;padding:0 14px;background:rgba(255,248,243,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(158,42,75,.1)}
+.ed-title{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.ed-title strong{font-family:var(--f-serif);font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw}
+.ed-title .sub{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.save-state{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.save-state.saving::before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid var(--blush);border-top-color:var(--rose);animation:spin .7s linear infinite}
+.ed-bar .right{display:flex;align-items:center;gap:8px;margin-left:auto}
+.ed-bar .lbl-long{display:none}
+@media (min-width:760px){ .ed-bar .lbl-long{display:inline} .ed-bar{padding:0 22px} }
+@media (max-width:420px){ .ed-bar .lang{display:none} }
+
+/* ===== layout ===== */
+.ed{display:grid}
+.ed-panel{padding:16px 14px 110px}
+.ed-stage{display:none}
+/* drag handle on the panel's right edge (desktop only) */
+.ed-resize{display:none;position:absolute;z-index:20;top:0;bottom:0;left:calc(var(--pw, 420px) - 6px);width:12px;cursor:col-resize;touch-action:none;outline:none}
+.ed-resize::before{content:"";position:absolute;left:5px;top:0;bottom:0;width:2px;background:transparent;transition:background .2s}
+.ed-resize i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:6px;height:44px;border-radius:999px;background:rgba(158,42,75,.22);transition:background .2s, height .2s}
+.ed-resize:hover::before,.ed-resize:focus-visible::before,body.resizing .ed-resize::before{background:var(--rose)}
+.ed-resize:hover i,.ed-resize:focus-visible i,body.resizing .ed-resize i{background:var(--rose);height:60px}
+.ed-resize::after{content:attr(data-w) "px";position:absolute;left:18px;top:50%;transform:translateY(-50%);padding:4px 9px;border-radius:999px;background:var(--ink);color:#fff;font-size:11.5px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
+body.resizing .ed-resize::after,.ed-resize:focus-visible::after{opacity:1}
+body.resizing{cursor:col-resize;user-select:none}
+body.resizing .ed-panel,body.resizing .ed-stage{pointer-events:none}
+@media (min-width:960px){
+  body{overflow:hidden}
+  .ed{position:relative;grid-template-columns:var(--pw, 420px) 1fr;height:calc(100vh - 64px)}
+  .ed-resize{display:block !important}
+  .ed-panel{overflow-y:auto;padding:20px 20px 90px;border-right:1px solid rgba(158,42,75,.1);background:rgba(255,255,255,.45);scrollbar-width:thin}
+  .ed-stage{display:flex}
+  .ed-mtabs{display:none !important}
+}
+.ed-stage{position:relative;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;overflow:hidden;
+  background:radial-gradient(circle at 20% 15%, rgba(247,198,206,.5), transparent 45%), radial-gradient(circle at 85% 85%, rgba(183,201,168,.4), transparent 45%), var(--cream)}
+.ed-stage::before{content:"";position:absolute;inset:0;opacity:.45;background-image:radial-gradient(circle at 10px 10px, rgba(212,168,87,.35) 1.2px, transparent 1.6px);background-size:28px 28px;pointer-events:none}
+.phone-wrap{position:relative;flex:none}
+.phone-wrap .phone{position:absolute;top:0;left:0;transform-origin:top left}
+.stage-note{position:relative;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.stage-note::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(78,154,94,.18)}
+
+/* mobile tab switch */
+@media (min-width:960px){ .demo-reset{left:auto;right:20px} }
+.ed-mtabs{position:fixed;z-index:60;left:50%;bottom:16px;transform:translateX(-50%);display:flex;padding:4px;border-radius:999px;background:var(--ink);box-shadow:0 14px 30px -10px rgba(0,0,0,.45)}
+.ed-mtabs button{display:flex;align-items:center;gap:7px;border:0;background:none;color:rgba(255,255,255,.75);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600}
+.ed-mtabs button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+.ed-mtabs .icon{width:17px;height:17px}
+@media (max-width:959px){
+  .ed[data-tab="preview"] .ed-panel{display:none}
+  .ed[data-tab="preview"] .ed-stage{display:flex;min-height:calc(100vh - 64px);justify-content:flex-start;padding-top:20px;padding-bottom:90px}
+  .demo-reset{bottom:80px}
+}
+
+/* ===== accordion ===== */
+.acc{margin-bottom:12px;border-radius:20px;background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow-sm);transition:box-shadow .25s}
+.acc.open{box-shadow:var(--shadow)}
+.acc-h{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:0;background:none;text-align:left}
+.acc-ico{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:20px;background:var(--c, var(--blush-soft))}
+.acc-h b{display:block;font-size:15px}
+.acc-h small{display:block;font-size:12.5px;color:var(--muted);line-height:1.35}
+.acc-h .chev{margin-left:auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--blush-soft);color:var(--rose);transition:transform .3s}
+.acc-h .chev .icon{width:16px;height:16px}
+.acc.open .acc-h .chev{transform:rotate(180deg)}
+.acc-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.acc.open .acc-b{grid-template-rows:1fr}
+.acc-b > div{overflow:hidden}
+.acc-in{padding:4px 16px 18px}
+
+/* template strip */
+.tstrip{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;margin:0 -2px;scrollbar-width:thin;scroll-snap-type:x proximity}
+.topt{flex:0 0 96px;border:0;background:none;padding:0;text-align:center;scroll-snap-align:start}
+.topt .uc-thumb{border-radius:12px;padding:8px 6px;box-shadow:0 0 0 2px transparent, var(--shadow-sm);transition:box-shadow .2s, transform .2s}
+.topt .uc-thumb .t-n{font-size:calc(14px * var(--uc-fs, 1))}
+.topt .uc-thumb .t-k{font-size:5.5px;letter-spacing:.14em}
+.topt .uc-thumb .t-orn{font-size:9px;letter-spacing:3px}
+.topt .uc-thumb .t-d{font-size:6.5px}
+.topt .uc-thumb .t-l{margin:5px 0 4px;width:26px}
+.topt .uc-thumb .t-ph{width:28px;height:28px;margin-bottom:4px}
+.topt .uc-thumb::before{inset:5px;border-radius:8px}
+.topt[aria-pressed="true"] .uc-thumb{box-shadow:0 0 0 3px var(--rose), var(--shadow)}
+.topt:hover .uc-thumb{transform:translateY(-2px)}
+.topt span{display:block;margin-top:6px;font-size:11.5px;font-weight:500;line-height:1.25}
+.link-more{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;text-decoration:none;margin-bottom:14px}
+.link-more .icon{width:14px;height:14px}
+.reset-link{border:0;background:none;padding:0;font-size:12px;font-weight:600;color:var(--rose);text-decoration:underline;text-underline-offset:2px}
+.map-in{position:relative}
+.map-in .icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--rose);pointer-events:none}
+.field .map-in input#fMap{padding-left:40px;padding-right:38px}
+.map-x{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;border:0;background:var(--blush-soft);color:var(--rose);font-size:17px;line-height:1}
+.map-st{font-size:12.5px;margin-top:6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.map-st:empty{display:none}
+.map-st.ok{color:var(--ok)}
+.map-st.bad{color:var(--err)}
+.map-st a{font-weight:600}
+.map-field.bad input#fMap{border-color:var(--err)}
+.map-sug{position:relative;margin-top:10px;padding:14px;border-radius:16px;background:linear-gradient(135deg,var(--gold-soft),var(--blush-soft));border:1px solid rgba(212,168,87,.45);animation:fadeUp .3s ease both}
+.map-sug .sh{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;margin-bottom:10px;padding-right:24px}
+.map-sug .src{display:block;font-weight:400;font-size:11.5px;color:var(--muted)}
+.map-sug .x{position:absolute;top:8px;right:8px;width:26px;height:26px;border:0;border-radius:50%;background:rgba(255,255,255,.7);color:var(--muted);font-size:16px;line-height:1}
+.sug-row{display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border-radius:12px;background:rgba(255,255,255,.75);margin-bottom:6px}
+.sug-row .tx{flex:1;min-width:0}
+.sug-row small{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.sug-row b{display:block;font-size:13.5px;font-weight:500;line-height:1.4;word-break:break-word}
+.sug-row .use{flex:none;padding:5px 12px;border-radius:999px;border:1.5px solid var(--rose);background:#fff;color:var(--rose);font-size:12px;font-weight:600}
+.sug-row .done{flex:none;font-size:12px;color:var(--ok);font-weight:600;padding:5px 0}
+.map-sug .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.map-sug .acts .btn{padding:8px 14px;font-size:12.5px}
+.map-sug .note{font-size:11.5px;color:var(--muted);margin-top:8px}
+.map-sug .ld{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.map-sug .ld::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid var(--blush);border-top-color:var(--rose);animation:spin .7s linear infinite}
+.map-how{margin-top:8px;font-size:12.5px;color:var(--muted)}
+.map-how summary{cursor:pointer;font-weight:600;color:var(--rose);width:max-content}
+.map-how ol{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}
+.row3{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px}
+@media (max-width:420px){ .row3{grid-template-columns:1fr 1fr} .row3 .field:first-child{grid-column:1/-1} }
+
+/* swatches & fonts */
+.pals{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.pal{display:grid;justify-items:center;gap:5px;border:0;background:none;padding:4px;border-radius:14px;font-size:11.5px;font-weight:500;color:var(--muted)}
+.pal i{width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 3px rgba(255,255,255,.85), 0 3px 10px -3px rgba(0,0,0,.25);position:relative;transition:transform .2s}
+.pal i::after{content:"";position:absolute;right:-2px;bottom:-2px;width:16px;height:16px;border-radius:50%;background:var(--ac);border:2px solid #fff}
+.pal[aria-pressed="true"]{color:var(--rose);font-weight:600}
+.pal[aria-pressed="true"] i{transform:scale(1.08);box-shadow:0 0 0 3px var(--rose), inset 0 0 0 3px rgba(255,255,255,.85)}
+.fonts{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-bottom:14px}
+.tfonts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.fnt b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;height:36px;display:flex !important;align-items:center;justify-content:center}
+.sz{display:grid;gap:6px;margin:0 0 16px;padding:12px 14px;border-radius:14px;background:var(--cream)}
+.sz label{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600}
+.sz output{min-width:46px;padding:2px 8px;border-radius:999px;background:var(--white);border:1px solid var(--line);text-align:center;font-size:12px;color:var(--rose);font-variant-numeric:tabular-nums lining-nums}
+.sz input[type=range]{width:100%;accent-color:var(--rose);margin:0}
+.sz .ends{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.lbl-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:600;margin-bottom:8px}
+.fnt{padding:10px 6px 8px;border-radius:14px;border:1.5px solid var(--line);background:var(--cream);text-align:center;transition:all .2s}
+.fnt b{display:block;font-size:24px;font-weight:400;line-height:1.2;color:var(--ink)}
+.fnt span{font-size:11.5px;color:var(--muted);font-weight:500}
+.fnt[aria-pressed="true"]{border-color:var(--rose);background:var(--white);box-shadow:0 0 0 3px rgba(158,42,75,.12)}
+.drop{display:flex;align-items:center;gap:14px;padding:14px;border-radius:16px;border:1.5px dashed rgba(158,42,75,.35);background:var(--cream);cursor:pointer;transition:all .2s}
+.drop:hover,.drop.over{border-color:var(--rose);background:var(--blush-soft)}
+.drop .ph{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--white);color:var(--rose);overflow:hidden}
+.drop .ph img{width:100%;height:100%;object-fit:cover}
+.drop .ph .icon{width:24px;height:24px}
+.drop b{display:block;font-size:14px}
+.drop small{font-size:12px;color:var(--muted)}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+
+/* music & features */
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--cream);cursor:pointer;transition:all .2s}
+.opt:has(input:checked){border-color:var(--rose);background:var(--white);box-shadow:0 0 0 3px rgba(158,42,75,.1)}
+.opt input{accent-color:var(--rose);width:18px;height:18px;margin:0}
+.opt .txt{flex:1;min-width:0}
+.opt b{display:block;font-size:14px}
+.opt small{font-size:12px;color:var(--muted)}
+.feat{padding:12px 0;border-top:1px solid rgba(158,42,75,.08)}
+.feat:first-child{border-top:0;padding-top:4px}
+.feat-row{display:flex;align-items:center;gap:12px}
+.feat-row .ic{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--blush-soft);font-size:17px}
+.feat-row .txt{flex:1;min-width:0}
+.feat-row b{display:flex;align-items:center;gap:6px;font-size:14px;flex-wrap:wrap}
+.feat-row small{display:block;font-size:12px;color:var(--muted);line-height:1.4}
+.feat-more{margin:12px 0 0 48px;padding:12px;border-radius:14px;background:var(--cream)}
+.feat-more .field:last-child{margin-bottom:0}
+.prem{font-size:10.5px;padding:2px 8px}
+.panel-foot{display:grid;gap:10px;margin-top:6px;padding:14px;border-radius:16px;font-size:12.5px;color:var(--muted);text-align:center}
+.panel-foot .del{border:0;background:none;color:var(--err);font-weight:600;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<div class="page-loader" id="pageLoader"></div>
+<script src="../assets/core.js"></script>
+
+<header class="ed-bar">
+  <a class="icon-btn" id="backBtn" href="../" data-i18n-aria="ui.back"><svg class="icon"><use href="#i-left"/></svg></a>
+  <div class="ed-title">
+    <strong id="edName">—</strong>
+    <span class="sub"><span class="badge badge-grey" id="edStatus"></span><span class="save-state" id="saveState"></span></span>
+  </div>
+  <div class="right">
+    <div class="lang" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="bm">BM</button><button type="button" data-lang="en">EN</button></div>
+    <button class="btn btn-ghost btn-sm" type="button" id="btnPreview"><svg class="icon"><use href="#i-eye"/></svg><span class="lbl-long" data-i18n="ed.preview"></span></button>
+    <button class="btn btn-primary btn-sm" type="button" id="btnPublish"><span id="publishLbl"></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+  </div>
+</header>
+
+<div class="ed" id="ed" data-tab="edit">
+  <main class="ed-panel" id="panel">
+
+    <!-- 1. Template & event -->
+    <section class="acc open" data-sec="tpl">
+      <button class="acc-h" type="button" aria-expanded="true"><span class="acc-ico" aria-hidden="true">🎴</span><span><b data-i18n="s1.t"></b><small data-i18n="s1.s"></small></span><span class="chev"><svg class="icon"><use href="#i-down"/></svg></span></button>
+      <div class="acc-b"><div><div class="acc-in">
+        <div class="field"><label for="fEvent" data-i18n="f.event"></label><select id="fEvent"></select></div>
+        <div class="field"><span class="lbl"><span data-i18n="f.template"></span></span><div class="tstrip" id="tstrip"></div></div>
+        <a class="link-more" href="../templates/"><span data-i18n="f.allTpl"></span><svg class="icon"><use href="#i-arrow"/></svg></a>
+        <div class="field"><span class="lbl"><span data-i18n="f.cardLang"></span><span class="hint" data-i18n="f.cardLangHint"></span></span>
+          <div class="seg" id="fLang"><button type="button" data-v="bm">Bahasa Melayu</button><button type="button" data-v="en">English</button></div></div>
+        <div class="field"><label for="fTitle"><span data-i18n="f.title"></span><span class="hint" data-i18n="f.optional"></span></label><input id="fTitle" data-bind="title" maxlength="40"></div>
+      </div></div></div>
+    </section>
+
+    <!-- 2. Details -->
+    <section class="acc" data-sec="details" style="--c:var(--gold-soft)">
+      <button class="acc-h" type="button" aria-expanded="false"><span class="acc-ico" aria-hidden="true">📝</span><span><b data-i18n="s2.t"></b><small data-i18n="s2.s"></small></span><span class="chev"><svg class="icon"><use href="#i-down"/></svg></span></button>
+      <div class="acc-b"><div><div class="acc-in">
+        <div class="row2">
+          <div class="field"><label for="fA" data-i18n="f.nameA"></label><input id="fA" data-bind="names.a" maxlength="30"></div>
+          <div class="field"><label for="fB"><span data-i18n="f.nameB"></span><span class="hint" data-i18n="f.optional"></span></label><input id="fB" data-bind="names.b" maxlength="30"></div>
+        </div>
+        <div class="field"><label for="fHosts"><span data-i18n="f.hosts"></span><span class="hint" data-i18n="f.optional"></span></label><input id="fHosts" data-bind="hosts" maxlength="80" data-i18n-ph="f.hostsPh"></div>
+        <div class="field"><label for="fIntro"><span data-i18n="f.intro"></span><button class="reset-link" type="button" id="introReset" data-i18n="f.introReset"></button></label><textarea id="fIntro" maxlength="300"></textarea></div>
+        <div class="row3">
+          <div class="field"><label for="fDate" data-i18n="f.date"></label><input id="fDate" type="date" data-bind="date"></div>
+          <div class="field"><label for="fStart" data-i18n="f.start"></label><input id="fStart" type="time" data-bind="timeStart"></div>
+          <div class="field"><label for="fEnd" data-i18n="f.end"></label><input id="fEnd" type="time" data-bind="timeEnd"></div>
+        </div>
+        <div class="field"><label for="fVenue" data-i18n="f.venue"></label><input id="fVenue" data-bind="venue" maxlength="60"></div>
+        <div class="field"><label for="fAddr"><span data-i18n="f.address"></span><span class="hint" data-i18n="f.addressHint"></span></label><textarea id="fAddr" data-bind="address" maxlength="160" style="min-height:64px"></textarea></div>
+        <div class="field map-field"><label for="fMap"><span data-i18n="f.map"></span><span class="hint" data-i18n="f.optional"></span></label>
+          <div class="map-in"><svg class="icon"><use href="#i-pin"/></svg><input id="fMap" type="url" inputmode="url" autocomplete="off" spellcheck="false" data-i18n-ph="f.mapPh">
+            <button class="map-x" type="button" id="mapClear" hidden data-i18n-aria="f.mapClear">&times;</button></div>
+          <p class="map-st" id="mapSt" aria-live="polite"></p>
+          <div class="map-sug" id="mapSug" hidden aria-live="polite"></div>
+          <details class="map-how"><summary data-i18n="f.mapHow"></summary><ol><li data-i18n="f.mapHow1"></li><li data-i18n="f.mapHow2"></li><li data-i18n="f.mapHow3"></li></ol></details>
+        </div>
+      </div></div></div>
+    </section>
+
+    <!-- 3. Design -->
+    <section class="acc" data-sec="design" style="--c:var(--lav-soft)">
+      <button class="acc-h" type="button" aria-expanded="false"><span class="acc-ico" aria-hidden="true">🎨</span><span><b data-i18n="s3.t"></b><small data-i18n="s3.s"></small></span><span class="chev"><svg class="icon"><use href="#i-down"/></svg></span></button>
+      <div class="acc-b"><div><div class="acc-in">
+        <span class="lbl" style="display:block;font-size:13.5px;font-weight:600;margin-bottom:8px" data-i18n="f.palette"></span>
+        <div class="pals" id="pals"></div>
+        <div class="lbl-row"><span data-i18n="f.font"></span><button class="reset-link" type="button" id="fontReset" data-i18n="f.fontReset"></button></div>
+        <div class="fonts" id="fonts" role="group" data-i18n-aria="f.font"></div>
+        <div class="sz"><label for="sNames"><span data-i18n="f.nameSize"></span><output id="oNames" for="sNames">100%</output></label>
+          <input type="range" id="sNames" data-size="names"><div class="ends"><span data-i18n="f.smaller"></span><span data-i18n="f.bigger"></span></div></div>
+        <div class="lbl-row"><span data-i18n="f.textFont"></span></div>
+        <div class="tfonts" id="tfonts" role="group" data-i18n-aria="f.textFont"></div>
+        <div class="sz"><label for="sText"><span data-i18n="f.textSize"></span><output id="oText" for="sText">100%</output></label>
+          <input type="range" id="sText" data-size="text"><div class="ends"><span data-i18n="f.smaller"></span><span data-i18n="f.bigger"></span></div></div>
+        <span class="lbl" style="display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;margin-bottom:8px"><span data-i18n="f.photo"></span><span class="badge badge-gold prem" data-i18n="prem"></span></span>
+        <label class="drop" id="drop">
+          <span class="ph" id="photoPh"><svg class="icon"><use href="#i-image"/></svg></span>
+          <span><b data-i18n="f.photoT"></b><small data-i18n="f.photoS"></small></span>
+          <input type="file" id="fPhoto" accept="image/*">
+        </label>
+        <button class="reset-link" type="button" id="photoRemove" hidden style="margin-top:8px" data-i18n="f.photoRemove"></button>
+      </div></div></div>
+    </section>
+
+    <!-- 4. Music -->
+    <section class="acc" data-sec="music" style="--c:var(--sky-soft)">
+      <button class="acc-h" type="button" aria-expanded="false"><span class="acc-ico" aria-hidden="true">🎵</span><span><b data-i18n="s4.t"></b><small data-i18n="s4.s"></small></span><span class="chev"><svg class="icon"><use href="#i-down"/></svg></span></button>
+      <div class="acc-b"><div><div class="acc-in">
+        <div class="opts" id="musicOpts">
+          <label class="opt"><input type="radio" name="music" value="none"><span class="txt"><b data-i18n="m.none"></b><small data-i18n="m.noneS"></small></span></label>
+          <label class="opt"><input type="radio" name="music" value="kotak"><span class="txt"><b><span data-i18n="m.kotak"></span> <span class="badge badge-gold prem" data-i18n="prem"></span></b><small data-i18n="m.kotakS"></small></span><button class="icon-btn" type="button" data-play="kotak" data-i18n-aria="m.play"><svg class="icon"><use href="#i-play"/></svg></button></label>
+          <label class="opt"><input type="radio" name="music" value="piano"><span class="txt"><b><span data-i18n="m.piano"></span> <span class="badge badge-gold prem" data-i18n="prem"></span></b><small data-i18n="m.pianoS"></small></span><button class="icon-btn" type="button" data-play="piano" data-i18n-aria="m.play"><svg class="icon"><use href="#i-play"/></svg></button></label>
+        </div>
+        <p class="demo-note" style="margin-top:12px" data-i18n="m.note"></p>
+      </div></div></div>
+    </section>
+
+    <!-- 5. Features -->
+    <section class="acc" data-sec="features" style="--c:var(--sage-soft)">
+      <button class="acc-h" type="button" aria-expanded="false"><span class="acc-ico" aria-hidden="true">✨</span><span><b data-i18n="s5.t"></b><small data-i18n="s5.s"></small></span><span class="chev"><svg class="icon"><use href="#i-down"/></svg></span></button>
+      <div class="acc-b"><div><div class="acc-in" id="feats">
+        <div class="feat"><div class="feat-row"><span class="ic">⏳</span><span class="txt"><b data-i18n="ft.countdown"></b><small data-i18n="ft.countdownS"></small></span><label class="toggle"><input type="checkbox" data-feat="countdown"><span></span></label></div></div>
+        <div class="feat"><div class="feat-row"><span class="ic">📍</span><span class="txt"><b data-i18n="ft.map"></b><small data-i18n="ft.mapS"></small></span><label class="toggle"><input type="checkbox" data-feat="map"><span></span></label></div></div>
+        <div class="feat"><div class="feat-row"><span class="ic">🗓️</span><span class="txt"><b data-i18n="ft.calendar"></b><small data-i18n="ft.calendarS"></small></span><label class="toggle"><input type="checkbox" data-feat="calendar"><span></span></label></div></div>
+        <div class="feat"><div class="feat-row"><span class="ic">📋</span><span class="txt"><b><span data-i18n="ft.rsvp"></span><span class="badge badge-gold prem" data-i18n="prem"></span></b><small data-i18n="ft.rsvpS"></small></span><label class="toggle"><input type="checkbox" data-feat="rsvp"><span></span></label></div>
+          <div class="feat-more" data-more="rsvp"><div class="row2">
+            <div class="field"><label for="fDeadline"><span data-i18n="ft.deadline"></span></label><input id="fDeadline" type="date" data-bind="rsvpDeadline"></div>
+            <div class="field"><label for="fMax" data-i18n="ft.maxPax"></label><select id="fMax" data-bind="maxPax"></select></div>
+          </div></div></div>
+        <div class="feat"><div class="feat-row"><span class="ic">🎁</span><span class="txt"><b><span data-i18n="ft.gift"></span><span class="badge badge-gold prem" data-i18n="prem"></span></b><small data-i18n="ft.giftS"></small></span><label class="toggle"><input type="checkbox" data-feat="gift"><span></span></label></div>
+          <div class="feat-more" data-more="gift">
+            <div class="field"><label for="fBank" data-i18n="ft.bank"></label><select id="fBank" data-bind="gift.bank"></select></div>
+            <div class="field"><label for="fAcc" data-i18n="ft.acc"></label><input id="fAcc" data-bind="gift.acc" inputmode="numeric" maxlength="24" placeholder="1234 5678 9012"></div>
+            <div class="field"><label for="fHolder" data-i18n="ft.holder"></label><input id="fHolder" data-bind="gift.holder" maxlength="50"></div>
+          </div></div>
+      </div></div></div>
+    </section>
+
+    <div class="panel-foot">
+      <span data-i18n="ed.autosave"></span>
+      <button class="del" type="button" id="delBtn" data-i18n="ed.delete"></button>
+    </div>
+  </main>
+
+  <div class="ed-resize" id="resizer" role="separator" aria-orientation="vertical" tabindex="0" aria-controls="panel" data-i18n-aria="ed.resize" data-i18n-title="ed.resizeTip"><i></i></div>
+  <section class="ed-stage" id="stage" aria-label="Preview">
+    <div class="phone-wrap" id="phoneWrap"><div class="phone" id="phone"><div class="phone-screen" id="preview"></div></div></div>
+    <p class="stage-note" data-i18n="ed.live"></p>
+  </section>
+</div>
+
+<nav class="ed-mtabs" aria-label="Editor view">
+  <button type="button" data-tab="edit" aria-pressed="true"><svg class="icon"><use href="#i-edit"/></svg><span data-i18n="ed.tabEdit"></span></button>
+  <button type="button" data-tab="preview" aria-pressed="false"><svg class="icon"><use href="#i-eye"/></svg><span data-i18n="ed.tabPreview"></span></button>
+</nav>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/card.js"></script>
+<script>
+const I18N = {
+  bm: {
+    "ed.page": "Editor Kad · Undangan Hati",
+    "ed.preview": "Pratonton", "ed.publish": "Terbitkan", "ed.update": "Kongsi",
+    "ed.saving": "Menyimpan…", "ed.saved": "Disimpan {t}", "ed.live": "Pratonton langsung · tatal di dalam telefon",
+    "ed.tabEdit": "Sunting", "ed.tabPreview": "Pratonton",
+    "ed.autosave": "💾 Perubahan disimpan secara automatik dalam pelayar ini.",
+    "ed.delete": "Padam kad ini", "ed.delT": "Padam kad ini?", "ed.delS": "Kad dan semua RSVP akan dipadam. Tindakan ini tidak boleh dibatalkan.",
+    "ed.untitled": "Kad tanpa nama", "ed.tplChanged": "Templat ditukar ke {n}", "ed.photoBig": "Gambar terlalu besar untuk disimpan dalam pelayar. Cuba gambar lain.",
+    "s1.t": "Templat & Majlis", "s1.s": "Jenis majlis, reka bentuk & bahasa kad",
+    "s2.t": "Butiran Majlis", "s2.s": "Nama, tarikh, masa & lokasi",
+    "s3.t": "Reka Bentuk", "s3.s": "Warna, fon & gambar",
+    "s4.t": "Muzik Latar", "s4.s": "Lagu yang dimainkan apabila kad dibuka",
+    "s5.t": "Ciri-ciri Kad", "s5.s": "RSVP, peta, kiraan detik & salam kaut",
+    "f.event": "Jenis majlis", "f.template": "Templat", "f.allTpl": "Lihat semua templat",
+    "f.cardLang": "Bahasa kad", "f.cardLangHint": "bahasa yang tetamu lihat",
+    "f.title": "Tajuk majlis", "f.optional": "pilihan",
+    "f.nameA": "Nama utama", "f.nameB": "Nama kedua", "f.hosts": "Tuan rumah / keluarga", "f.hostsPh": "cth. Encik Ahmad & Puan Siti",
+    "f.intro": "Ayat jemputan", "f.introReset": "Guna ayat asal",
+    "f.date": "Tarikh", "f.start": "Mula", "f.end": "Tamat", "f.venue": "Nama tempat", "f.address": "Alamat penuh", "f.addressHint": "untuk peta",
+    "f.map": "Pautan Google Maps", "f.mapPh": "Tampal pautan, cth. https://maps.app.goo.gl/…", "f.mapClear": "Buang pautan",
+    "f.mapOk": "✓ Pautan Google Maps diterima.", "f.mapOkPin": "✓ Pautan diterima · lokasi tepat untuk Google Maps & Waze.", "f.mapOkShort": "✓ Pautan diterima. Waze akan guna alamat di atas.",
+    "f.mapBad": "Ini bukan pautan Google Maps. Salin pautan dari butang Kongsi dalam Google Maps.", "f.mapTest": "Uji pautan", "f.mapOff": "Hidupkan “Peta lokasi” dalam Ciri-ciri Kad supaya butang peta dipaparkan.",
+    "sg.title": "Cadangan alamat dari pautan", "sg.fromText": "Dari teks yang disalin bersama pautan", "sg.fromLink": "Dari nama tempat dalam pautan", "sg.fromGeo": "Dari lokasi pin (OpenStreetMap)",
+    "sg.venue": "Nama tempat", "sg.addr": "Alamat", "sg.use": "Guna", "sg.used": "✓ Digunakan", "sg.useAll": "Guna semua", "sg.dismiss": "Abaikan", "sg.close": "Tutup cadangan",
+    "sg.loading": "Mencari alamat berdasarkan lokasi pin…", "sg.short": "Pautan pendek ini tidak mengandungi alamat. Sila taip alamat di atas, atau tampal pautan dari pelayar untuk cadangan automatik.",
+    "sg.fail": "Tidak dapat mencari alamat sekarang. Sila taip alamat secara manual.", "sg.check": "Semak semula sebelum guna. Cadangan mungkin tidak tepat sepenuhnya.", "sg.applied": "Alamat dikemas kini dari pautan", "sg.noAddr": "Pautan ini tiada alamat penuh. Sila taip alamat di atas.",
+    "f.mapHow": "Cara dapatkan pautan", "f.mapHow1": "Buka Google Maps dan cari tempat majlis anda.", "f.mapHow2": "Tekan <b>Kongsi</b> → <b>Salin pautan</b> (aplikasi Google Maps atau carian Google), atau salin alamat di bar pelayar.", "f.mapHow3": "Tampal di sini. Kami akan ambil pautan itu secara automatik.",
+    "f.palette": "Tema warna", "f.font": "Fon nama & tajuk", "f.textFont": "Fon teks", "f.nameSize": "Saiz nama", "f.textSize": "Saiz teks", "f.smaller": "Kecil", "f.bigger": "Besar", "f.fontReset": "Guna fon templat",
+    "ed.resize": "Ubah lebar panel", "ed.resizeTip": "Seret untuk ubah lebar · klik dua kali untuk set semula", "f.photo": "Gambar utama",
+    "f.photoT": "Muat naik gambar", "f.photoS": "JPG atau PNG. Akan dikecilkan secara automatik.", "f.photoRemove": "Buang gambar",
+    "prem": "Istimewa",
+    "m.none": "Tiada muzik", "m.noneS": "Kad dibuka dengan senyap", "m.kotak": "Kotak Muzik", "m.kotakS": "Melodi lembut dan ceria",
+    "m.piano": "Piano Lembut", "m.pianoS": "Tenang dan romantik", "m.play": "Main contoh",
+    "m.note": "Mockup: muzik dijana terus dalam pelayar. Versi sebenar boleh muat naik lagu sendiri.",
+    "ft.countdown": "Kiraan detik", "ft.countdownS": "Kira hari ke majlis anda",
+    "ft.map": "Peta lokasi", "ft.mapS": "Butang Google Maps & Waze",
+    "ft.calendar": "Simpan ke kalendar", "ft.calendarS": "Tetamu boleh tambah ke kalendar telefon",
+    "ft.rsvp": "RSVP", "ft.rsvpS": "Tetamu sahkan kehadiran & tulis ucapan",
+    "ft.deadline": "Tarikh akhir RSVP", "ft.maxPax": "Maks. tetamu / jemputan",
+    "ft.gift": "Salam kaut digital", "ft.giftS": "Papar butiran akaun bank untuk hadiah",
+    "ft.bank": "Bank", "ft.acc": "No. akaun", "ft.holder": "Nama pemegang akaun"
+  },
+  en: {
+    "ed.page": "Card Editor · Undangan Hati",
+    "ed.preview": "Preview", "ed.publish": "Publish", "ed.update": "Share",
+    "ed.saving": "Saving…", "ed.saved": "Saved {t}", "ed.live": "Live preview · scroll inside the phone",
+    "ed.tabEdit": "Edit", "ed.tabPreview": "Preview",
+    "ed.autosave": "💾 Changes are saved automatically in this browser.",
+    "ed.delete": "Delete this card", "ed.delT": "Delete this card?", "ed.delS": "The card and all its RSVPs will be deleted. This can't be undone.",
+    "ed.untitled": "Untitled card", "ed.tplChanged": "Template changed to {n}", "ed.photoBig": "The photo is too big to store in the browser. Try another one.",
+    "s1.t": "Template & Event", "s1.s": "Event type, design & card language",
+    "s2.t": "Event Details", "s2.s": "Names, date, time & venue",
+    "s3.t": "Design", "s3.s": "Colours, fonts & photo",
+    "s4.t": "Background Music", "s4.s": "The tune that plays when the card opens",
+    "s5.t": "Card Features", "s5.s": "RSVP, map, countdown & money gift",
+    "f.event": "Event type", "f.template": "Template", "f.allTpl": "See all templates",
+    "f.cardLang": "Card language", "f.cardLangHint": "what your guests see",
+    "f.title": "Event title", "f.optional": "optional",
+    "f.nameA": "Main name", "f.nameB": "Second name", "f.hosts": "Hosts / family", "f.hostsPh": "e.g. Mr Ahmad & Mrs Siti",
+    "f.intro": "Invitation message", "f.introReset": "Use default",
+    "f.date": "Date", "f.start": "Start", "f.end": "End", "f.venue": "Venue name", "f.address": "Full address", "f.addressHint": "for the map",
+    "f.map": "Google Maps link", "f.mapPh": "Paste a link, e.g. https://maps.app.goo.gl/…", "f.mapClear": "Remove link",
+    "f.mapOk": "✓ Google Maps link accepted.", "f.mapOkPin": "✓ Link accepted · exact pin for Google Maps & Waze.", "f.mapOkShort": "✓ Link accepted. Waze will use the address above.",
+    "f.mapBad": "That isn't a Google Maps link. Copy it from the Share button in Google Maps.", "f.mapTest": "Test link", "f.mapOff": "Turn on “Location map” in Card Features to show the map buttons.",
+    "sg.title": "Address suggested from the link", "sg.fromText": "From the text copied with the link", "sg.fromLink": "From the place name in the link", "sg.fromGeo": "From the pin location (OpenStreetMap)",
+    "sg.venue": "Venue name", "sg.addr": "Address", "sg.use": "Use", "sg.used": "✓ In use", "sg.useAll": "Use all", "sg.dismiss": "Dismiss", "sg.close": "Close suggestion",
+    "sg.loading": "Looking up the address from the pin…", "sg.short": "This short link doesn't include an address. Type it above, or paste the link from a browser for an automatic suggestion.",
+    "sg.fail": "Couldn't look up the address right now. Please type it manually.", "sg.check": "Double-check before using. Suggestions may not be fully accurate.", "sg.applied": "Address updated from the link", "sg.noAddr": "This link has no full address. Please type it above.",
+    "f.mapHow": "How to get the link", "f.mapHow1": "Open Google Maps and find your venue.", "f.mapHow2": "Tap <b>Share</b> → <b>Copy link</b> (Google Maps app or Google Search), or copy the browser address bar.", "f.mapHow3": "Paste it here. We pick out the link automatically.",
+    "f.palette": "Colour theme", "f.font": "Names & title font", "f.textFont": "Text font", "f.nameSize": "Name size", "f.textSize": "Text size", "f.smaller": "Smaller", "f.bigger": "Bigger", "f.fontReset": "Use template fonts",
+    "ed.resize": "Resize panel", "ed.resizeTip": "Drag to resize · double-click to reset", "f.photo": "Main photo",
+    "f.photoT": "Upload a photo", "f.photoS": "JPG or PNG. Resized automatically.", "f.photoRemove": "Remove photo",
+    "prem": "Premium",
+    "m.none": "No music", "m.noneS": "The card opens quietly", "m.kotak": "Music Box", "m.kotakS": "Soft and cheerful melody",
+    "m.piano": "Gentle Piano", "m.pianoS": "Calm and romantic", "m.play": "Play sample",
+    "m.note": "Mockup: music is generated in the browser. The real version can upload your own song.",
+    "ft.countdown": "Countdown", "ft.countdownS": "Count the days to your event",
+    "ft.map": "Location map", "ft.mapS": "Google Maps & Waze buttons",
+    "ft.calendar": "Save to calendar", "ft.calendarS": "Guests can add it to their phone calendar",
+    "ft.rsvp": "RSVP", "ft.rsvpS": "Guests confirm attendance & leave wishes",
+    "ft.deadline": "RSVP deadline", "ft.maxPax": "Max guests / invite",
+    "ft.gift": "Digital money gift", "ft.giftS": "Show bank details for gifts",
+    "ft.bank": "Bank", "ft.acc": "Account no.", "ft.holder": "Account holder name"
+  }
+};
+
+const { $, $$, esc, t } = UH;
+const D = UHData;
+const params = new URLSearchParams(location.search);
+
+/* ---------- load or create the card ---------- */
+let card = params.get('c') ? D.cards.get(params.get('c')) : null;
+if (!card) {
+  const from = params.get('from') === 'demo';
+  if (from) {
+    const ev = D.EVENTS.includes(params.get('event')) ? params.get('event') : 'wedding';
+    const tpl = D.TEMPLATES.find(x => x.event === ev) || D.TEMPLATES[0];
+    const pal = { rose: 'rose', sage: 'sage', gold: 'maroon' }[params.get('theme')] || tpl.palette;
+    card = D.newCard(tpl.id, { lang: UH.lang, palette: pal, names: { a: params.get('n1') || tpl.n1, b: params.get('n2') ?? '' }, date: params.get('date') || undefined });
+    if (!card.date) card.date = D.newCard(tpl.id).date;
+  } else {
+    card = D.newCard(params.get('template') || 'mawar', { lang: UH.lang });
+  }
+  card.slug = D.slugify([card.names.a, card.names.b].filter(Boolean).join(' '));
+  D.cards.save(card);
+  history.replaceState(null, '', location.pathname + '?c=' + card.id);
+}
+
+/* ---------- helpers ---------- */
+const getPath = (o, p) => p.split('.').reduce((a, k) => a?.[k], o);
+const setPath = (o, p, v) => { const ks = p.split('.'); const last = ks.pop(); ks.reduce((a, k) => (a[k] = a[k] || {}), o)[last] = v; };
+const preview = $('#preview');
+
+let renderTimer, saveTimer;
+function changed({ immediate } = {}) {
+  card.slug = D.slugify([card.names.a, card.names.b].filter(Boolean).join(' '));
+  updateHeader();
+  clearTimeout(renderTimer);
+  renderTimer = setTimeout(renderPreview, immediate ? 0 : 120);
+  const ss = $('#saveState'); ss.classList.add('saving'); ss.textContent = t('ed.saving');
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(save, 600);
+}
+function save() {
+  const ok = D.cards.save(card);
+  if (!ok && card.photo) { card.photo = null; UH.toast(t('ed.photoBig'), 3500); syncPhoto(); renderPreview(); }
+  const ss = $('#saveState'); ss.classList.remove('saving');
+  const now = new Date(); ss.textContent = t('ed.saved', { t: now.toTimeString().slice(0, 5) });
+  ss.dataset.at = now.toTimeString().slice(0, 5);
+}
+function renderPreview() { UHCard.mount(preview, card, { mode: 'preview' }); }
+function updateHeader() {
+  const n = [card.names.a, card.names.b].filter(Boolean).join(' & ');
+  $('#edName').textContent = n || t('ed.untitled');
+  $('#edStatus').textContent = t('st.' + card.status);
+  $('#edStatus').className = 'badge ' + (card.status === 'published' ? 'badge-ok' : 'badge-grey');
+  $('#publishLbl').textContent = t(card.status === 'published' ? 'ed.update' : 'ed.publish');
+  document.title = (n ? n + ' · ' : '') + t('ed.page');
+}
+
+/* ---------- fill the panel ---------- */
+function buildStatic() {
+  $('#fEvent').innerHTML = D.EVENTS.map(ev => `<option value="${ev}">${t('ev.' + ev)}</option>`).join('');
+  $('#fEvent').value = card.event;
+  $('#fMax').innerHTML = Array.from({ length: 10 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('');
+  $('#fBank').innerHTML = D.GIFT_BANKS.map(b => `<option>${esc(b)}</option>`).join('');
+  $('#pals').innerHTML = Object.entries(D.PALETTES).map(([k, p]) =>
+    `<button type="button" class="pal" data-pal="${k}" aria-pressed="${card.palette === k}" style="--ac:${p.ac}"><i style="background:${p.bg}"></i><span data-i18n="pal.${k}"></span></button>`).join('');
+  D.FONTS.forEach(f => UHCard.loadFont(f.gf)); D.TEXT_FONTS.forEach(f => UHCard.loadFont(f.gf));
+  $('#fonts').innerHTML = D.FONTS.map(f =>
+    `<button type="button" class="fnt" data-font="${f.id}" aria-pressed="${card.font === f.id}"><b style="font-family:${f.css};font-style:${f.italic ? 'italic' : 'normal'};font-weight:${f.weight || 400};font-size:${(26 * f.scale).toFixed(1)}px"></b><span data-i18n="font.${f.id}"></span></button>`).join('');
+  $('#tfonts').innerHTML = D.TEXT_FONTS.map(f =>
+    `<button type="button" class="fnt" data-tfont="${f.id}" aria-pressed="${(card.textFont || 'poppins') === f.id}"><b style="font-family:${f.css};font-size:${(20 * f.scale).toFixed(1)}px">Aa</b><span data-i18n="tfont.${f.id}"></span></button>`).join('');
+  for (const k of ['names', 'text']) { const r = D.SIZES[k], el = $(k === 'names' ? '#sNames' : '#sText'); el.min = r.min; el.max = r.max; el.step = r.step; }
+  fontSamples();
+  UH.apply($('#panel'));
+}
+function buildStrip() {
+  const list = [...D.TEMPLATES].sort((a, b) => (b.event === card.event) - (a.event === card.event));
+  $('#tstrip').innerHTML = list.map(x => {
+    const c = { ...card, template: x.id, palette: x.palette, font: x.font, photo: null };
+    return `<button type="button" class="topt" data-tpl="${x.id}" aria-pressed="${card.template === x.id}">${UHCard.thumb(c)}<span>${esc(x.name)}</span></button>`;
+  }).join('');
+  const sel = $('.topt[aria-pressed="true"]');
+  if (sel) $('#tstrip').scrollLeft = sel.offsetLeft - 12;
+}
+function syncFields() {
+  $$('[data-bind]').forEach(el => { const v = getPath(card, el.dataset.bind); el.value = v ?? ''; });
+  $('#fEvent').value = card.event;
+  $('#fTitle').placeholder = UHCard.labels[card.lang].kick[card.event];
+  $('#fIntro').value = card.introCustom ? card.intro : UHCard.defaultIntro(card.event, card.lang);
+  $('#introReset').hidden = !card.introCustom;
+  $$('#fLang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === card.lang)));
+  $$('.pal').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pal === card.palette)));
+  $$('[data-font]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.font === card.font)));
+  $$('[data-tfont]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tfont === (card.textFont || 'poppins'))));
+  card.size = card.size || { names: 100, text: 100 };
+  $('#sNames').value = card.size.names || 100; $('#oNames').textContent = $('#sNames').value + '%';
+  $('#sText').value = card.size.text || 100; $('#oText').textContent = $('#sText').value + '%';
+  const tpl = D.tpl(card.template);
+  $('#fontReset').hidden = card.font === tpl.font && (card.textFont || 'poppins') === 'poppins' && card.size.names == 100 && card.size.text == 100;
+  $$('input[name="music"]').forEach(r => { r.checked = r.value === (card.music || 'none'); });
+  $$('[data-feat]').forEach(cb => { cb.checked = !!card.features[cb.dataset.feat]; });
+  $$('[data-more]').forEach(m => { m.hidden = !card.features[m.dataset.more]; });
+  syncPhoto();
+  $('#fMap').value = card.mapUrl || ''; mapStatus($('#fMap').value);
+  renderSug();
+}
+/* font buttons preview the card's own first name */
+function fontSamples() {
+  const n = (card.names.a || 'Kasih').trim().split(/\s+/)[0].slice(0, 10) || 'Kasih';
+  $$('[data-font] b').forEach(b => { b.textContent = n; });
+}
+/* ---------- Google Maps link ---------- */
+function mapStatus(raw) {
+  const st = $('#mapSt'), r = D.parseMapLink(raw);
+  st.className = 'map-st'; $('.map-field').classList.remove('bad'); $('#mapClear').hidden = !raw.trim();
+  if (!r) { st.textContent = ''; return r; }
+  if (r === 'invalid') { st.classList.add('bad'); $('.map-field').classList.add('bad'); st.textContent = t('f.mapBad'); return r; }
+  const short = /maps\.app\.goo\.gl|goo\.gl|g\.page|g\.co|share\.google/.test(new URL(r.url).hostname);
+  st.classList.add('ok');
+  st.innerHTML = `<span>${t(r.lat != null ? 'f.mapOkPin' : short ? 'f.mapOkShort' : 'f.mapOk')}</span><a href="${esc(r.url)}" target="_blank" rel="noopener">${t('f.mapTest')} ↗</a>` +
+    (card.features.map ? '' : `<span style="color:var(--muted);width:100%">${t('f.mapOff')}</span>`);
+  return r;
+}
+/* ---------- address suggestion from the pasted link ---------- */
+let sug = null;            // { name, addr, src, state: 'ready'|'loading'|'short'|'fail', url }
+let sugDismissed = '', sugCtl = null, sugTimer = null;
+const geoCache = {};
+const clean = s => String(s || '').replace(/\s+/g, ' ').trim();
+
+/* 1) text copied together with the link, 2) /maps/place/<name, address>/ inside a browser link */
+function localSuggest(raw, r) {
+  const m = raw.match(/https?:\/\/\S+/i);
+  const before = m ? raw.slice(0, m.index) : '';
+  const lines = before.split(/\n+/).map(clean).filter(l => l && !/^(https?:|share|kongsi)/i.test(l));
+  const looksAddr = l => /^\d/.test(l) || /\b\d{5}\b/.test(l) || /^(no\.?|lot|jalan|jln|lorong|persiaran|taman)\b/i.test(l);
+  if (lines.length && looksAddr(lines[0])) return { name: '', addr: clean(lines.join(', ')), src: 'fromText' };
+  if (lines.length) {
+    const first = lines[0].split(/\s+·\s+|,\s+/);
+    const name = lines.length > 1 ? lines[0] : first.length > 1 ? first[0] : lines[0];
+    const addr = lines.length > 1 ? lines.slice(1).join(', ') : first.length > 1 ? first.slice(1).join(', ') : '';
+    return { name: clean(name), addr: clean(addr), src: 'fromText' };
+  }
+  const pm = new URL(r.url).pathname.match(/\/maps\/(?:place|search)\/([^/]+)/);
+  if (pm) {
+    let seg = ''; try { seg = decodeURIComponent(pm[1].replace(/\+/g, ' ')); } catch (e) {}
+    seg = clean(seg);
+    if (seg && !/°|^-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?$/.test(seg)) {
+      const parts = seg.split(/,\s*/);
+      return parts.length > 1 ? { name: parts[0], addr: parts.slice(1).join(', '), src: 'fromLink' } : { name: seg, addr: '', src: 'fromLink' };
+    }
+  }
+  return { name: '', addr: '', src: '' };
+}
+
+/* 3) pin coordinates -> address (OpenStreetMap Nominatim; a real build would do this on the server) */
+async function reverseGeocode(lat, lng) {
+  const key = lat.toFixed(5) + ',' + lng.toFixed(5) + ',' + card.lang;
+  if (geoCache[key]) return geoCache[key];
+  sugCtl = new AbortController();
+  const tm = setTimeout(() => sugCtl.abort(), 7000);
+  try {
+    const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&zoom=18&lat=${lat}&lon=${lng}&accept-language=${card.lang === 'en' ? 'en' : 'ms,en'}`, { signal: sugCtl.signal });
+    if (!res.ok) throw new Error(res.status);
+    const j = await res.json(), a = j.address || {};
+    const parts = [[a.house_number, a.road].filter(Boolean).join(' '), a.neighbourhood || a.quarter || a.suburb || a.village || a.hamlet,
+      [a.postcode, a.city || a.town || a.municipality || a.county].filter(Boolean).join(' '), a.state];
+    const addr = parts.map(clean).filter((x, i, arr) => x && arr.indexOf(x) === i).join(', ');
+    const out = { name: clean(j.name || a.amenity || a.building || ''), addr };
+    geoCache[key] = out; return out;
+  } finally { clearTimeout(tm); }
+}
+
+function suggestFrom(raw, r) {
+  clearTimeout(sugTimer); if (sugCtl) sugCtl.abort();
+  if (!r || r === 'invalid' || r.url === sugDismissed) { sug = null; renderSug(); return; }
+  const loc = localSuggest(raw, r);
+  sug = { ...loc, url: r.url, state: 'ready' };
+  if (loc.name && loc.addr) { renderSug(); return; }
+  if (r.lat == null) { if (!loc.name && !loc.addr) sug.state = 'short'; renderSug(); return; }
+  sug.state = 'loading'; renderSug();
+  sugTimer = setTimeout(async () => {
+    const mine = sug;
+    try {
+      const g = await reverseGeocode(r.lat, r.lng);
+      if (sug !== mine) return;
+      sug.name = sug.name || g.name; sug.addr = sug.addr || g.addr;
+      sug.src = sug.src && sug.addr === loc.addr ? sug.src : (loc.name ? sug.src + '+geo' : 'fromGeo');
+      sug.state = sug.name || sug.addr ? 'ready' : 'fail';
+    } catch (e) { if (sug !== mine || e.name === 'AbortError' && !mine) return; sug.state = sug.name ? 'ready' : 'fail'; }
+    renderSug();
+  }, 450);
+}
+
+function renderSug() {
+  const box = $('#mapSug');
+  if (!sug) { box.hidden = true; box.innerHTML = ''; return; }
+  box.hidden = false;
+  const x = `<button class="x" type="button" data-sug="dismiss" aria-label="${t('sg.close')}">&times;</button>`;
+  if (sug.state === 'loading') { box.innerHTML = x + `<div class="ld">${t('sg.loading')}</div>`; return; }
+  if (sug.state === 'short' || sug.state === 'fail') { box.innerHTML = x + `<p class="note" style="margin:0 24px 0 0;font-size:12.5px;color:var(--ink)">💡 ${t(sug.state === 'short' ? 'sg.short' : 'sg.fail')}</p>`; return; }
+  const srcs = sug.src.split('+').map(s => t(s === 'geo' ? 'sg.fromGeo' : 'sg.' + s.replace(/^sg\./, ''))).join(' · ');
+  const row = (k, label, val, cur) => val ? `<div class="sug-row"><div class="tx"><small>${t(label)}</small><b>${esc(val)}</b></div>${
+    clean(cur) === val ? `<span class="done">${t('sg.used')}</span>` : `<button class="use" type="button" data-sug="${k}">${t('sg.use')}</button>`}</div>` : '';
+  const pending = (sug.name && clean(card.venue) !== sug.name) || (sug.addr && clean(card.address) !== sug.addr);
+  box.innerHTML = x + `<div class="sh">📍<span>${t('sg.title')}<span class="src">${srcs}</span></span></div>
+    ${row('name', 'sg.venue', sug.name, card.venue)}${row('addr', 'sg.addr', sug.addr, card.address)}
+    ${pending ? `<div class="acts"><button class="btn btn-primary btn-sm" type="button" data-sug="all">${t('sg.useAll')}</button><button class="btn btn-ghost btn-sm" type="button" data-sug="dismiss">${t('sg.dismiss')}</button></div>` : ''}
+    ${sug.addr ? '' : `<p class="note">💡 ${t('sg.noAddr')}</p>`}<p class="note">${t('sg.check')}</p>`;
+}
+
+/* single-line inputs drop line breaks on paste, so read the clipboard text ourselves
+   ("Place name / address / link" from the Google Maps app keeps its structure) */
+$('#fMap').addEventListener('paste', e => {
+  const raw = (e.clipboardData || window.clipboardData)?.getData('text') || '';
+  if (!raw.trim()) return;
+  e.preventDefault();
+  const r = D.parseMapLink(raw);
+  $('#fMap').value = r && r !== 'invalid' ? r.url : raw.replace(/\s+/g, ' ').trim();
+  onMapInput(raw);
+});
+
+$('#mapSug').addEventListener('click', e => {
+  const b = e.target.closest('[data-sug]'); if (!b || !sug) return;
+  const a = b.dataset.sug;
+  if (a === 'dismiss') { sugDismissed = sug.url; sug = null; renderSug(); return; }
+  if ((a === 'name' || a === 'all') && sug.name) { card.venue = sug.name; $('#fVenue').value = sug.name; }
+  if ((a === 'addr' || a === 'all') && sug.addr) { card.address = sug.addr; $('#fAddr').value = sug.addr; }
+  changed({ immediate: true }); renderSug();
+  if (a === 'all') UH.toast(t('sg.applied'));
+});
+
+function onMapInput(raw) {
+  const r = mapStatus(raw);
+  suggestFrom(raw, r);
+  if (r === 'invalid') return;                 // keep the last good link until a valid one is pasted
+  card.mapUrl = r ? r.url : '';
+  if (r && raw.trim() !== r.url) $('#fMap').value = r.url;   // tidy "Place name + link" pastes down to just the link
+  changed();
+}
+function syncPhoto() {
+  $('#photoPh').innerHTML = card.photo ? `<img src="${esc(card.photo)}" alt="">` : '<svg class="icon"><use href="#i-image"/></svg>';
+  $('#photoRemove').hidden = !card.photo;
+}
+
+/* ---------- events ---------- */
+$('#panel').addEventListener('input', e => {
+  const el = e.target;
+  if (el.dataset.bind) { setPath(card, el.dataset.bind, el.dataset.bind === 'maxPax' ? +el.value : el.value); changed(); }
+  if (el.dataset.size) {
+    card.size = card.size || { names: 100, text: 100 };
+    card.size[el.dataset.size] = +el.value;
+    $(el.dataset.size === 'names' ? '#oNames' : '#oText').textContent = el.value + '%';
+    $('#fontReset').hidden = false; changed(); return;
+  }
+  if (el.dataset.bind === 'names.a') fontSamples();
+  if (el.id === 'fMap') { onMapInput(el.value); return; }
+  if ((el.id === 'fVenue' || el.id === 'fAddr') && sug) setTimeout(renderSug, 0);
+  if (el.id === 'fIntro') { card.intro = el.value; card.introCustom = true; $('#introReset').hidden = false; changed(); }
+});
+$('#panel').addEventListener('change', e => {
+  const el = e.target;
+  if (el.id === 'fEvent') {
+    card.event = el.value;
+    const tpl = D.tpl(card.template);
+    if (tpl.event !== card.event) { const nt = D.TEMPLATES.find(x => x.event === card.event); if (nt) applyTemplate(nt.id, true); }
+    syncFields(); buildStrip(); changed({ immediate: true });
+  }
+  if (el.name === 'music') { card.music = el.value; changed(); }
+  if (el.dataset.feat) { card.features[el.dataset.feat] = el.checked; const m = $(`[data-more="${el.dataset.feat}"]`); if (m) m.hidden = !el.checked; if (el.dataset.feat === 'map') mapStatus($('#fMap').value); changed(); }
+});
+$('#panel').addEventListener('click', e => {
+  const h = e.target.closest('.acc-h');
+  if (h) { const acc = h.parentElement, open = !acc.classList.contains('open'); acc.classList.toggle('open', open); h.setAttribute('aria-expanded', String(open)); return; }
+  const tb = e.target.closest('.topt'); if (tb) { applyTemplate(tb.dataset.tpl); return; }
+  const lb = e.target.closest('#fLang button');
+  if (lb) { card.lang = lb.dataset.v; syncFields(); buildStrip(); changed({ immediate: true }); return; }
+  const pb = e.target.closest('.pal'); if (pb) { card.palette = pb.dataset.pal; syncFields(); buildStrip(); changed({ immediate: true }); return; }
+  const fb = e.target.closest('[data-font]'); if (fb) { card.font = fb.dataset.font; syncFields(); buildStrip(); changed({ immediate: true }); return; }
+  const tb2 = e.target.closest('[data-tfont]'); if (tb2) { card.textFont = tb2.dataset.tfont; syncFields(); changed({ immediate: true }); return; }
+  if (e.target.closest('#fontReset')) { card.font = D.tpl(card.template).font; card.textFont = 'poppins'; card.size = { names: 100, text: 100 }; syncFields(); buildStrip(); changed({ immediate: true }); return; }
+  const play = e.target.closest('[data-play]');
+  if (play) {
+    e.preventDefault();
+    const id = play.dataset.play, M = UHCard.Music;
+    const wasThis = M.playing && M.track === id;
+    M.stop(); $$('[data-play] use').forEach(u => u.setAttribute('href', '#i-play'));
+    if (!wasThis) { M.play(id); play.querySelector('use').setAttribute('href', '#i-pause'); }
+  }
+});
+$('#introReset').addEventListener('click', () => { card.introCustom = false; card.intro = ''; syncFields(); changed({ immediate: true }); });
+$('#mapClear').addEventListener('click', () => { $('#fMap').value = ''; onMapInput(''); $('#fMap').focus(); });
+
+async function applyTemplate(id, silent) {
+  const x = D.tpl(id);
+  if (silent) { card.template = x.id; card.palette = x.palette; card.font = x.font; return; }
+  const done = UH.showLocal($('#phone'));
+  card.template = x.id; card.palette = x.palette; card.font = x.font;
+  if (x.event !== card.event) card.event = x.event;
+  syncFields(); buildStrip(); changed({ immediate: true });
+  await UH.wait(450); done();
+}
+
+/* photo upload (resized in the browser) */
+function loadPhoto(file) {
+  if (!file || !file.type.startsWith('image/')) return;
+  const done = UH.showLocal($('#phone'));
+  const img = new Image();
+  img.onload = () => {
+    const max = 640, s = Math.min(1, max / Math.max(img.width, img.height));
+    const cv = document.createElement('canvas'); cv.width = Math.round(img.width * s); cv.height = Math.round(img.height * s);
+    cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+    card.photo = cv.toDataURL('image/jpeg', 0.8);
+    URL.revokeObjectURL(img.src);
+    syncPhoto(); changed({ immediate: true }); setTimeout(done, 300);
+  };
+  img.onerror = done;
+  img.src = URL.createObjectURL(file);
+}
+$('#fPhoto').addEventListener('change', e => loadPhoto(e.target.files[0]));
+const drop = $('#drop');
+['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => loadPhoto(e.dataTransfer.files[0]));
+$('#photoRemove').addEventListener('click', () => { card.photo = null; $('#fPhoto').value = ''; syncPhoto(); changed({ immediate: true }); });
+
+/* top bar actions */
+$('#btnPreview').addEventListener('click', () => { save(); window.open('../card/?c=' + encodeURIComponent(card.id) + '&preview=1', '_blank'); });
+$('#btnPublish').addEventListener('click', () => {
+  save(); UHCard.Music.stop();
+  const target = card.status === 'published' ? UH.path('share/') + '?c=' + card.id : UH.path('checkout/') + '?c=' + card.id;
+  if (!UH.auth.get()) UH.go(UH.path('account/') + '?mode=register&next=' + encodeURIComponent(target));
+  else UH.go(target);
+});
+$('#delBtn').addEventListener('click', async () => {
+  const ok = await UH.confirmBox({ title: t('ed.delT'), text: t('ed.delS'), ok: t('ui.delete'), danger: true });
+  if (!ok) return;
+  clearTimeout(saveTimer); D.cards.remove(card.id);
+  UH.go(UH.auth.get() ? UH.path('dashboard/') : UH.path(''));
+});
+
+/* mobile tabs */
+$$('.ed-mtabs button').forEach(b => b.addEventListener('click', () => {
+  $('#ed').dataset.tab = b.dataset.tab;
+  $$('.ed-mtabs button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  if (b.dataset.tab === 'preview') { fitPhone(); window.scrollTo(0, 0); }
+}));
+
+/* scale the phone to fit the stage */
+function fitPhone() {
+  const stage = $('#stage'), wrap = $('#phoneWrap'), phone = $('#phone');
+  const mobile = innerWidth < 960;
+  const availH = (mobile ? innerHeight - 64 - 110 : stage.clientHeight - 70);
+  const availW = (mobile ? innerWidth - 32 : stage.clientWidth - 40);
+  const s = Math.max(.5, Math.min(1, availH / 700, availW / 340));
+  phone.style.transform = `scale(${s})`;
+  wrap.style.width = 340 * s + 'px'; wrap.style.height = 700 * s + 'px';
+}
+/* ---------- resizable panel (desktop): drag, arrow keys, double-click resets ---------- */
+const ed = $('#ed'), rz = $('#resizer');
+const PW = { min: 340, max: 640, def: 420 };
+const maxPW = () => Math.max(PW.min, Math.min(PW.max, innerWidth - 460));   // always leave room for the phone
+let pw = +UH.store.get('uh-ed-pw') || PW.def;
+function setPW(w, persist) {
+  pw = Math.round(Math.min(maxPW(), Math.max(PW.min, w)));
+  ed.style.setProperty('--pw', pw + 'px');
+  rz.dataset.w = pw;
+  rz.setAttribute('aria-valuenow', pw); rz.setAttribute('aria-valuemin', PW.min); rz.setAttribute('aria-valuemax', maxPW());
+  fitPhone();
+  if (persist) UH.store.set('uh-ed-pw', String(pw));
+}
+rz.addEventListener('pointerdown', e => {
+  if (e.button !== 0) return;
+  e.preventDefault(); rz.setPointerCapture(e.pointerId); document.body.classList.add('resizing');
+  const left = ed.getBoundingClientRect().left;
+  const move = ev => setPW(ev.clientX - left);
+  const up = () => { rz.removeEventListener('pointermove', move); rz.removeEventListener('pointerup', up); rz.removeEventListener('pointercancel', up);
+    document.body.classList.remove('resizing'); setPW(pw, true); };
+  rz.addEventListener('pointermove', move); rz.addEventListener('pointerup', up); rz.addEventListener('pointercancel', up);
+});
+rz.addEventListener('dblclick', () => setPW(PW.def, true));
+rz.addEventListener('keydown', e => {
+  const step = e.shiftKey ? 48 : 16;
+  const map = { ArrowLeft: pw - step, ArrowRight: pw + step, Home: PW.min, End: maxPW() };
+  if (e.key in map) { e.preventDefault(); setPW(map[e.key], true); }
+});
+addEventListener('resize', () => { setPW(pw); fitPhone(); });
+addEventListener('beforeunload', () => { clearTimeout(saveTimer); D.cards.save(card); });
+
+/* ---------- init ---------- */
+$('#backBtn').href = UH.auth.get() ? '../dashboard/' : '../';
+UH.init({
+  i18n: I18N, appbar: false, title: 'ed.page',
+  onLang: () => { buildStatic(); syncFields(); updateHeader(); const ss = $('#saveState'); if (ss.dataset.at) ss.textContent = t('ed.saved', { t: ss.dataset.at }); }
+});
+buildStatic(); syncFields(); buildStrip(); updateHeader(); renderPreview(); setPW(pw);
+$('#saveState').dataset.at = new Date().toTimeString().slice(0, 5);
+$('#saveState').textContent = t('ed.saved', { t: $('#saveState').dataset.at });
+</script>
+</body>
+</html>

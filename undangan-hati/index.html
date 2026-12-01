@@ -129,6 +129,9 @@ body.lang-loading .btn [data-i18n],body.lang-loading .btn[data-i18n],body.lang-l
 .user-chip[aria-expanded="true"] .icon{transform:rotate(180deg)}
 .user-name{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .user-av{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--rose);color:#fff;font-size:13px;font-weight:600}
+.tpl-all{text-align:center;margin-top:26px}
+.user-dash{display:block;padding:9px 12px;margin:0 -4px 6px;border-radius:10px;font-weight:600;font-size:14px;text-decoration:none;color:var(--ink)}
+.user-dash:hover{background:var(--blush-soft)}
 .user-menu{position:absolute;right:0;top:calc(100% + 10px);min-width:200px;padding:14px;border-radius:18px;background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow-lg);text-align:left}
 .user-hi{font-size:13.5px;color:var(--muted);margin-bottom:10px}
 .user-logout{width:100%;padding:9px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--cream);font-size:14px;font-weight:600;color:var(--rose)}
@@ -639,10 +642,11 @@ body.modal-open{overflow:hidden}
       </button>
       <div class="user-menu" id="userMenu" hidden>
         <p class="user-hi"></p>
+        <a class="user-dash" href="dashboard/" data-i18n="nav.dashboard"></a>
         <button type="button" class="user-logout" data-logout data-i18n="nav.logout"></button>
       </div>
     </div>
-    <a class="btn btn-primary nav-cta" href="#demo" data-i18n="nav.cta"></a>
+    <a class="btn btn-primary nav-cta" href="templates/" data-i18n="nav.cta"></a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="mobileMenu" data-i18n-aria="nav.menu"><span></span></button>
   </div>
   <div class="mobile-menu" id="mobileMenu">
@@ -661,7 +665,7 @@ body.modal-open{overflow:hidden}
         <button type="button" class="user-logout" data-logout data-i18n="nav.logout"></button>
       </div>
     </div>
-    <a class="btn btn-primary" href="#demo" data-i18n="nav.cta"></a>
+    <a class="btn btn-primary" href="templates/" data-i18n="nav.cta"></a>
   </div>
 </header>
 
@@ -676,7 +680,7 @@ body.modal-open{overflow:hidden}
       <h1 class="reveal" style="--d:.08s" data-i18n="hero.title"></h1>
       <p class="hero-sub reveal" style="--d:.16s" data-i18n="hero.sub"></p>
       <div class="hero-ctas reveal" style="--d:.24s">
-        <a class="btn btn-primary btn-lg" href="#demo"><span data-i18n="hero.cta1"></span><svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-primary btn-lg" href="templates/"><span data-i18n="hero.cta1"></span><svg class="icon"><use href="#i-arrow"/></svg></a>
         <a class="btn btn-ghost btn-lg" href="#templat" data-i18n="hero.cta2"></a>
       </div>
       <p class="trust reveal" style="--d:.32s"><svg class="icon"><use href="#i-heart"/></svg><span data-i18n="hero.trust"></span></p>
@@ -787,6 +791,7 @@ body.modal-open{overflow:hidden}
         <button class="round-btn" type="button" id="tplNext" data-i18n-aria="ui.next"><svg class="icon"><use href="#i-right"/></svg></button>
       </div>
     </div>
+    <p class="tpl-all reveal"><a class="btn btn-ghost" href="templates/"><span data-i18n="tp.allLink"></span><svg class="icon"><use href="#i-arrow"/></svg></a></p>
   </div>
 </section>
 
@@ -839,7 +844,7 @@ body.modal-open{overflow:hidden}
           </div>
         </div>
         <p class="demo-note" data-i18n="dm.note"></p>
-        <a class="btn btn-primary" href="#harga"><span data-i18n="dm.cta"></span><svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-primary" href="editor/" id="demoGo"><span data-i18n="dm.cta"></span><svg class="icon"><use href="#i-arrow"/></svg></a>
       </form>
 
       <div class="demo-card-wrap reveal" style="--d:.15s">
@@ -907,7 +912,7 @@ body.modal-open{overflow:hidden}
     <div class="cta-box reveal" id="ctaBox">
       <h2 data-i18n="cta.title"></h2>
       <p data-i18n="cta.sub"></p>
-      <a class="btn btn-lg" href="#demo"><span data-i18n="cta.btn"></span><svg class="icon"><use href="#i-heart"/></svg></a>
+      <a class="btn btn-lg" href="templates/"><span data-i18n="cta.btn"></span><svg class="icon"><use href="#i-heart"/></svg></a>
     </div>
   </div>
 </section>
@@ -1064,7 +1069,7 @@ const I18N = {
     "tp.eyebrow": "Koleksi templat",
     "tp.title": 'Cantik sejak <span class="script">pandangan pertama</span>',
     "tp.sub": "Semua templat boleh diubah suai sepenuhnya. Pilih satu dan jadikan ia milik anda.",
-    "tp.all": "Semua", "tp.use": "Guna Templat Ini", "tp.filter": "Tapis mengikut majlis",
+    "tp.all": "Semua", "tp.allLink": "Lihat semua templat", "nav.dashboard": "Papan Pemuka", "tp.use": "Guna Templat Ini", "tp.filter": "Tapis mengikut majlis",
 
     "fe.eyebrow": "Kenapa Undangan Hati?",
     "fe.title": 'Semua yang anda perlukan, <span class="script">dalam satu kad</span>',
@@ -1188,7 +1193,7 @@ const I18N = {
     "tp.eyebrow": "Template collection",
     "tp.title": 'Lovely at <span class="script">first sight</span>',
     "tp.sub": "Every template is fully customisable. Pick one and make it yours.",
-    "tp.all": "All", "tp.use": "Use This Template", "tp.filter": "Filter by event",
+    "tp.all": "All", "tp.allLink": "See all templates", "nav.dashboard": "Dashboard", "tp.use": "Use This Template", "tp.filter": "Filter by event",
 
     "fe.eyebrow": "Why Undangan Hati?",
     "fe.title": 'Everything you need, <span class="script">in one card</span>',
@@ -1411,7 +1416,7 @@ function renderPricing(){
       <p class="desc" data-i18n="pr.${p.k}.d"></p>
       <div class="price"><b>${p.price}</b><span data-i18n="pr.per"></span></div>
       <ul>${Array.from({length:p.items}, (_,j) => `<li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pr.${p.k}.${j+1}"></span></li>`).join('')}</ul>
-      <a class="btn ${p.popular ? 'btn-primary' : 'btn-ghost'}" href="#demo" data-i18n="pr.choose"></a>
+      <a class="btn ${p.popular ? 'btn-primary' : 'btn-ghost'}" href="templates/" data-i18n="pr.choose"></a>
     </article>`).join('');
 }
 
@@ -1545,6 +1550,13 @@ function wireTemplates(){
   $('#chips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) filter(c.dataset.filter); });
   $('#tplPrev').addEventListener('click', () => track.scrollBy({ left: -track.clientWidth * .8 }));
   $('#tplNext').addEventListener('click', () => track.scrollBy({ left:  track.clientWidth * .8 }));
+
+  // "Continue designing" -> open the real editor with what was typed in the demo
+  $('#demoGo').addEventListener('click', e => {
+    const q = new URLSearchParams({ from: 'demo', event: $('#dEvent').value || 'wedding', n1: $('#dName1').value.trim(), n2: $('#dName2').value.trim(),
+      date: $('#dDate').value, theme: $('#demoInvite').dataset.theme || 'rose' });
+    e.currentTarget.href = 'editor/?' + q;
+  });
 
   // "Use this template" -> load it into the live demo
   track.addEventListener('click', e => {

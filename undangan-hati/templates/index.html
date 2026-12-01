@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Templat · Undangan Hati</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFF8F3">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='3' y='12' width='34' height='23' rx='5' fill='%23F7C6CE' stroke='%239E2A4B' stroke-width='2.2'/%3E%3Cpath d='M4.5 14 20 25 35.5 14' fill='none' stroke='%239E2A4B' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M20 19C13.5 14 11.5 7.5 16 6.2c2-.5 3.5.8 4 2.2.5-1.4 2-2.7 4-2.2 4.5 1.3 2.5 7.8-4 12.8Z' fill='%239E2A4B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/core.css">
+<link rel="stylesheet" href="../assets/card.css">
+<style>
+.hero{position:relative;padding:44px 0 18px;text-align:center;overflow:hidden}
+.hero::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,var(--blush),transparent 70%);opacity:.45;top:-220px;right:-120px;z-index:-1}
+.hero h1{margin-top:10px;font-size:clamp(32px,6vw,50px);font-weight:600}
+.hero h1 .script{display:inline-block}
+.hero p{margin:10px auto 0;max-width:520px;color:var(--muted)}
+.search{position:relative;display:block;max-width:460px;margin:24px auto 0}
+.search .icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:var(--muted)}
+.search input{width:100%;padding:14px 18px 14px 46px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);font:inherit;font-size:15px;box-shadow:var(--shadow-sm)}
+.search input:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 4px rgba(158,42,75,.12)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:26px 0 6px}
+.toolbar .chips{flex:1;min-width:0}
+.toolbar select{padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);font:inherit;font-size:13.5px;color:var(--ink)}
+.count{font-size:13.5px;color:var(--muted);margin:4px 0 16px}
+.grid{position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:18px 14px;min-height:240px;padding-bottom:80px}
+@media (min-width:700px){ .grid{grid-template-columns:repeat(3,1fr);gap:24px 20px} }
+@media (min-width:1020px){ .grid{grid-template-columns:repeat(4,1fr)} }
+.tcard{animation:fadeUp .4s ease both}
+.tcard .frame{position:relative;border-radius:20px;box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s;cursor:pointer}
+.tcard:hover .frame{transform:translateY(-6px) rotate(-1.2deg);box-shadow:var(--shadow-lg)}
+.tcard .tags{position:absolute;top:10px;left:10px;z-index:2;display:flex;gap:5px;flex-wrap:wrap}
+.tcard .over{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:14px;border-radius:20px;background:linear-gradient(to top, rgba(58,42,48,.55), transparent 55%);opacity:0;transition:opacity .25s}
+.tcard:hover .over,.tcard:focus-within .over{opacity:1}
+@media (hover:none){ .tcard .over{opacity:1;background:none;padding:10px} .tcard .over .btn-ghost{display:none} }
+.tcard .over .btn{width:100%;padding:9px 12px;font-size:13px}
+.tmeta{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-top:12px;padding:0 4px}
+.tmeta strong{font-family:var(--f-serif);font-size:16px}
+.tmeta span{font-size:12.5px;color:var(--muted);white-space:nowrap}
+
+/* preview modal */
+.pv{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:16px}
+.pv-bg{position:absolute;inset:0;background:rgba(58,42,48,.55);backdrop-filter:blur(5px);animation:llIn .25s ease}
+.pv-card{position:relative;display:grid;gap:28px;align-items:center;width:min(860px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:28px;border-radius:30px;background:var(--cream);box-shadow:0 40px 90px -30px rgba(0,0,0,.6);animation:popIn .35s cubic-bezier(.2,.8,.2,1.15)}
+.pv .phone{margin:0 auto;width:300px;height:610px}
+.pv-info h2{font-size:32px;margin-top:8px}
+.pv-info .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.pv-info ul{list-style:none;padding:0;margin:20px 0 24px;display:grid;gap:10px}
+.pv-info li{display:flex;gap:10px;font-size:14.5px}
+.pv-info li .icon{width:18px;height:18px;color:var(--rose);margin-top:3px}
+.pv-pal{display:flex;gap:8px;margin-top:6px}
+.pv-pal i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.8), 0 2px 6px rgba(0,0,0,.15)}
+.pv-actions{display:grid;gap:10px}
+@media (min-width:760px){ .pv-card{grid-template-columns:auto 1fr;padding:36px 40px} .pv .phone{width:320px;height:650px} }
+@media (max-width:759px){ .pv-card{padding:22px 16px} .pv .phone{width:280px;height:560px} .pv-info{text-align:center} .pv-info .tags,.pv-pal{justify-content:center} .pv-info ul{text-align:left} }
+</style>
+</head>
+<body>
+<div class="page-loader" id="pageLoader"></div>
+<script src="../assets/core.js"></script>
+
+<header id="appbar"></header>
+
+<main class="container">
+  <section class="hero">
+    <span class="eyebrow" data-i18n="t.eyebrow"></span>
+    <h1 data-i18n="t.title"></h1>
+    <p data-i18n="t.sub"></p>
+    <label class="search">
+      <svg class="icon"><use href="#i-search"/></svg>
+      <span class="sr-only" data-i18n="t.search"></span>
+      <input type="search" id="q" data-i18n-ph="t.searchPh" autocomplete="off">
+    </label>
+  </section>
+
+  <div class="toolbar">
+    <div class="chips" id="chips" role="group" data-i18n-aria="t.filter"></div>
+    <select id="sort" data-i18n-aria="t.sort">
+      <option value="popular" data-i18n="t.sortPopular"></option>
+      <option value="new" data-i18n="t.sortNew"></option>
+      <option value="az" data-i18n="t.sortAz"></option>
+    </select>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+</main>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/card.js"></script>
+<script>
+const I18N = {
+  bm: {
+    "t.page": "Templat · Undangan Hati",
+    "t.eyebrow": "Koleksi templat",
+    "t.title": 'Cari reka bentuk <span class="script">kegemaran anda</span>',
+    "t.sub": "Semua templat boleh diubah suai sepenuhnya: nama, warna, fon, muzik dan banyak lagi.",
+    "t.search": "Cari templat", "t.searchPh": "Cari nama templat atau majlis…", "t.filter": "Tapis mengikut majlis",
+    "t.sort": "Susun", "t.sortPopular": "Paling popular", "t.sortNew": "Terbaharu", "t.sortAz": "Nama A–Z",
+    "t.all": "Semua", "t.count": "{n} templat", "t.none": "Tiada templat ditemui", "t.noneSub": "Cuba kata kunci lain atau pilih majlis lain.",
+    "t.clear": "Kosongkan carian",
+    "t.preview": "Pratonton", "t.use": "Guna Templat Ini",
+    "tag.popular": "⭐ Popular", "tag.new": "✨ Baharu", "tag.premium": "👑 Istimewa",
+    "pv.colours": "Warna asal", "pv.f1": "Tukar nama, tarikh, lokasi & teks", "pv.f2": "8 pilihan warna & 3 gaya fon",
+    "pv.f3": "RSVP, peta, kiraan detik & salam kaut", "pv.f4": "Muzik latar & gambar", "pv.note": "Pratonton menggunakan contoh nama dan tarikh."
+  },
+  en: {
+    "t.page": "Templates · Undangan Hati",
+    "t.eyebrow": "Template collection",
+    "t.title": 'Find a design <span class="script">you love</span>',
+    "t.sub": "Every template is fully customisable: names, colours, fonts, music and more.",
+    "t.search": "Search templates", "t.searchPh": "Search a template or event…", "t.filter": "Filter by event",
+    "t.sort": "Sort", "t.sortPopular": "Most popular", "t.sortNew": "Newest", "t.sortAz": "Name A–Z",
+    "t.all": "All", "t.count": "{n} templates", "t.none": "No templates found", "t.noneSub": "Try another keyword or pick a different event.",
+    "t.clear": "Clear search",
+    "t.preview": "Preview", "t.use": "Use This Template",
+    "tag.popular": "⭐ Popular", "tag.new": "✨ New", "tag.premium": "👑 Premium",
+    "pv.colours": "Default colours", "pv.f1": "Change names, date, venue & text", "pv.f2": "8 colour sets & 3 font styles",
+    "pv.f3": "RSVP, map, countdown & money gift", "pv.f4": "Background music & photo", "pv.note": "Preview uses sample names and dates."
+  }
+};
+
+const { $, $$, esc, t } = UH;
+const D = UHData;
+let filter = new URLSearchParams(location.search).get('event') || 'all';
+let query = '', sort = 'popular';
+
+const sample = tpl => D.newCard(tpl.id, { lang: UH.lang });
+const tagHTML = tags => tags.map(x => `<span class="badge ${x === 'premium' ? 'badge-dark' : x === 'new' ? 'badge-ok' : 'badge-gold'}" data-i18n="tag.${x}">${t('tag.' + x)}</span>`).join('');
+
+function renderChips() {
+  const evs = D.EVENTS.filter(ev => D.TEMPLATES.some(x => x.event === ev));
+  $('#chips').innerHTML = ['all', ...evs].map(ev =>
+    `<button type="button" class="chip" data-ev="${ev}" aria-pressed="${ev === filter}" data-i18n="${ev === 'all' ? 't.all' : 'ev.' + ev}"></button>`).join('');
+  UH.apply($('#chips'));
+}
+
+function visible() {
+  const q = query.trim().toLowerCase();
+  let list = D.TEMPLATES.filter(x => (filter === 'all' || x.event === filter) &&
+    (!q || x.name.toLowerCase().includes(q) || t('ev.' + x.event).toLowerCase().includes(q) || x.event.includes(q)));
+  const score = x => (x.tags.includes('popular') ? 2 : 0) + (x.tags.includes('new') ? 1 : 0);
+  if (sort === 'popular') list.sort((a, b) => score(b) - score(a));
+  if (sort === 'new') list.sort((a, b) => (b.tags.includes('new') ? 1 : 0) - (a.tags.includes('new') ? 1 : 0));
+  if (sort === 'az') list.sort((a, b) => a.name.localeCompare(b.name));
+  return list;
+}
+
+function renderGrid() {
+  const list = visible();
+  $('#count').textContent = t('t.count', { n: list.length });
+  if (!list.length) {
+    $('#grid').innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="big">🔍</div><h3>${t('t.none')}</h3><p>${t('t.noneSub')}</p>
+      <button class="btn btn-ghost" type="button" id="clearQ">${t('t.clear')}</button></div>`;
+    $('#clearQ').onclick = () => { $('#q').value = ''; query = ''; filter = 'all'; renderChips(); refresh(); };
+    return;
+  }
+  $('#grid').innerHTML = list.map((x, i) => `
+    <article class="tcard" style="animation-delay:${i * 0.04}s">
+      <div class="frame" data-pv="${x.id}">
+        <div class="tags">${tagHTML(x.tags)}</div>
+        ${UHCard.thumb(sample(x))}
+        <div class="over">
+          <button type="button" class="btn btn-ghost" data-pv="${x.id}"><svg class="icon"><use href="#i-eye"/></svg>${t('t.preview')}</button>
+          <a class="btn btn-primary" href="../editor/?template=${x.id}">${t('t.use')}</a>
+        </div>
+      </div>
+      <div class="tmeta"><strong>${esc(x.name)}</strong><span>${t('ev.' + x.event)}</span></div>
+    </article>`).join('');
+}
+
+async function refresh() {
+  const done = UH.showLocal($('#grid'));
+  renderGrid();
+  await UH.wait(380); done();
+}
+
+/* ---------- preview modal ---------- */
+function openPreview(id) {
+  const x = D.tpl(id), P = D.PALETTES[x.palette];
+  const m = document.createElement('div');
+  m.className = 'pv';
+  m.innerHTML = `<div class="pv-bg"></div>
+    <div class="pv-card" role="dialog" aria-modal="true" aria-labelledby="pvT">
+      <button class="uh-modal-x" type="button" aria-label="${t('ui.close')}">&times;</button>
+      <div class="phone"><div class="phone-screen" id="pvScreen"></div></div>
+      <div class="pv-info">
+        <span class="eyebrow">${t('ev.' + x.event)}</span>
+        <h2 id="pvT">${esc(x.name)}</h2>
+        <div class="tags">${tagHTML(x.tags)}</div>
+        <p class="muted" style="margin-top:16px;font-size:13.5px">${t('pv.colours')}: <b style="color:var(--ink)">${t('pal.' + x.palette)}</b> · ${t('font.' + x.font)}</p>
+        <div class="pv-pal"><i style="background:${P.bg}"></i><i style="background:${P.fg}"></i><i style="background:${P.ac}"></i></div>
+        <ul>
+          <li><svg class="icon"><use href="#i-check"/></svg>${t('pv.f1')}</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>${t('pv.f2')}</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>${t('pv.f3')}</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>${t('pv.f4')}</li>
+        </ul>
+        <div class="pv-actions">
+          <a class="btn btn-primary btn-block" href="../editor/?template=${x.id}">${t('t.use')}<svg class="icon"><use href="#i-arrow"/></svg></a>
+          <p class="muted" style="font-size:12.5px;text-align:center">${t('pv.note')}</p>
+        </div>
+      </div>
+    </div>`;
+  document.body.appendChild(m); document.body.classList.add('modal-open');
+  const screen = $('#pvScreen', m);
+  const done = UH.showLocal(screen);
+  UHCard.mount(screen, sample(x), { mode: 'preview' });
+  UH.wait(450).then(done);
+  const close = () => { clearInterval(screen._ucTimer); m.remove(); document.body.classList.remove('modal-open'); document.removeEventListener('keydown', onKey); };
+  const onKey = e => { if (e.key === 'Escape') close(); };
+  document.addEventListener('keydown', onKey);
+  m.addEventListener('click', e => { if (e.target.classList.contains('pv-bg') || e.target.closest('.uh-modal-x')) close(); });
+  setTimeout(() => $('.uh-modal-x', m).focus(), 50);
+}
+
+/* ---------- wiring ---------- */
+$('#chips').addEventListener('click', e => {
+  const c = e.target.closest('.chip'); if (!c) return;
+  filter = c.dataset.ev;
+  $$('.chip').forEach(b => b.setAttribute('aria-pressed', String(b === c)));
+  refresh();
+});
+let qTimer;
+$('#q').addEventListener('input', e => { clearTimeout(qTimer); qTimer = setTimeout(() => { query = e.target.value; refresh(); }, 250); });
+$('#sort').addEventListener('change', e => { sort = e.target.value; refresh(); });
+$('#grid').addEventListener('click', e => {
+  if (e.target.closest('a')) return;
+  const p = e.target.closest('[data-pv]'); if (p) openPreview(p.dataset.pv);
+});
+
+UH.init({ i18n: I18N, title: 't.page', active: 'templates', onLang: () => { renderChips(); renderGrid(); } });
+renderChips(); renderGrid();
+</script>
+</body>
+</html>
