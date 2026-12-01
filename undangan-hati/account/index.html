@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js');</script>
+<title>Log Masuk · Undangan Hati</title>
+<meta name="description" content="Log masuk atau daftar akaun Undangan Hati untuk mula mencipta kad jemputan digital anda.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFF8F3">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='3' y='12' width='34' height='23' rx='5' fill='%23F7C6CE' stroke='%239E2A4B' stroke-width='2.2'/%3E%3Cpath d='M4.5 14 20 25 35.5 14' fill='none' stroke='%239E2A4B' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M20 19C13.5 14 11.5 7.5 16 6.2c2-.5 3.5.8 4 2.2.5-1.4 2-2.7 4-2.2 4.5 1.3 2.5 7.8-4 12.8Z' fill='%239E2A4B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== TOKENS (same as landing page) ===== */
+:root{
+  --blush:#F7C6CE; --blush-soft:#FDE9EC;
+  --rose:#9E2A4B; --rose-dark:#7C1E3A; --rose-mid:#C25070;
+  --gold:#D4A857; --gold-soft:#F6EAD0;
+  --sage:#B7C9A8; --sage-soft:#E8EFE1;
+  --cream:#FFF8F3; --white:#FFFFFF;
+  --ink:#3A2A30; --muted:#6E5A62;
+  --line:rgba(158,42,75,.16);
+  --err:#B3261E;
+  --shadow-sm:0 4px 14px -6px rgba(158,42,75,.18);
+  --shadow:0 14px 36px -16px rgba(158,42,75,.32);
+  --shadow-lg:0 30px 60px -24px rgba(124,30,58,.38);
+  --f-serif:"Playfair Display", Georgia, serif;
+  --f-script:"Great Vibes", cursive;
+  --f-sans:"Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--cream);color:var(--ink);font-family:var(--f-sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+svg{display:block}
+a{color:var(--rose)}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2{font-family:var(--f-serif);line-height:1.15;margin:0}
+p{margin:0}
+.script{font-family:var(--f-script);font-weight:400;font-size:1.2em;line-height:1}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.icon{width:1em;height:1em;fill:currentColor;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-12px) rotate(var(--r,0deg))}}
+
+/* ===== BUTTONS ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px 24px;border-radius:999px;border:0;font-weight:600;font-size:15px;text-decoration:none;transition:transform .2s, background .2s, box-shadow .2s}
+.btn-primary{background:var(--rose);color:#fff;box-shadow:0 12px 26px -12px rgba(158,42,75,.7)}
+.btn-primary:hover{background:var(--rose-dark);transform:translateY(-2px)}
+.btn .icon{width:18px;height:18px}
+
+/* ===== LAYOUT ===== */
+.auth{display:grid;min-height:100vh}
+.side{display:none}
+.main{position:relative;display:flex;flex-direction:column;padding:16px 16px 40px;overflow:hidden}
+.main .blob{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;z-index:0}
+.topbar{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.back{display:inline-flex;align-items:center;gap:6px;padding:8px 14px 8px 10px;border-radius:999px;background:var(--white);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:13.5px;font-weight:500;transition:color .2s,border-color .2s}
+.back:hover{color:var(--rose);border-color:var(--rose)}
+.back .icon{width:16px;height:16px}
+.lang{position:relative;display:flex;padding:3px;border-radius:999px;background:var(--white);border:1px solid var(--line)}
+.lang button{position:relative;border:0;background:transparent;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--muted);transition:background .2s,color .2s}
+.lang button[aria-pressed="true"]{background:var(--rose);color:#fff}
+.lang.busy button[aria-pressed="true"]{color:transparent}
+.lang.busy button[aria-pressed="true"]::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .7s linear infinite}
+
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+.logo svg{width:36px;height:36px}
+.logo-word{font-family:var(--f-serif);font-weight:600;font-size:21px;color:var(--ink)}
+.logo-word em{font-family:var(--f-script);font-style:normal;font-weight:400;color:var(--rose);font-size:1.4em;margin-left:2px;line-height:0}
+.m-logo{position:relative;z-index:1;justify-content:center;margin:26px 0 18px}
+
+.card{position:relative;z-index:1;width:min(440px,100%);margin:0 auto;padding:26px 22px 24px;border-radius:28px;background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow-lg)}
+.card-body{animation:viewIn .35s ease}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* tabs */
+.tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;margin-bottom:22px;border-radius:999px;background:var(--blush-soft)}
+.tabs[hidden]{display:none}
+.tabs .ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--white);box-shadow:var(--shadow-sm);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.tabs[data-active="register"] .ind{transform:translateX(100%)}
+.tabs button{position:relative;z-index:1;border:0;background:none;padding:10px;border-radius:999px;font-weight:600;font-size:14.5px;color:var(--muted);transition:color .2s}
+.tabs button[aria-selected="true"]{color:var(--rose)}
+
+.head h1{font-size:27px;font-weight:600}
+.head p{margin-top:6px;color:var(--muted);font-size:14.5px}
+.promo-strip{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 14px;border-radius:14px;background:linear-gradient(90deg,var(--gold-soft),#FCE4E8);font-size:13.5px;font-weight:500;color:#6B4A12}
+
+/* social */
+.socials{display:grid;gap:10px;margin-top:20px}
+.soc{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--white);font-weight:500;font-size:14.5px;transition:border-color .2s, box-shadow .2s, transform .2s}
+.soc:hover{border-color:rgba(158,42,75,.4);box-shadow:var(--shadow-sm);transform:translateY(-1px)}
+.soc svg{width:20px;height:20px}
+.soc .fb{width:20px;height:20px;border-radius:50%;background:#1877F2;display:grid;place-items:center}
+.soc .fb svg{width:13px;height:13px;fill:#fff}
+.soc[aria-busy="true"] .soc-ico{visibility:hidden}
+.soc[aria-busy="true"]::before{content:"";position:absolute;left:calc(50% - 9px);top:calc(50% - 9px);width:18px;height:18px;border-radius:50%;border:2px solid var(--blush);border-top-color:var(--rose);animation:spin .7s linear infinite;display:none}
+.soc-spin{display:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--blush);border-top-color:var(--rose);animation:spin .7s linear infinite}
+.soc[aria-busy="true"] .soc-spin{display:block}
+.soc[aria-busy="true"] .soc-logo{display:none}
+.soc-short{display:none}
+/* register tab: one compact row of three */
+.socials.compact{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.socials.compact .soc{gap:8px;padding:11px 6px;font-size:13.5px}
+.socials.compact .soc-long{display:none}
+.socials.compact .soc-short{display:inline}
+.divider{display:flex;align-items:center;gap:12px;margin:22px 0 18px;color:var(--muted);font-size:13px}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* fields */
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px}
+.input-wrap{position:relative}
+.field input[type="text"],.field input[type="email"],.field input[type="password"]{width:100%;padding:13px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--cream);font:inherit;font-size:15px;color:var(--ink);transition:border-color .2s, box-shadow .2s}
+.field input:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 4px rgba(158,42,75,.12)}
+.input-wrap input{padding-right:48px !important}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:10px;background:transparent;color:var(--muted);display:grid;place-items:center}
+.eye:hover{color:var(--rose)}
+.eye svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.eye .off{display:none}
+.eye[aria-pressed="true"] .on{display:none}
+.eye[aria-pressed="true"] .off{display:block}
+.err{display:none;margin-top:6px;font-size:12.5px;color:var(--err)}
+.field.invalid input{border-color:var(--err);background:#FFF5F5}
+.field.invalid .err{display:block}
+.field.valid input{border-color:#7FA36F}
+
+.str{margin-top:8px}
+.str-bars{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.str-bars i{height:5px;border-radius:999px;background:#EEE3E6;transition:background .3s}
+.str[data-level="1"] i:nth-child(-n+1){background:#E57373}
+.str[data-level="2"] i:nth-child(-n+2){background:#E8A64B}
+.str[data-level="3"] i:nth-child(-n+3){background:#8DB87A}
+.str[data-level="4"] i{background:#4E9A5E}
+.str-text{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;margin-top:5px;font-size:12px;color:var(--muted)}
+.str-text b{font-weight:600;color:var(--ink)}
+
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 18px;font-size:13.5px}
+.check{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;line-height:1.5;cursor:pointer}
+.check input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--rose);flex:none}
+.link-btn{border:0;background:none;padding:0;color:var(--rose);font-weight:600;font-size:13.5px;text-decoration:underline;text-underline-offset:3px}
+.agree-field{margin:6px 0 18px}
+.agree-field.invalid .err{display:block}
+.switch{margin-top:18px;text-align:center;font-size:14px;color:var(--muted)}
+.note{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);text-align:center;font-size:12px;color:var(--muted)}
+.center{text-align:center}
+.big-ico{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;background:var(--blush-soft);display:grid;place-items:center;font-size:34px}
+.ghost-btn{display:inline-flex;justify-content:center;width:100%;margin-top:10px;padding:12px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);font-weight:600;font-size:14.5px;color:var(--rose);text-decoration:none}
+.ghost-btn:hover{border-color:var(--rose)}
+.big-ico.ok{background:#E3F0DC}
+.big-ico.ok .icon{width:38px;height:38px;fill:#4E9A5E}
+.demo-box{position:relative;margin-top:22px;padding:18px 14px 12px;border-radius:16px;border:1.5px dashed rgba(158,42,75,.35);background:var(--cream);display:grid;gap:8px;justify-items:center}
+.demo-box .ghost-btn{margin-top:0}
+.demo-box .link-btn{font-size:13px;text-decoration:underline}
+.demo-tag{position:absolute;top:-10px;left:50%;transform:translateX(-50%);padding:1px 10px;border-radius:999px;background:var(--gold-soft);color:#7A5618;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+
+/* ===== SIDE PANEL (desktop) ===== */
+@media (min-width:960px){
+  .auth{grid-template-columns:1fr 1fr}
+  .side{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:40px 48px;overflow:hidden;color:#FBEFF1;
+    background:radial-gradient(circle at 15% 10%, #C25070, transparent 55%), radial-gradient(circle at 90% 95%, rgba(212,168,87,.45), transparent 45%), linear-gradient(150deg,#9E2A4B,#5E1229)}
+  .side .logo-word{color:#fff}
+  .side .logo-word em{color:var(--blush)}
+  .side h2{margin-top:auto;color:#fff;font-size:44px;font-weight:600;max-width:420px}
+  .side h2 .script{display:block;color:var(--gold-soft);margin-top:6px}
+  .side-sub{margin-top:14px;max-width:400px;opacity:.88}
+  .perks{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+  .perks li{display:flex;align-items:center;gap:10px;font-size:14.5px}
+  .perks .icon{width:20px;height:20px;padding:3px;border-radius:50%;background:rgba(255,255,255,.16);fill:var(--gold-soft)}
+  .side-promo{display:inline-flex;align-items:center;gap:10px;margin-top:28px;align-self:flex-start;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);font-size:14px;font-weight:500}
+  .stack{position:absolute;top:90px;right:-30px;width:300px;height:340px;pointer-events:none}
+  .mini{position:absolute;width:170px;aspect-ratio:3/4.2;border-radius:18px;padding:18px 12px;text-align:center;box-shadow:0 24px 40px -18px rgba(0,0,0,.5);animation:floaty 7s ease-in-out infinite;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .mini::before{content:"";position:absolute;inset:8px;border-radius:12px;border:1px solid currentColor;opacity:.35}
+  .mini small{font-size:8.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+  .mini b{font-family:var(--f-script);font-weight:400;font-size:28px;line-height:1.1;margin-top:6px}
+  .mini i{font-style:normal;font-family:var(--f-serif);font-size:11px;letter-spacing:.12em;margin-top:8px;opacity:.8}
+  /* left half stays put, only the right half scrolls */
+  .auth{height:100vh;overflow:hidden}
+  .side{height:100vh}
+  .main{height:100vh;overflow-y:auto;overscroll-behavior:contain;padding:0 40px 32px;scrollbar-width:thin;scrollbar-color:rgba(158,42,75,.3) transparent}
+  .main::-webkit-scrollbar{width:8px}
+  .main::-webkit-scrollbar-thumb{background:rgba(158,42,75,.25);border-radius:8px}
+  .main .card{margin:auto}
+  .topbar{position:sticky;top:0;z-index:5;margin:0 -40px 12px;padding:22px 40px 14px;background:linear-gradient(var(--cream) 65%, rgba(255,248,243,0))}
+  .m-logo{display:none}
+  .card{padding:32px 32px 26px}
+}
+
+/* mockup-only reset button */
+.demo-reset{position:fixed;z-index:40;left:16px;bottom:18px;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1.5px dashed rgba(158,42,75,.4);background:rgba(255,248,243,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--rose);font-size:12.5px;font-weight:600;box-shadow:var(--shadow-sm);transition:background .2s, border-color .2s}
+.demo-reset:hover{background:#fff;border-color:var(--rose)}
+.demo-reset span[aria-hidden]{font-size:15px;line-height:1}
+@media (max-width:959px){ .main{padding-bottom:72px} }
+@media (min-width:960px){ .demo-reset{left:calc(50% + 16px)} }
+
+/* ===== PAGE LOADER ===== */
+.page-loader{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:
+  radial-gradient(circle at 30% 20%, rgba(247,198,206,.55), transparent 50%),
+  radial-gradient(circle at 75% 80%, rgba(183,201,168,.35), transparent 45%), var(--cream);
+  transition:opacity .5s ease, visibility .5s ease}
+html:not(.js) .page-loader{display:none}
+.page-loader.done{opacity:0;visibility:hidden}
+.pl-inner{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px}
+.pl-env{position:relative;width:96px;height:96px}
+.pl-env svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pl-heart{transform-origin:48px 30px;animation:plHeart 1.6s ease-in-out infinite}
+@keyframes plHeart{0%,100%{transform:translateY(10px) scale(.9)}40%{transform:translateY(-8px) scale(1.08)}55%{transform:translateY(-6px) scale(.98)}70%{transform:translateY(-8px) scale(1.05)}}
+.pl-word{margin-top:14px;font-family:var(--f-serif);font-weight:600;font-size:24px}
+.pl-word em{font-family:var(--f-script);font-style:normal;font-weight:400;color:var(--rose);font-size:1.45em;margin-left:3px}
+.pl-text{margin-top:6px;font-size:14px;color:var(--muted)}
+.pl-bar{position:relative;width:160px;height:4px;margin-top:18px;border-radius:999px;background:rgba(158,42,75,.12);overflow:hidden}
+.pl-bar::after{content:"";position:absolute;top:0;bottom:0;width:40%;border-radius:999px;background:linear-gradient(90deg,var(--blush),var(--rose),var(--gold));animation:plBar 1.3s ease-in-out infinite}
+@keyframes plBar{0%{left:-40%}100%{left:100%}}
+
+/* ===== LOCAL LOADER ===== */
+.local-loader{position:absolute;inset:0;z-index:6;display:grid;place-items:center;align-content:center;gap:8px;border-radius:inherit;
+  background:rgba(255,255,255,.8);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:llIn .2s ease;transition:opacity .25s}
+.local-loader.out{opacity:0}
+.local-loader p{font-size:13.5px;font-weight:500;color:var(--rose)}
+@keyframes llIn{from{opacity:0}to{opacity:1}}
+.ll-heart{width:34px;height:34px;fill:var(--rose);animation:beat .9s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}25%{transform:scale(1.22)}45%{transform:scale(.94)}60%{transform:scale(1.12)}}
+.ll-dots{display:flex;gap:5px}
+.ll-dots i{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:dot 1s ease-in-out infinite}
+.ll-dots i:nth-child(2){animation-delay:.15s}.ll-dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+
+/* language change skeleton */
+@keyframes sk{0%{background-position:100% 0}100%{background-position:-100% 0}}
+body.lang-loading .card [data-i18n]:not(button):not(.btn *),body.lang-loading .side [data-i18n]{
+  color:transparent !important;border-radius:8px;-webkit-box-decoration-break:clone;box-decoration-break:clone;
+  background:linear-gradient(90deg,#F3DFE3 25%,#FDF1F3 50%,#F3DFE3 75%);background-size:200% 100%;animation:sk 1s linear infinite}
+body.lang-loading .side [data-i18n]{background:linear-gradient(90deg,rgba(255,255,255,.12) 25%,rgba(255,255,255,.28) 50%,rgba(255,255,255,.12) 75%);background-size:200% 100%}
+body.lang-loading [data-i18n] *{color:transparent !important}
+body.lang-loading .card button,body.lang-loading .back{opacity:.4}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== PAGE LOADER ===== -->
+<div class="page-loader" id="pageLoader" role="status" aria-live="polite">
+  <div class="pl-inner">
+    <div class="pl-env" aria-hidden="true">
+      <svg viewBox="0 0 96 96">
+        <path class="pl-heart" d="M48 52C33 40 28 25 38.5 22c4.7-1.3 8.2 1.8 9.5 5.2 1.3-3.4 4.8-6.5 9.5-5.2C68 25 63 40 48 52Z" fill="#9E2A4B"/>
+        <rect x="10" y="38" width="76" height="50" rx="10" fill="#F7C6CE" stroke="#9E2A4B" stroke-width="3"/>
+        <path d="M12 42 48 66 84 42" fill="none" stroke="#9E2A4B" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="pl-word">Undangan<em>Hati</em></div>
+    <p class="pl-text" data-i18n="ui.loading">Menyediakan jemputan dari hati…</p>
+    <div class="pl-bar"></div>
+  </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M13.2 5.3 11.8 6.7l4.3 4.3H4v2h12.1l-4.3 4.3 1.4 1.4L20 12z"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 8.5V6.8c0-.8.5-1 1-1h2.5V2.1L14.3 2C10.9 2 10 4.4 10 6.4v2.1H7.5v3.8H10V22h4v-9.7h3l.5-3.8H14z"/></symbol>
+</svg>
+
+<div class="auth">
+  <!-- ===== SIDE PANEL (desktop only) ===== -->
+  <aside class="side">
+    <a class="logo" href="../" aria-label="Undangan Hati">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="3" y="12" width="34" height="23" rx="5" fill="#F7C6CE" stroke="#F7C6CE" stroke-width="2"/>
+        <path d="M4.5 14 20 25 35.5 14" fill="none" stroke="#9E2A4B" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M20 19C13.5 14 11.5 7.5 16 6.2c2-.5 3.5.8 4 2.2.5-1.4 2-2.7 4-2.2 4.5 1.3 2.5 7.8-4 12.8Z" fill="#F7C6CE"/>
+      </svg>
+      <span class="logo-word">Undangan<em>Hati</em></span>
+    </a>
+    <div class="stack" aria-hidden="true">
+      <div class="mini" style="--r:-10deg;top:10px;left:0;background:linear-gradient(165deg,#FFF9F5,#FBDCE3);color:#7C1E3A;animation-delay:-1s"><small>Walimatul Urus</small><b>Aisyah &amp; Danial</b><i>12 · 06 · 2027</i></div>
+      <div class="mini" style="--r:8deg;top:120px;left:120px;background:linear-gradient(170deg,#F6F9F1,#CFDDC3);color:#3E5A35;animation-delay:-3s"><small>Majlis Aqiqah</small><b>Nur Nayla</b><i>19 · 12 · 2026</i></div>
+    </div>
+    <div>
+      <h2 data-i18n="side.title"></h2>
+      <p class="side-sub" data-i18n="side.sub"></p>
+      <ul class="perks">
+        <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="side.p1"></span></li>
+        <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="side.p2"></span></li>
+        <li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="side.p3"></span></li>
+      </ul>
+      <span class="side-promo">🎁 <span data-i18n="side.promo"></span></span>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <main class="main">
+    <div class="blob" style="width:320px;height:320px;background:var(--blush);opacity:.5;top:-100px;right:-120px"></div>
+    <div class="blob" style="width:260px;height:260px;background:var(--sage);opacity:.35;bottom:-80px;left:-100px"></div>
+
+    <div class="topbar">
+      <a class="back" href="../"><svg class="icon"><use href="#i-left"/></svg><span data-i18n="back"></span></a>
+      <div class="lang" role="group" aria-label="Bahasa / Language">
+        <button type="button" data-lang="bm" aria-pressed="true">BM</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+
+    <a class="logo m-logo" href="../" aria-label="Undangan Hati">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="3" y="12" width="34" height="23" rx="5" fill="#F7C6CE" stroke="#9E2A4B" stroke-width="2"/>
+        <path d="M4.5 14 20 25 35.5 14" fill="none" stroke="#9E2A4B" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M20 19C13.5 14 11.5 7.5 16 6.2c2-.5 3.5.8 4 2.2.5-1.4 2-2.7 4-2.2 4.5 1.3 2.5 7.8-4 12.8Z" fill="#9E2A4B"/>
+      </svg>
+      <span class="logo-word">Undangan<em>Hati</em></span>
+    </a>
+
+    <div class="card" id="card">
+      <div class="tabs" id="tabs" role="tablist" data-active="login">
+        <span class="ind" aria-hidden="true"></span>
+        <button type="button" role="tab" id="tab-login" aria-controls="panel" aria-selected="true" data-tab="login" data-i18n="tab.login"></button>
+        <button type="button" role="tab" id="tab-register" aria-controls="panel" aria-selected="false" data-tab="register" data-i18n="tab.register"></button>
+      </div>
+
+      <div id="panel" role="tabpanel">
+
+        <!-- ===== LOG IN ===== -->
+        <div class="card-body" data-view="login">
+          <div class="head">
+            <h1 data-i18n="h.login"></h1>
+            <p data-i18n="s.login"></p>
+          </div>
+          <div class="socials">
+            <button class="soc" type="button" data-provider="google">
+              <span class="soc-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.46a5.52 5.52 0 0 1-2.4 3.62v3h3.88c2.27-2.09 3.56-5.17 3.56-8.81z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.94-2.9l-3.88-3c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.71-4.95H1.28v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.29 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.28a12 12 0 0 0 0 10.8l4.01-3.1z"/><path fill="#EA4335" d="M12 4.75c1.76 0 3.34.6 4.59 1.8l3.44-3.44A11.96 11.96 0 0 0 12 0 12 12 0 0 0 1.28 6.6l4.01 3.1C6.23 6.86 8.88 4.75 12 4.75z"/></svg></span>
+              <span class="soc-spin" aria-hidden="true"></span>
+              <span class="soc-long" data-i18n="soc.google"></span><span class="soc-short">Google</span>
+            </button>
+            <button class="soc" type="button" data-provider="facebook">
+              <span class="soc-logo"><span class="fb"><svg aria-hidden="true"><use href="#i-fb"/></svg></span></span>
+              <span class="soc-spin" aria-hidden="true"></span>
+              <span class="soc-long" data-i18n="soc.facebook"></span><span class="soc-short">Facebook</span>
+            </button>
+            <button class="soc" type="button" data-provider="apple">
+              <span class="soc-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.72-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.75 2.2 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.88.69 1.19-.02 1.94-1.08 2.67-2.14.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.32-.89-2.34-3.55zM14.17 6.13c.61-.74 1.02-1.76.91-2.78-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.69-.92 2.69.98.08 1.98-.5 2.58-1.23z"/></svg></span>
+              <span class="soc-spin" aria-hidden="true"></span>
+              <span class="soc-long" data-i18n="soc.apple"></span><span class="soc-short">Apple</span>
+            </button>
+          </div>
+          <div class="divider" data-i18n="or"></div>
+          <form id="loginForm" novalidate>
+            <div class="field">
+              <label for="lEmail" data-i18n="f.email"></label>
+              <input id="lEmail" type="email" autocomplete="email" placeholder="nama@email.com" aria-describedby="lEmailErr" required>
+              <p class="err" id="lEmailErr"></p>
+            </div>
+            <div class="field">
+              <label for="lPass" data-i18n="f.pass"></label>
+              <div class="input-wrap">
+                <input id="lPass" type="password" autocomplete="current-password" data-i18n-ph="f.passPh" aria-describedby="lPassErr" required>
+                <button class="eye" type="button" aria-pressed="false" aria-controls="lPass" data-i18n-aria="f.show">
+                  <svg class="on" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+                </button>
+              </div>
+              <p class="err" id="lPassErr"></p>
+            </div>
+            <div class="row">
+              <label class="check"><input type="checkbox" id="lRemember" checked><span data-i18n="f.remember"></span></label>
+              <button class="link-btn" type="button" data-goto="forgot" data-i18n="f.forgot"></button>
+            </div>
+            <button class="btn btn-primary" type="submit"><span data-i18n="btn.login"></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+          </form>
+          <p class="switch"><span data-i18n="sw.toReg"></span> <button class="link-btn" type="button" data-tab="register" data-i18n="sw.toRegLink"></button></p>
+        </div>
+
+        <!-- ===== REGISTER ===== -->
+        <div class="card-body" data-view="register" hidden>
+          <div class="head">
+            <h1 data-i18n="h.register"></h1>
+            <p data-i18n="s.register"></p>
+            <p class="promo-strip">🎁 <span data-i18n="promo.reg"></span></p>
+          </div>
+          <div class="socials compact" id="regSocials"></div>
+          <div class="divider" data-i18n="or"></div>
+          <form id="regForm" novalidate>
+            <div class="field">
+              <label for="rName" data-i18n="f.name"></label>
+              <input id="rName" type="text" autocomplete="name" maxlength="40" data-i18n-ph="f.namePh" aria-describedby="rNameErr" required>
+              <p class="err" id="rNameErr"></p>
+            </div>
+            <div class="field">
+              <label for="rEmail" data-i18n="f.email"></label>
+              <input id="rEmail" type="email" autocomplete="email" placeholder="nama@email.com" aria-describedby="rEmailErr" required>
+              <p class="err" id="rEmailErr"></p>
+            </div>
+            <div class="field">
+              <label for="rPass" data-i18n="f.pass"></label>
+              <div class="input-wrap">
+                <input id="rPass" type="password" autocomplete="new-password" data-i18n-ph="f.passNewPh" aria-describedby="rPassErr strText" required>
+                <button class="eye" type="button" aria-pressed="false" aria-controls="rPass" data-i18n-aria="f.show">
+                  <svg class="on" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+                </button>
+              </div>
+              <div class="str" id="str" data-level="0">
+                <div class="str-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                <p class="str-text" id="strText"><span><span data-i18n="str.label"></span> <b id="strLabel"></b></span><span data-i18n="str.hint"></span></p>
+              </div>
+              <p class="err" id="rPassErr"></p>
+            </div>
+            <div class="field">
+              <label for="rConfirm" data-i18n="f.confirm"></label>
+              <div class="input-wrap">
+                <input id="rConfirm" type="password" autocomplete="new-password" data-i18n-ph="f.confirmPh" aria-describedby="rConfirmErr" required>
+                <button class="eye" type="button" aria-pressed="false" aria-controls="rConfirm" data-i18n-aria="f.show">
+                  <svg class="on" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+                </button>
+              </div>
+              <p class="err" id="rConfirmErr"></p>
+            </div>
+            <div class="agree-field" id="agreeField">
+              <label class="check"><input type="checkbox" id="rAgree" aria-describedby="rAgreeErr"><span data-i18n="f.agree"></span></label>
+              <p class="err" id="rAgreeErr"></p>
+            </div>
+            <button class="btn btn-primary" type="submit"><span data-i18n="btn.register"></span><svg class="icon"><use href="#i-heart"/></svg></button>
+          </form>
+          <p class="switch"><span data-i18n="sw.toLogin"></span> <button class="link-btn" type="button" data-tab="login" data-i18n="sw.toLoginLink"></button></p>
+        </div>
+
+        <!-- ===== FORGOT PASSWORD ===== -->
+        <div class="card-body" data-view="forgot" hidden>
+          <div class="center">
+            <div class="big-ico" aria-hidden="true">🔑</div>
+            <div class="head"><h1 data-i18n="fp.title"></h1><p data-i18n="fp.sub"></p></div>
+          </div>
+          <form id="forgotForm" novalidate style="margin-top:20px">
+            <div class="field">
+              <label for="fEmail" data-i18n="f.email"></label>
+              <input id="fEmail" type="email" autocomplete="email" placeholder="nama@email.com" aria-describedby="fEmailErr" required>
+              <p class="err" id="fEmailErr"></p>
+            </div>
+            <button class="btn btn-primary" type="submit" data-i18n="fp.btn"></button>
+          </form>
+          <p class="switch"><button class="link-btn" type="button" data-tab="login" data-i18n="fp.back"></button></p>
+        </div>
+
+        <!-- ===== RESET LINK SENT ===== -->
+        <div class="card-body center" data-view="sent" hidden>
+          <div class="big-ico" aria-hidden="true">📬</div>
+          <div class="head"><h1 data-i18n="fp.sentT"></h1><p id="sentText"></p></div>
+          <button class="ghost-btn" type="button" id="resend" data-i18n="fp.resend" style="margin-top:22px"></button>
+          <!-- MOCKUP ONLY: stands in for clicking the link inside the email -->
+          <div class="demo-box">
+            <span class="demo-tag" data-i18n="demo.label"></span>
+            <a class="ghost-btn" id="demoOpenLink" href="?mode=reset&amp;token=demo-7f3a9c"><span data-i18n="demo.open"></span></a>
+            <a class="link-btn" href="?mode=reset" data-i18n="demo.expired"></a>
+          </div>
+          <p class="switch"><button class="link-btn" type="button" data-tab="login" data-i18n="fp.back"></button></p>
+        </div>
+
+        <!-- ===== RESET PASSWORD (opened from the email link) ===== -->
+        <div class="card-body" data-view="reset" hidden>
+          <div class="center">
+            <div class="big-ico" aria-hidden="true">🔒</div>
+            <div class="head"><h1 data-i18n="rp.title"></h1><p id="resetFor"></p></div>
+          </div>
+          <form id="resetForm" novalidate style="margin-top:20px">
+            <div class="field">
+              <label for="nPass" data-i18n="rp.new"></label>
+              <div class="input-wrap">
+                <input id="nPass" type="password" autocomplete="new-password" data-i18n-ph="f.passNewPh" aria-describedby="nPassErr strText2" required>
+                <button class="eye" type="button" aria-pressed="false" aria-controls="nPass" data-i18n-aria="f.show">
+                  <svg class="on" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+                </button>
+              </div>
+              <div class="str" id="str2" data-level="0">
+                <div class="str-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                <p class="str-text" id="strText2"><span><span data-i18n="str.label"></span> <b id="strLabel2"></b></span><span data-i18n="str.hint"></span></p>
+              </div>
+              <p class="err" id="nPassErr"></p>
+            </div>
+            <div class="field">
+              <label for="nConfirm" data-i18n="rp.confirm"></label>
+              <div class="input-wrap">
+                <input id="nConfirm" type="password" autocomplete="new-password" data-i18n-ph="f.confirmPh" aria-describedby="nConfirmErr" required>
+                <button class="eye" type="button" aria-pressed="false" aria-controls="nConfirm" data-i18n-aria="f.show">
+                  <svg class="on" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+                </button>
+              </div>
+              <p class="err" id="nConfirmErr"></p>
+            </div>
+            <button class="btn btn-primary" type="submit" style="margin-top:6px"><span data-i18n="rp.btn"></span><svg class="icon"><use href="#i-check"/></svg></button>
+          </form>
+          <p class="switch"><button class="link-btn" type="button" data-tab="login" data-i18n="fp.back"></button></p>
+        </div>
+
+        <!-- ===== PASSWORD UPDATED ===== -->
+        <div class="card-body center" data-view="done" hidden>
+          <div class="big-ico ok" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></div>
+          <div class="head"><h1 data-i18n="rp.doneT"></h1><p data-i18n="rp.doneS"></p></div>
+          <button class="btn btn-primary" type="button" id="doneLogin" style="margin-top:22px"><span data-i18n="rp.login"></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+        </div>
+
+        <!-- ===== LINK EXPIRED / INVALID ===== -->
+        <div class="card-body center" data-view="expired" hidden>
+          <div class="big-ico" aria-hidden="true">⏳</div>
+          <div class="head"><h1 data-i18n="rp.expT"></h1><p data-i18n="rp.expS"></p></div>
+          <button class="btn btn-primary" type="button" data-goto="forgot" style="margin-top:22px" data-i18n="rp.again"></button>
+          <p class="switch"><button class="link-btn" type="button" data-tab="login" data-i18n="fp.back"></button></p>
+        </div>
+
+        <!-- ===== ALREADY LOGGED IN ===== -->
+        <div class="card-body center" data-view="already" hidden>
+          <div class="big-ico" aria-hidden="true">👋</div>
+          <div class="head"><h1 data-i18n="in.title"></h1><p id="alreadyText"></p></div>
+          <a class="btn btn-primary" href="../" style="margin-top:22px"><span data-i18n="in.home"></span><svg class="icon"><use href="#i-arrow"/></svg></a>
+          <button class="ghost-btn" type="button" id="logoutBtn" data-i18n="in.logout"></button>
+        </div>
+      </div>
+
+      <p class="note" data-i18n="note"></p>
+    </div>
+  </main>
+</div>
+
+<!-- MOCKUP ONLY: remove before launch -->
+<button class="demo-reset" type="button" id="demoReset" data-i18n-title="ui.resetTip"><span aria-hidden="true">↺</span> <span data-i18n="ui.reset"></span></button>
+
+<script>
+/* =========================================================
+   TRANSLATIONS
+   ========================================================= */
+const I18N = {
+  bm: {
+    "meta.login": "Log Masuk · Undangan Hati", "meta.register": "Daftar · Undangan Hati",
+    "ui.loading": "Menyediakan jemputan dari hati…", "ui.wait": "Sebentar ya…",
+    "ui.reset": "Ulang demo", "ui.resetTip": "Kosongkan bahasa, log masuk & promo, kemudian mula semula seperti pelawat baharu",
+    "back": "Laman utama",
+    "side.title": 'Setiap jemputan, <span class="script">dari hati.</span>',
+    "side.sub": "Simpan reka bentuk anda, urus RSVP dan kongsi kad bila-bila masa.",
+    "side.p1": "Simpan draf kad tanpa had", "side.p2": "Pantau RSVP secara langsung", "side.p3": "Kongsi dengan satu pautan",
+    "side.promo": "Daftar hari ini, jimat 10% untuk kad pertama",
+    "tab.login": "Log Masuk", "tab.register": "Daftar",
+    "h.login": "Selamat kembali 👋", "s.login": "Log masuk untuk teruskan mereka kad anda.",
+    "h.register": "Cipta akaun anda", "s.register": "Hanya seminit. Diskaun 10% menanti anda.",
+    "promo.reg": "Diskaun 10% untuk pendaftaran pertama anda",
+    "soc.google": "Teruskan dengan Google", "soc.facebook": "Teruskan dengan Facebook", "soc.apple": "Teruskan dengan Apple",
+    "soc.connecting": "Menyambung ke {p}…",
+    "or": "atau dengan e-mel",
+    "f.name": "Nama penuh", "f.namePh": "cth. Nur Aisyah", "f.email": "E-mel",
+    "f.pass": "Kata laluan", "f.passPh": "Masukkan kata laluan", "f.passNewPh": "Sekurang-kurangnya 8 aksara",
+    "f.confirm": "Sahkan kata laluan", "f.confirmPh": "Taip semula kata laluan",
+    "f.remember": "Ingat saya", "f.forgot": "Lupa kata laluan?",
+    "f.agree": 'Saya setuju dengan <a href="#">Terma &amp; Syarat</a> dan <a href="#">Dasar Privasi</a>.',
+    "f.show": "Tunjuk kata laluan", "f.hide": "Sembunyi kata laluan",
+    "btn.login": "Log Masuk", "btn.register": "Daftar & Tebus 10%",
+    "sw.toReg": "Belum ada akaun?", "sw.toRegLink": "Daftar percuma",
+    "sw.toLogin": "Sudah ada akaun?", "sw.toLoginLink": "Log masuk",
+    "str.label": "Kekuatan:", "str.hint": "Guna huruf besar, nombor & simbol",
+    "str.0": "—", "str.1": "Lemah", "str.2": "Sederhana", "str.3": "Kuat", "str.4": "Sangat kuat",
+    "err.required": "Ruangan ini wajib diisi.", "err.email": "Sila masukkan e-mel yang sah.",
+    "err.short": "Kata laluan perlu sekurang-kurangnya 8 aksara.", "err.match": "Kata laluan tidak sepadan.",
+    "err.agree": "Sila setuju dengan terma untuk teruskan.",
+    "fp.title": "Lupa kata laluan?", "fp.sub": "Masukkan e-mel anda dan kami akan hantar pautan untuk menetapkan semula kata laluan.",
+    "fp.btn": "Hantar Pautan", "fp.back": "← Kembali ke log masuk",
+    "fp.sentT": "Semak e-mel anda", "fp.sentS": "Kami telah hantar pautan ke {email}. Pautan sah selama 30 minit.",
+    "fp.resend": "Hantar semula", "fp.resent": "Dihantar semula ✓",
+    "meta.reset": "Tetapan Semula Kata Laluan · Undangan Hati",
+    "rp.title": "Tetapkan kata laluan baharu",
+    "rp.sub": "Untuk akaun {email}. Pilih kata laluan yang kuat dan mudah anda ingat.",
+    "rp.subNoEmail": "Pilih kata laluan yang kuat dan mudah anda ingat.",
+    "rp.new": "Kata laluan baharu", "rp.confirm": "Sahkan kata laluan baharu", "rp.btn": "Simpan Kata Laluan",
+    "rp.doneT": "Kata laluan dikemas kini!", "rp.doneS": "Semua sudah sedia. Log masuk dengan kata laluan baharu anda.", "rp.login": "Log Masuk Sekarang",
+    "rp.expT": "Pautan telah tamat tempoh", "rp.expS": "Pautan tetapan semula hanya sah selama 30 minit dan boleh digunakan sekali sahaja. Minta pautan baharu di bawah.",
+    "rp.again": "Minta Pautan Baharu",
+    "demo.label": "Demo sahaja", "demo.open": "📧 Buka pautan dari e-mel", "demo.expired": "Lihat contoh pautan tamat tempoh",
+    "in.title": "Anda sudah log masuk", "in.as": "Anda log masuk sebagai {name}.", "in.home": "Ke Laman Utama", "in.logout": "Log keluar",
+    "note": "Mockup sahaja: tiada data dihantar atau disimpan di pelayan. Log masuk Google, Facebook & Apple sebenar akan disambung kemudian."
+  },
+  en: {
+    "meta.login": "Log In · Undangan Hati", "meta.register": "Register · Undangan Hati",
+    "ui.loading": "Preparing invitations from the heart…", "ui.wait": "Just a moment…",
+    "ui.reset": "Reset demo", "ui.resetTip": "Clear language, login & promo, then start again as a new visitor",
+    "back": "Home",
+    "side.title": 'Every invitation, <span class="script">from the heart.</span>',
+    "side.sub": "Save your designs, manage RSVPs and share your cards anytime.",
+    "side.p1": "Save unlimited card drafts", "side.p2": "Track RSVPs live", "side.p3": "Share with one link",
+    "side.promo": "Sign up today, save 10% on your first card",
+    "tab.login": "Log In", "tab.register": "Register",
+    "h.login": "Welcome back 👋", "s.login": "Log in to continue designing your card.",
+    "h.register": "Create your account", "s.register": "It only takes a minute. A 10% discount is waiting.",
+    "promo.reg": "10% off for your first sign-up",
+    "soc.google": "Continue with Google", "soc.facebook": "Continue with Facebook", "soc.apple": "Continue with Apple",
+    "soc.connecting": "Connecting to {p}…",
+    "or": "or with email",
+    "f.name": "Full name", "f.namePh": "e.g. Nur Aisyah", "f.email": "Email",
+    "f.pass": "Password", "f.passPh": "Enter your password", "f.passNewPh": "At least 8 characters",
+    "f.confirm": "Confirm password", "f.confirmPh": "Re-type your password",
+    "f.remember": "Remember me", "f.forgot": "Forgot password?",
+    "f.agree": 'I agree to the <a href="#">Terms &amp; Conditions</a> and <a href="#">Privacy Policy</a>.',
+    "f.show": "Show password", "f.hide": "Hide password",
+    "btn.login": "Log In", "btn.register": "Register & Claim 10%",
+    "sw.toReg": "Don't have an account?", "sw.toRegLink": "Sign up free",
+    "sw.toLogin": "Already have an account?", "sw.toLoginLink": "Log in",
+    "str.label": "Strength:", "str.hint": "Use capitals, numbers & symbols",
+    "str.0": "—", "str.1": "Weak", "str.2": "Fair", "str.3": "Strong", "str.4": "Very strong",
+    "err.required": "This field is required.", "err.email": "Please enter a valid email.",
+    "err.short": "Password must be at least 8 characters.", "err.match": "Passwords don't match.",
+    "err.agree": "Please accept the terms to continue.",
+    "fp.title": "Forgot your password?", "fp.sub": "Enter your email and we'll send you a link to reset your password.",
+    "fp.btn": "Send Link", "fp.back": "← Back to log in",
+    "fp.sentT": "Check your email", "fp.sentS": "We've sent a link to {email}. It's valid for 30 minutes.",
+    "fp.resend": "Resend", "fp.resent": "Sent again ✓",
+    "meta.reset": "Reset Password · Undangan Hati",
+    "rp.title": "Set a new password",
+    "rp.sub": "For {email}. Choose a strong password you'll remember.",
+    "rp.subNoEmail": "Choose a strong password you'll remember.",
+    "rp.new": "New password", "rp.confirm": "Confirm new password", "rp.btn": "Save Password",
+    "rp.doneT": "Password updated!", "rp.doneS": "You're all set. Log in with your new password.", "rp.login": "Log In Now",
+    "rp.expT": "This link has expired", "rp.expS": "Reset links are valid for 30 minutes and can only be used once. Request a new one below.",
+    "rp.again": "Request a New Link",
+    "demo.label": "Demo only", "demo.open": "📧 Open the link from the email", "demo.expired": "See an expired link example",
+    "in.title": "You're already logged in", "in.as": "You're logged in as {name}.", "in.home": "Go to Home", "in.logout": "Log out",
+    "note": "Mockup only: no data is sent or stored on a server. Real Google, Facebook & Apple sign-in will be connected later."
+  }
+};
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const safe = (st) => ({
+  get(k){ try { return st().getItem(k); } catch(e){ return null; } },
+  set(k,v){ try { st().setItem(k,v); } catch(e){} },
+  del(k){ try { st().removeItem(k); } catch(e){} }
+});
+const store = safe(() => localStorage), session = safe(() => sessionStorage);
+const wait = ms => new Promise(r => setTimeout(r, reduceMotion ? Math.min(ms, 150) : ms));
+let lang = store.get('uh-lang') === 'en' ? 'en' : 'bm';
+const t = k => I18N[lang][k] ?? I18N.bm[k] ?? k;
+
+/* Mock auth: "remember me" -> localStorage, otherwise this tab session only */
+function getAuth(){
+  for (const s of [store, session]){ try { const a = JSON.parse(s.get('uh-auth')); if (a) return a; } catch(e){} }
+  return null;
+}
+function setAuth(a, remember){ (remember ? store : session).set('uh-auth', JSON.stringify(a)); }
+function clearAuth(){ store.del('uh-auth'); session.del('uh-auth'); }
+
+function showLocal(el, msg){
+  const ov = document.createElement('div');
+  ov.className = 'local-loader'; ov.setAttribute('role','status');
+  ov.innerHTML = '<svg class="ll-heart" aria-hidden="true"><use href="#i-heart"/></svg><div class="ll-dots" aria-hidden="true"><i></i><i></i><i></i></div>';
+  const p = document.createElement('p'); p.textContent = msg || t('ui.wait'); ov.appendChild(p);
+  el.appendChild(ov);
+  return () => { ov.classList.add('out'); setTimeout(() => ov.remove(), 250); };
+}
+
+/* =========================================================
+   PAGE LOADER + NAVIGATION
+   ========================================================= */
+const loader = $('#pageLoader'), T0 = performance.now();
+const hidePageLoader = () => loader.classList.add('done');
+function go(url){ loader.classList.remove('done'); setTimeout(() => { location.href = url; }, reduceMotion ? 0 : 450); }
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href]');
+  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === '_blank') return;
+  const url = new URL(a.href, location.href);
+  if (url.origin !== location.origin || (url.pathname === location.pathname && url.search === location.search)) return;
+  e.preventDefault(); go(url.href);
+});
+window.addEventListener('pageshow', e => { if (e.persisted) hidePageLoader(); });
+
+// MOCKUP ONLY: forget language, login & promo, then replay the landing page as a first-time visitor
+$('#demoReset').addEventListener('click', () => {
+  try {
+    ['uh-lang', 'uh-auth'].forEach(k => localStorage.removeItem(k));
+    ['uh-auth', 'uh-promo-seen'].forEach(k => sessionStorage.removeItem(k));
+  } catch(e){}
+  go('../');
+});
+
+/* =========================================================
+   VIEWS
+   ========================================================= */
+let view = 'login';
+const pageTitle = () => t(view === 'register' ? 'meta.register' : ['reset', 'done', 'expired'].includes(view) ? 'meta.reset' : 'meta.login');
+function setView(next, opts = {}){
+  view = next;
+  $$('.card-body').forEach(b => { b.hidden = b.dataset.view !== next; });
+  const isTab = next === 'login' || next === 'register';
+  $('#tabs').hidden = !isTab;
+  if (isTab){
+    $('#tabs').dataset.active = next;
+    $$('#tabs [role="tab"]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === next)));
+    $('#panel').setAttribute('aria-labelledby', 'tab-' + next);
+    const u = new URL(location.href);
+    u.searchParams.delete('token');
+    if (next === 'register') u.searchParams.set('mode', 'register'); else u.searchParams.delete('mode');
+    history.replaceState(null, '', u.pathname + u.search);
+  }
+  document.title = pageTitle();
+  if (opts.focus !== false){
+    const first = $(`.card-body[data-view="${next}"] input, .card-body[data-view="${next}"] .btn`);
+    if (first && !opts.noFocus) setTimeout(() => first.focus({ preventScroll:true }), 50);
+  }
+}
+document.addEventListener('click', e => {
+  const tab = e.target.closest('[data-tab]'); if (tab){ clearErrors(); setView(tab.dataset.tab); return; }
+  const g = e.target.closest('[data-goto]'); if (g){ $('#fEmail').value = $('#lEmail').value; setView(g.dataset.goto); }
+});
+// keyboard arrows on tabs
+$('#tabs').addEventListener('keydown', e => {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  const next = view === 'login' ? 'register' : 'login';
+  setView(next, { noFocus:true }); $('#tab-' + next).focus();
+});
+
+/* =========================================================
+   LANGUAGE
+   ========================================================= */
+function swapText(){
+  document.documentElement.lang = lang === 'bm' ? 'ms' : 'en';
+  $$('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
+  $$('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  $$('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+  $$('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
+  $$('.eye').forEach(updateEye);
+  $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  document.title = pageTitle();
+  updateStrength();
+  refreshErrors();
+  const re = session.get('uh-reset-email');
+  $('#resetFor').textContent = re ? t('rp.sub').replace('{email}', re) : t('rp.subNoEmail');
+  const a = getAuth(); if (a) $('#alreadyText').textContent = t('in.as').replace('{name}', a.name);
+  if (sentTo) $('#sentText').textContent = t('fp.sentS').replace('{email}', sentTo);
+}
+let langBusy = false;
+async function setLang(next){
+  if (langBusy || next === lang) return;
+  langBusy = true; lang = next; store.set('uh-lang', lang);
+  const tg = $('.lang');
+  $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  tg.classList.add('busy'); document.body.classList.add('lang-loading');
+  await wait(650);
+  swapText();
+  document.body.classList.remove('lang-loading'); tg.classList.remove('busy');
+  langBusy = false;
+}
+$$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+/* =========================================================
+   FORM HELPERS
+   ========================================================= */
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+function setErr(input, key){
+  const f = input.closest('.field, .agree-field');
+  const errEl = f.querySelector('.err');
+  f.classList.toggle('invalid', !!key); f.classList.toggle('valid', !key && input.value !== '' && input.type !== 'checkbox');
+  errEl.dataset.key = key || ''; errEl.textContent = key ? t(key) : '';
+  input.setAttribute('aria-invalid', String(!!key));
+  return !key;
+}
+function refreshErrors(){ $$('.err').forEach(e => { if (e.dataset.key) e.textContent = t(e.dataset.key); }); }
+function clearErrors(){ $$('.field, .agree-field').forEach(f => f.classList.remove('invalid','valid')); $$('.err').forEach(e => { e.dataset.key=''; e.textContent=''; }); }
+
+const rules = {
+  email:   el => !el.value.trim() ? 'err.required' : !EMAIL_RE.test(el.value.trim()) ? 'err.email' : null,
+  req:     el => !el.value.trim() ? 'err.required' : null,
+  newpass: el => !el.value ? 'err.required' : el.value.length < 8 ? 'err.short' : null,
+  confirm: el => !el.value ? 'err.required' : el.value !== $('#rPass').value ? 'err.match' : null,
+  confirmNew: el => !el.value ? 'err.required' : el.value !== $('#nPass').value ? 'err.match' : null,
+  agree:   el => !el.checked ? 'err.agree' : null
+};
+const FIELDS = {
+  lEmail:'email', lPass:'req', rName:'req', rEmail:'email', rPass:'newpass', rConfirm:'confirm', rAgree:'agree', fEmail:'email',
+  nPass:'newpass', nConfirm:'confirmNew'
+};
+const check = id => setErr($('#' + id), rules[FIELDS[id]]($('#' + id)));
+// validate on blur, re-validate while typing once a field has shown an error
+Object.keys(FIELDS).forEach(id => {
+  const el = $('#' + id);
+  el.addEventListener('blur', () => { if (el.value || el.type === 'checkbox') check(id); });
+  el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => {
+    if (el.closest('.invalid')) check(id);
+    if (id === 'rPass'){ updateStrength(); if ($('#rConfirm').value) check('rConfirm'); }
+    if (id === 'nPass'){ updateStrength(); if ($('#nConfirm').value) check('nConfirm'); }
+  });
+});
+function validate(ids){
+  const ok = ids.map(check);
+  const firstBad = ids.find((id, i) => !ok[i]);
+  if (firstBad) $('#' + firstBad).focus();
+  return !firstBad;
+}
+
+/* password show / hide */
+function updateEye(btn){ btn.setAttribute('aria-label', t(btn.getAttribute('aria-pressed') === 'true' ? 'f.hide' : 'f.show')); }
+$$('.eye').forEach(btn => btn.addEventListener('click', () => {
+  const input = $('#' + btn.getAttribute('aria-controls'));
+  const show = input.type === 'password';
+  input.type = show ? 'text' : 'password';
+  btn.setAttribute('aria-pressed', String(show)); updateEye(btn);
+}));
+
+/* password strength */
+function updateStrength(){
+  [['#rPass', '#str', '#strLabel'], ['#nPass', '#str2', '#strLabel2']].forEach(([inp, meter, label]) => {
+    const s = strengthOf($(inp).value);
+    $(meter).dataset.level = s;
+    $(label).textContent = t('str.' + s);
+  });
+}
+function strengthOf(v){
+  let s = 0;
+  if (v.length >= 8) s++;
+  if (/[a-z]/.test(v) && /[A-Z]/.test(v)) s++;
+  if (/\d/.test(v)) s++;
+  if (/[^A-Za-z0-9]/.test(v)) s++;
+  if (v.length > 0 && v.length < 8) s = Math.min(s, 1);
+  if (v.length >= 12 && s === 3) s = 4;
+  if (!v) s = 0;
+  return s;
+}
+
+/* =========================================================
+   ACTIONS (all mocked)
+   ========================================================= */
+const card = $('#card');
+const PROVIDERS = { google:'Google', facebook:'Facebook', apple:'Apple' };
+
+// register tab shows the same social buttons
+$('#regSocials').innerHTML = $('.card-body[data-view="login"] .socials').innerHTML;
+
+document.addEventListener('click', async e => {
+  const b = e.target.closest('.soc'); if (!b || b.getAttribute('aria-busy') === 'true') return;
+  const p = b.dataset.provider, name = PROVIDERS[p];
+  const fromRegister = view === 'register';
+  b.setAttribute('aria-busy', 'true');
+  const done = showLocal(card, t('soc.connecting').replace('{p}', name));
+  await wait(1400);
+  setAuth({ name: (lang === 'bm' ? 'Pengguna ' : '') + name + (lang === 'bm' ? '' : ' user'), provider: p }, true);
+  done(); b.removeAttribute('aria-busy');
+  go(fromRegister ? '../?welcome=1' : '../');
+});
+
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!validate(['lEmail', 'lPass'])) return;
+  const done = showLocal(card);
+  await wait(1100);
+  const email = $('#lEmail').value.trim();
+  const name = email.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+  setAuth({ name, email, provider:'email' }, $('#lRemember').checked);
+  done(); go('../');
+});
+
+$('#regForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!validate(['rName', 'rEmail', 'rPass', 'rConfirm', 'rAgree'])) return;
+  const done = showLocal(card);
+  await wait(1300);
+  setAuth({ name: $('#rName').value.trim(), email: $('#rEmail').value.trim(), provider:'email' }, true);
+  done(); go('../?welcome=1');
+});
+
+let sentTo = '';
+$('#forgotForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!validate(['fEmail'])) return;
+  const done = showLocal(card);
+  await wait(1000);
+  sentTo = $('#fEmail').value.trim();
+  session.set('uh-reset-email', sentTo);     // so the "email link" page knows which account
+  $('#sentText').textContent = t('fp.sentS').replace('{email}', sentTo);
+  done(); setView('sent');
+});
+$('#resend').addEventListener('click', async () => {
+  const btn = $('#resend'), done = showLocal(card);
+  await wait(800); done();
+  btn.textContent = t('fp.resent'); btn.disabled = true;
+  setTimeout(() => { btn.textContent = t('fp.resend'); btn.disabled = false; }, 4000);
+});
+
+// Reset password (page opened from the email link)
+$('#resetForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!validate(['nPass', 'nConfirm'])) return;
+  const done = showLocal(card);
+  await wait(1200);
+  history.replaceState(null, '', location.pathname);   // link is single-use: drop the token
+  done(); setView('done');
+});
+$('#doneLogin').addEventListener('click', () => {
+  const re = session.get('uh-reset-email');
+  if (re) $('#lEmail').value = re;
+  clearErrors(); setView('login');
+  if (re) setTimeout(() => $('#lPass').focus(), 60);
+});
+
+$('#logoutBtn').addEventListener('click', async () => {
+  const done = showLocal(card);
+  await wait(700);
+  clearAuth(); done(); setView('login');
+});
+
+/* =========================================================
+   INIT
+   ========================================================= */
+const mode = new URLSearchParams(location.search).get('mode');
+swapText();
+if (mode === 'reset'){
+  // a real backend would check the token here; the mockup accepts any non-empty token
+  setView(new URLSearchParams(location.search).get('token') ? 'reset' : 'expired', { noFocus:true });
+}
+else if (getAuth()) setView('already', { noFocus:true });
+else setView(mode === 'daftar' || mode === 'register' ? 'register' : 'login', { noFocus:true });
+
+let started = false;
+function finishLoading(){
+  if (started) return; started = true;
+  const left = Math.max(0, 900 - (performance.now() - T0));
+  setTimeout(hidePageLoader, reduceMotion ? 0 : left);
+}
+if (document.readyState === 'complete') finishLoading(); else window.addEventListener('load', finishLoading);
+setTimeout(finishLoading, 4000);
+</script>
+</body>
+</html>

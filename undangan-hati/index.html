@@ -1,0 +1,1814 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js');</script>
+<title>Undangan Hati</title>
+<meta name="description" content="Cipta kad jemputan digital yang cantik untuk setiap majlis di Malaysia. Pilih. Reka. Kongsi. Dengan sepenuh hati.">
+<!-- Mockup stage: keep out of search engines until launch -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFF8F3">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='3' y='12' width='34' height='23' rx='5' fill='%23F7C6CE' stroke='%239E2A4B' stroke-width='2.2'/%3E%3Cpath d='M4.5 14 20 25 35.5 14' fill='none' stroke='%239E2A4B' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M20 19C13.5 14 11.5 7.5 16 6.2c2-.5 3.5.8 4 2.2.5-1.4 2-2.7 4-2.2 4.5 1.3 2.5 7.8-4 12.8Z' fill='%239E2A4B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   TOKENS
+   ========================================================= */
+:root{
+  --blush:#F7C6CE; --blush-soft:#FDE9EC;
+  --rose:#9E2A4B; --rose-dark:#7C1E3A; --rose-mid:#C25070;
+  --gold:#D4A857; --gold-soft:#F6EAD0;
+  --sage:#B7C9A8; --sage-soft:#E8EFE1;
+  --lav-soft:#EFE6F6; --sky-soft:#E4EEF8;
+  --cream:#FFF8F3; --white:#FFFFFF;
+  --ink:#3A2A30; --muted:#6E5A62;
+  --line:rgba(158,42,75,.14);
+  --r-sm:12px; --r-md:16px; --r-lg:24px; --r-xl:32px;
+  --shadow-sm:0 4px 14px -6px rgba(158,42,75,.18);
+  --shadow:0 14px 36px -16px rgba(158,42,75,.32);
+  --shadow-lg:0 30px 60px -24px rgba(124,30,58,.38);
+  --f-serif:"Playfair Display", Georgia, serif;
+  --f-script:"Great Vibes", cursive;
+  --f-sans:"Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --nav-h:72px;
+}
+
+/* =========================================================
+   BASE
+   ========================================================= */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--f-sans);font-size:16px;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,h4{font-family:var(--f-serif);line-height:1.15;margin:0;color:var(--ink)}
+p{margin:0}
+.script{font-family:var(--f-script);font-weight:400;color:var(--rose);font-size:1.18em;line-height:1;letter-spacing:.01em}
+.container{width:min(1120px, 100% - 32px);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.icon{width:1em;height:1em;fill:currentColor;flex:none}
+
+/* language change: text turns into shimmering skeleton while loading */
+@keyframes sk{0%{background-position:100% 0}100%{background-position:-100% 0}}
+body.lang-loading main [data-i18n]:not(.btn):not(.chip):not(.btn *),
+body.lang-loading footer [data-i18n]{
+  color:transparent !important;border-radius:8px;-webkit-box-decoration-break:clone;box-decoration-break:clone;
+  background:linear-gradient(90deg,#F3DFE3 25%,#FDF1F3 50%,#F3DFE3 75%);background-size:200% 100%;animation:sk 1s linear infinite}
+body.lang-loading main [data-i18n] *{color:transparent !important}
+body.lang-loading .btn [data-i18n],body.lang-loading .btn[data-i18n],body.lang-loading .chip,body.lang-loading .nav-links a,body.lang-loading .mobile-menu a{opacity:.35;transition:opacity .2s}
+.lang{position:relative}
+.lang.busy button[aria-pressed="true"]{color:transparent}
+.lang.busy button[aria-pressed="true"]::after{content:"";position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .7s linear infinite}
+.lang button{position:relative}
+.lang.busy button[aria-pressed="true"]::after{left:50%;top:50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 28px;border-radius:999px;border:0;font-weight:600;font-size:15px;text-decoration:none;transition:transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;white-space:nowrap}
+.btn-primary{background:var(--rose);color:#fff;box-shadow:0 12px 26px -12px rgba(158,42,75,.7)}
+.btn-primary:hover{background:var(--rose-dark);transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(158,42,75,.8)}
+.btn-ghost{background:var(--white);color:var(--rose);border:1.5px solid rgba(158,42,75,.25)}
+.btn-ghost:hover{border-color:var(--rose);transform:translateY(-2px)}
+.btn-lg{padding:18px 36px;font-size:17px}
+.btn .icon{width:18px;height:18px}
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+.nav{position:fixed;z-index:50;top:14px;left:50%;transform:translateX(-50%);width:min(1160px, 100% - 24px);
+  display:flex;align-items:center;gap:12px;padding:10px 10px 10px 18px;border-radius:999px;
+  background:rgba(255,248,243,.62);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);
+  border:1px solid rgba(255,255,255,.75);box-shadow:0 10px 30px -14px rgba(124,30,58,.28);
+  transition:top .3s ease, padding .3s ease, background .3s ease, box-shadow .3s ease}
+.nav.scrolled{top:8px;padding-top:6px;padding-bottom:6px;background:rgba(255,248,243,.94);box-shadow:0 12px 30px -12px rgba(124,30,58,.35)}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;flex:none}
+.logo svg{width:34px;height:34px;transition:width .3s, height .3s}
+.nav.scrolled .logo svg{width:30px;height:30px}
+.logo-word{font-family:var(--f-serif);font-weight:600;font-size:19px;color:var(--ink);letter-spacing:.01em;white-space:nowrap}
+.logo-word em{font-family:var(--f-script);font-style:normal;font-weight:400;color:var(--rose);font-size:1.4em;margin-left:2px;line-height:0}
+.nav-links{display:none;list-style:none;margin:0 auto;padding:0;gap:2px}
+.nav-links a{display:block;padding:8px 12px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:500;color:var(--muted);transition:background .2s, color .2s;white-space:nowrap}
+.nav-links a:hover{color:var(--rose)}
+.nav-links a.is-active{background:var(--blush-soft);color:var(--rose)}
+.nav-right{display:flex;align-items:center;gap:8px;margin-left:auto}
+.lang{display:flex;padding:3px;border-radius:999px;background:var(--white);border:1px solid var(--line)}
+.lang button{border:0;background:transparent;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--muted);transition:background .2s,color .2s}
+.lang button[aria-pressed="true"]{background:var(--rose);color:#fff}
+.nav-cta{display:none;padding:10px 20px;font-size:14px}
+.burger{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:0;background:var(--white);border:1px solid var(--line)}
+.burger span{position:relative;display:block;width:18px;height:2px;background:var(--rose);border-radius:2px;transition:background .2s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--rose);border-radius:2px;transition:transform .3s}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.burger[aria-expanded="true"] span{background:transparent}
+.burger[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
+
+.mobile-menu{position:absolute;top:calc(100% + 10px);left:0;right:0;padding:12px;border-radius:var(--r-lg);
+  background:rgba(255,248,243,.98);border:1px solid rgba(255,255,255,.8);box-shadow:var(--shadow-lg);
+  opacity:0;visibility:hidden;transform:translateY(-10px) scale(.98);transform-origin:top center;transition:opacity .3s ease, transform .3s ease, visibility .3s}
+.mobile-menu.open{opacity:1;visibility:visible;transform:none}
+.mobile-menu ul{list-style:none;margin:0;padding:0}
+.mobile-menu a:not(.btn){display:block;padding:12px 14px;border-radius:var(--r-sm);text-decoration:none;font-weight:500}
+.mobile-menu a:not(.btn).is-active{background:var(--blush-soft);color:var(--rose)}
+.mobile-menu .btn{width:100%;margin-top:8px}
+
+/* login / user menu */
+.nav-login{display:none;padding:9px 16px;border-radius:999px;border:1.5px solid rgba(158,42,75,.25);background:var(--white);color:var(--rose);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;transition:border-color .2s}
+.nav-login:hover{border-color:var(--rose)}
+.user{position:relative;display:none}
+.user[hidden],.mm-user[hidden],.mm-login[hidden],.nav-login[hidden]{display:none !important}
+.user-chip{display:flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;border-radius:999px;border:1px solid var(--line);background:var(--white);font-size:14px;font-weight:600}
+.user-chip .icon{width:16px;height:16px;color:var(--muted);transition:transform .2s}
+.user-chip[aria-expanded="true"] .icon{transform:rotate(180deg)}
+.user-name{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.user-av{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--rose);color:#fff;font-size:13px;font-weight:600}
+.user-menu{position:absolute;right:0;top:calc(100% + 10px);min-width:200px;padding:14px;border-radius:18px;background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow-lg);text-align:left}
+.user-hi{font-size:13.5px;color:var(--muted);margin-bottom:10px}
+.user-logout{width:100%;padding:9px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--cream);font-size:14px;font-weight:600;color:var(--rose)}
+.user-logout:hover{border-color:var(--rose)}
+.mm-auth{margin:8px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+.mm-login{display:block;padding:12px 14px;border-radius:12px;text-align:center;font-weight:600;color:var(--rose);border:1.5px solid rgba(158,42,75,.25);text-decoration:none}
+.mm-user{display:flex;align-items:center;gap:10px;padding:4px 4px 2px}
+.mm-user .user-hi{flex:1;margin:0;color:var(--ink);font-weight:500}
+.mm-user .user-logout{width:auto}
+
+@media (min-width:1180px){
+  .nav-login{display:inline-flex}
+  .user{display:block}
+}
+@media (min-width:1180px){
+  .nav{padding-left:22px}
+  .nav-links{display:flex}
+  .nav-right{margin-left:0}
+  .nav-cta{display:inline-flex}
+  .burger,.mobile-menu{display:none}
+}
+@media (max-width:380px){ .logo-word{font-size:17px} .lang button{padding:5px 9px} }
+
+/* =========================================================
+   DECOR
+   ========================================================= */
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none;z-index:0}
+.float-wrap{position:absolute;pointer-events:none;z-index:1;will-change:transform}
+.float-heart{color:var(--blush);animation:floaty 6s ease-in-out infinite}
+.float-heart svg{width:100%;height:100%;fill:currentColor}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-14px) rotate(6deg)}}
+@keyframes floatyB{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+.pattern-line{position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:
+    radial-gradient(circle at 10px 10px, rgba(212,168,87,.35) 1.2px, transparent 1.6px);
+  background-size:28px 28px;
+  -webkit-mask-image:radial-gradient(ellipse at center, #000 30%, transparent 75%);
+          mask-image:radial-gradient(ellipse at center, #000 30%, transparent 75%)}
+
+/* =========================================================
+   SECTIONS
+   ========================================================= */
+section{position:relative;padding:84px 0}
+.sec-head{text-align:center;max-width:640px;margin:0 auto 44px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);margin-bottom:12px}
+.eyebrow::before,.eyebrow::after{content:"";width:18px;height:1.5px;background:var(--gold)}
+.sec-head h2{font-size:clamp(30px, 5.6vw, 46px);font-weight:600}
+.sec-head p{margin-top:14px;color:var(--muted);font-size:16.5px}
+
+/* reveal on scroll (only when JS is on) */
+html.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+html.js .reveal.in{opacity:1;transform:none}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero{padding:132px 0 72px;overflow:hidden}
+.hero .blob.b1{width:420px;height:420px;background:var(--blush);top:-80px;right:-120px}
+.hero .blob.b2{width:340px;height:340px;background:var(--sage);bottom:-60px;left:-120px;opacity:.4}
+.hero .blob.b3{width:260px;height:260px;background:var(--gold-soft);top:40%;left:40%;opacity:.7}
+.hero-grid{position:relative;z-index:2;display:grid;gap:48px;align-items:center}
+.hero-copy{text-align:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;background:var(--white);border:1px solid var(--line);font-size:13.5px;font-weight:500;color:var(--rose);box-shadow:var(--shadow-sm)}
+.hero h1{margin-top:20px;font-size:clamp(40px, 9vw, 70px);font-weight:600;letter-spacing:-.01em}
+.hero h1 .script{display:block;font-size:1.3em;margin-top:6px}
+.hero-sub{margin:20px auto 0;max-width:520px;font-size:17px;color:var(--muted)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+.trust{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:14px;color:var(--muted)}
+.trust .icon{color:var(--rose);width:16px;height:16px}
+
+.hero-visual{position:relative;display:grid;place-items:center;min-height:540px}
+.phone-wrap{position:relative;z-index:2;animation:floatyB 7s ease-in-out infinite}
+.phone{position:relative;width:272px;height:556px;border-radius:44px;background:#2B1D22;padding:11px;box-shadow:var(--shadow-lg), inset 0 0 0 2px #4a3540}
+.phone::before{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:84px;height:22px;border-radius:999px;background:#2B1D22;z-index:3}
+.screen{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:var(--cream)}
+.hero-visual .float-wrap .env{width:74px;height:54px;border-radius:10px;background:var(--white);box-shadow:var(--shadow);position:relative;animation:floaty 7s ease-in-out infinite}
+.env::before{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(to bottom right, transparent 49%, var(--blush) 50%, transparent 51%), linear-gradient(to bottom left, transparent 49%, var(--blush) 50%, transparent 51%);background-size:100% 100%;opacity:.9}
+.env .seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-40%);width:22px;height:22px;fill:var(--rose)}
+.confetti{position:absolute;width:10px;height:10px;border-radius:3px;animation:floaty 5s ease-in-out infinite}
+
+/* =========================================================
+   INVITE CARD (hero phone + live demo)
+   ========================================================= */
+.invite{--i-bg:linear-gradient(170deg,#FFF9F5 0%,#FCE4E8 100%);--i-fg:#7C1E3A;--i-ac:#D4A857;--i-soft:#fff;
+  position:relative;height:100%;padding:52px 22px 22px;text-align:center;background:var(--i-bg);color:var(--i-fg);display:flex;flex-direction:column;align-items:center;transition:background .5s ease,color .5s ease}
+.invite::before{content:"";position:absolute;inset:12px;border:1px solid color-mix(in srgb, var(--i-ac) 60%, transparent);border-radius:24px;pointer-events:none}
+.invite[data-theme="sage"]{--i-bg:linear-gradient(170deg,#FAFBF6 0%,#DDE8D3 100%);--i-fg:#3E5A35;--i-ac:#B48A3C}
+.invite[data-theme="gold"]{--i-bg:linear-gradient(170deg,#7C1E3A 0%,#4E1226 100%);--i-fg:#F6EAD0;--i-ac:#D4A857;--i-soft:rgba(255,255,255,.12)}
+.inv-orn{color:var(--i-ac);font-size:18px;letter-spacing:10px}
+.inv-kicker{margin-top:10px;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--i-ac)}
+.inv-intro{margin-top:12px;font-size:11.5px;line-height:1.55;opacity:.85;max-width:200px}
+.inv-names{margin-top:10px;font-family:var(--f-script);font-weight:400;font-size:42px;line-height:1.05;color:var(--i-fg);word-break:break-word}
+.inv-names .amp{display:block;font-size:.6em;color:var(--i-ac)}
+.inv-divider{display:flex;align-items:center;gap:10px;margin:14px 0 10px;color:var(--i-ac);font-size:13px}
+.inv-divider::before,.inv-divider::after{content:"";width:46px;height:1px;background:currentColor;opacity:.6}
+.inv-date{font-family:var(--f-serif);font-weight:600;font-size:14.5px}
+.inv-venue{margin-top:3px;font-size:11.5px;opacity:.8}
+.inv-count{display:flex;gap:8px;margin-top:16px}
+.inv-count div{min-width:52px;padding:8px 4px;border-radius:12px;background:var(--i-soft);box-shadow:0 4px 12px -6px rgba(124,30,58,.25)}
+.inv-count b{display:block;font-family:var(--f-serif);font-size:18px;line-height:1.1}
+.inv-count span{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.inv-actions{display:flex;gap:6px;margin-top:auto;padding-top:14px}
+.inv-actions span{padding:6px 11px;border-radius:999px;font-size:10.5px;font-weight:600;background:var(--i-fg);color:var(--i-soft)}
+.invite[data-theme="gold"] .inv-actions span{background:var(--i-ac);color:#4E1226}
+.invite[data-theme="rose"] .inv-actions span,.invite[data-theme="sage"] .inv-actions span{color:#fff}
+.shimmer{position:absolute;inset:0;background:linear-gradient(110deg, transparent 30%, rgba(255,255,255,.55) 50%, transparent 70%);background-size:250% 100%;animation:shimmer 5s ease-in-out infinite;pointer-events:none}
+@keyframes shimmer{0%{background-position:150% 0}60%,100%{background-position:-100% 0}}
+
+/* =========================================================
+   HOW IT WORKS
+   ========================================================= */
+.how{background:linear-gradient(180deg, var(--cream), #FFF1F0 50%, var(--cream))}
+.how-grid{position:relative;display:grid;gap:22px}
+.how-path{display:none}
+.step{position:relative;z-index:1;background:var(--white);border-radius:var(--r-lg);padding:32px 26px 28px;text-align:center;box-shadow:var(--shadow);border:1px solid var(--line)}
+.step-ill{position:relative;width:108px;height:108px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;font-size:46px}
+.step:nth-child(2) .step-ill{background:var(--blush-soft)}
+.step:nth-child(3) .step-ill{background:var(--gold-soft)}
+.step:nth-child(4) .step-ill{background:var(--sage-soft)}
+.step-num{position:absolute;top:-2px;right:-2px;width:34px;height:34px;border-radius:50%;background:var(--rose);color:#fff;font-weight:600;font-size:15px;display:grid;place-items:center;border:3px solid var(--white)}
+.step-label{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.step h3{font-size:30px;margin-top:4px}
+.step .tag{display:block;font-family:var(--f-script);font-size:26px;color:var(--rose);margin-top:2px}
+.step p{margin-top:10px;color:var(--muted);font-size:15px}
+@media (min-width:860px){
+  .how-grid{grid-template-columns:repeat(3,1fr);gap:34px}
+  .how-path{display:block;position:absolute;z-index:0;top:84px;left:16%;right:16%;height:40px;pointer-events:none;clip-path:inset(0 100% 0 0);transition:clip-path 1.8s cubic-bezier(.4,0,.2,1) .3s}
+  .how-path.in{clip-path:inset(0 0 0 0)}
+  .how-path svg{width:100%;height:100%;overflow:visible}
+}
+
+/* =========================================================
+   EVENTS
+   ========================================================= */
+.events-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.ev-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:138px;padding:20px 12px;border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.8);background:var(--c, var(--blush-soft));text-align:center;font-weight:600;font-size:15px;line-height:1.3;transition:box-shadow .25s ease}
+.ev-card .ev-ico{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.75);display:grid;place-items:center;font-size:30px;box-shadow:var(--shadow-sm)}
+.ev-card:hover{box-shadow:var(--shadow)}
+.ev-card:hover .ev-ico{animation:bounce .7s ease}
+@keyframes bounce{0%{transform:translateY(0)}30%{transform:translateY(-10px) scale(1.06)}50%{transform:translateY(0)}70%{transform:translateY(-4px)}100%{transform:translateY(0)}}
+@media (min-width:640px){ .events-grid{grid-template-columns:repeat(3,1fr)} }
+@media (min-width:960px){ .events-grid{grid-template-columns:repeat(5,1fr);gap:18px} }
+
+/* =========================================================
+   TEMPLATES
+   ========================================================= */
+.templates{background:linear-gradient(180deg, var(--cream), #F7F3EA 60%, var(--cream))}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:18px;scrollbar-width:none;justify-content:flex-start}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);font-size:13.5px;font-weight:500;color:var(--muted);transition:all .2s}
+.chip:hover{border-color:var(--rose);color:var(--rose)}
+.chip[aria-pressed="true"]{background:var(--rose);border-color:var(--rose);color:#fff}
+@media (min-width:1100px){ .chips{justify-content:center;flex-wrap:wrap} }
+.carousel{position:relative}
+.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 4px 28px;scrollbar-width:none;scroll-behavior:smooth}
+.track::-webkit-scrollbar{display:none}
+.tpl-item{flex:0 0 228px;scroll-snap-align:start}
+.tpl-item[hidden]{display:none}
+.tpl{position:relative;aspect-ratio:3/4.2;border-radius:20px;background:var(--bg);color:var(--fg);box-shadow:var(--shadow);overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s}
+.tpl::before{content:"";position:absolute;inset:10px;border:1px solid var(--ac);opacity:.7;border-radius:14px;pointer-events:none}
+.tpl.songket::after{content:"";position:absolute;inset:0;opacity:.18;pointer-events:none;
+  background-image:linear-gradient(45deg, var(--ac) 25%, transparent 25%, transparent 75%, var(--ac) 75%),linear-gradient(45deg, var(--ac) 25%, transparent 25%, transparent 75%, var(--ac) 75%);
+  background-size:18px 18px;background-position:0 0, 9px 9px;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0 14%, transparent 14% 86%, #000 86%);mask-image:linear-gradient(to bottom,#000 0 14%, transparent 14% 86%, #000 86%)}
+.tpl-inner{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 18px;text-align:center}
+.tpl-orn{color:var(--ac);font-size:20px;letter-spacing:8px}
+.tpl-kick{margin-top:8px;font-size:9.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ac)}
+.tpl-names{margin-top:10px;font-family:var(--f-script);font-size:32px;line-height:1.1}
+.tpl-line{width:60px;height:1px;background:var(--ac);margin:12px 0 10px}
+.tpl-date{font-family:var(--f-serif);font-size:12.5px;letter-spacing:.12em}
+.tpl-use{position:absolute;z-index:2;left:50%;bottom:22px;transform:translate(-50%, 10px);opacity:0;padding:10px 18px;font-size:13px;box-shadow:0 10px 24px -10px rgba(0,0,0,.45)}
+.tpl-item:hover .tpl,.tpl-item:focus-within .tpl{transform:rotate(-2.2deg) translateY(-8px);box-shadow:var(--shadow-lg)}
+.tpl-item:hover .tpl-use,.tpl-use:focus-visible{opacity:1;transform:translate(-50%,0)}
+@media (hover:none){ .tpl-use{opacity:1;transform:translate(-50%,0)} }
+.tpl-meta{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:14px;padding:0 4px}
+.tpl-meta strong{font-family:var(--f-serif);font-size:16.5px}
+.tpl-meta span{font-size:12.5px;color:var(--muted)}
+.car-btns{display:flex;justify-content:center;gap:10px}
+.round-btn{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--white);color:var(--rose);display:grid;place-items:center;transition:all .2s}
+.round-btn:hover{background:var(--rose);color:#fff;border-color:var(--rose)}
+.round-btn .icon{width:18px;height:18px}
+
+/* =========================================================
+   FEATURES
+   ========================================================= */
+.feat-grid{display:grid;gap:16px}
+.feat{display:flex;gap:16px;align-items:flex-start;padding:22px;border-radius:var(--r-lg);background:var(--white);border:1px solid var(--line);transition:transform .25s, box-shadow .25s}
+.feat:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.feat-ico{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:24px;background:var(--c, var(--blush-soft))}
+.feat h3{font-family:var(--f-sans);font-size:16.5px;font-weight:600}
+.feat p{margin-top:4px;font-size:14.5px;color:var(--muted);line-height:1.55}
+.feat .opt{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--gold-soft);color:#8A6420;font-size:11px;font-weight:600;vertical-align:2px}
+@media (min-width:700px){ .feat-grid{grid-template-columns:repeat(2,1fr)} }
+@media (min-width:1000px){ .feat-grid{grid-template-columns:repeat(3,1fr);gap:20px} }
+
+/* =========================================================
+   LIVE DEMO
+   ========================================================= */
+.demo{background:linear-gradient(180deg, var(--cream), #FCEFF1 50%, var(--cream));overflow:hidden}
+.demo .blob{width:360px;height:360px;background:var(--blush);top:10%;right:-140px}
+.demo-grid{position:relative;z-index:1;display:grid;gap:32px;align-items:center}
+.demo-form{background:var(--white);border-radius:var(--r-xl);padding:28px 24px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.field{margin-bottom:16px}
+.field label,.field .lbl{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px}
+.field input,.field select{width:100%;padding:13px 16px;border-radius:var(--r-sm);border:1.5px solid var(--line);background:var(--cream);font:inherit;font-size:15px;color:var(--ink);transition:border-color .2s, box-shadow .2s}
+.field input:focus,.field select:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 4px rgba(158,42,75,.12)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.swatches{display:flex;gap:10px}
+.swatch{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);font-size:13.5px;font-weight:500;transition:all .2s}
+.swatch i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.8)}
+.swatch[aria-pressed="true"]{border-color:var(--rose);box-shadow:0 0 0 3px rgba(158,42,75,.12)}
+.demo-note{margin-top:6px;font-size:13.5px;color:var(--muted)}
+.demo-form .btn{width:100%;margin-top:18px}
+.demo-card-wrap{display:grid;place-items:center}
+.demo-card{position:relative;width:min(340px, 100%);aspect-ratio:3/4.4;border-radius:28px;overflow:hidden;box-shadow:var(--shadow-lg);transform:rotate(1.5deg)}
+.demo-card .invite{padding-top:40px}
+.demo-card .inv-names{font-size:48px}
+.demo-card .inv-intro{font-size:12.5px;max-width:230px}
+.demo-card .inv-date{font-size:16px}
+.days-left{margin-top:16px;padding:8px 18px;border-radius:999px;background:var(--i-soft);font-size:13px;font-weight:600;box-shadow:0 4px 12px -6px rgba(124,30,58,.25)}
+.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
+@media (min-width:900px){ .demo-grid{grid-template-columns:1fr 1fr;gap:56px} .demo-form{padding:36px} }
+
+/* =========================================================
+   PRICING
+   ========================================================= */
+.price-grid{display:grid;gap:22px;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;padding:32px 26px;border-radius:var(--r-xl);background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow-sm);transition:transform .25s, box-shadow .25s}
+.plan:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.plan.popular{border:2px solid var(--rose);background:linear-gradient(180deg,#FFF5F6, var(--white) 40%);box-shadow:var(--shadow-lg)}
+.badge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);padding:6px 16px;border-radius:999px;background:var(--rose);color:#fff;font-size:12.5px;font-weight:600;white-space:nowrap;box-shadow:var(--shadow-sm)}
+.plan-ico{font-size:30px}
+.plan h3{margin-top:8px;font-size:26px}
+.plan .desc{color:var(--muted);font-size:14.5px;margin-top:4px}
+.price{display:flex;align-items:baseline;gap:6px;margin:20px 0 18px}
+.price b{font-family:var(--f-serif);font-size:44px;color:var(--rose);line-height:1}
+.price span{color:var(--muted);font-size:14px}
+.plan ul{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:10px}
+.plan li{display:flex;gap:10px;font-size:14.5px}
+.plan li .icon{width:18px;height:18px;color:var(--rose);margin-top:3px}
+.plan .btn{margin-top:auto}
+@media (min-width:900px){ .price-grid{grid-template-columns:repeat(3,1fr)} .plan.popular{transform:scale(1.04)} .plan.popular:hover{transform:scale(1.04) translateY(-4px)} }
+
+/* =========================================================
+   TESTIMONIALS
+   ========================================================= */
+.ph-note{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:8px 14px;border-radius:12px;background:var(--gold-soft);color:#7A5618;font-size:13px;font-weight:500}
+.t-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 24px;scrollbar-width:none;scroll-behavior:smooth}
+.t-track::-webkit-scrollbar{display:none}
+.t-card{flex:0 0 min(330px, 86%);scroll-snap-align:start;padding:26px;border-radius:var(--r-lg);background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:16px}
+.t-quote{font-family:var(--f-serif);font-style:italic;font-size:17px;line-height:1.55}
+.t-quote::before{content:"\201C";display:block;font-size:46px;line-height:.6;color:var(--blush);font-style:normal;margin-bottom:6px}
+.t-who{display:flex;align-items:center;gap:12px;margin-top:auto}
+.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:600;color:var(--rose);background:var(--c, var(--blush-soft))}
+.t-who b{display:block;font-size:15px}
+.t-who span{font-size:13px;color:var(--muted)}
+.t-tag{margin-left:auto;align-self:flex-start;padding:2px 10px;border-radius:999px;border:1px dashed #C79B45;color:#8A6420;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+
+/* =========================================================
+   FAQ
+   ========================================================= */
+.faq-list{max-width:760px;margin:0 auto;display:grid;gap:12px}
+.faq-item{border-radius:var(--r-md);background:var(--white);border:1px solid var(--line);transition:box-shadow .25s}
+.faq-item.open{box-shadow:var(--shadow)}
+.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;border:0;background:transparent;text-align:left;font-weight:600;font-size:15.5px}
+.faq-q .chev{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--blush-soft);color:var(--rose);transition:transform .3s, background .3s}
+.faq-item.open .chev{transform:rotate(180deg);background:var(--rose);color:#fff}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a > div{overflow:hidden}
+.faq-a p{padding:0 22px 20px;color:var(--muted);font-size:15px}
+
+/* =========================================================
+   FINAL CTA
+   ========================================================= */
+.final{padding:40px 0 100px}
+.cta-box{position:relative;overflow:hidden;border-radius:var(--r-xl);padding:68px 24px;text-align:center;color:#fff;background:radial-gradient(circle at 20% 10%, #C25070, transparent 55%), linear-gradient(135deg, #9E2A4B, #6E1631)}
+.cta-box h2{color:#fff;font-size:clamp(30px, 6vw, 50px);font-weight:600;position:relative;z-index:1}
+.cta-box h2 .script{color:var(--gold-soft);display:block;margin-top:6px}
+.cta-box p{position:relative;z-index:1;margin:16px auto 30px;max-width:460px;opacity:.9;font-size:16.5px}
+.cta-box .btn{position:relative;z-index:1;background:var(--cream);color:var(--rose);box-shadow:0 14px 30px -12px rgba(0,0,0,.45)}
+.cta-box .btn:hover{background:#fff;transform:translateY(-2px)}
+.rise{position:absolute;bottom:-40px;color:rgba(247,198,206,.5);animation:rise linear infinite;pointer-events:none}
+.rise svg{width:100%;height:100%;fill:currentColor}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(-520px) rotate(25deg);opacity:0}}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+footer{background:#2E2026;color:#EADCE0;padding:60px 0 28px}
+.foot-grid{display:grid;gap:34px}
+footer .logo-word{color:#fff}
+footer .logo-word em{color:var(--blush)}
+.foot-tag{margin-top:12px;font-family:var(--f-script);font-size:26px;color:var(--blush)}
+footer h4{font-family:var(--f-sans);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:14px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none;color:#EADCE0;font-size:14.5px;transition:color .2s}
+footer a:hover{color:var(--blush)}
+.socials{display:flex;gap:10px}
+.socials a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);transition:background .2s, transform .2s}
+.socials a:hover{background:var(--rose);transform:translateY(-2px)}
+.socials .icon{width:19px;height:19px}
+.copy{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);text-align:center;font-size:13.5px;color:#BFAAB2}
+@media (min-width:800px){ .foot-grid{grid-template-columns:1.6fr 1fr 1fr 1fr} }
+
+/* =========================================================
+   FLOATING BUTTONS
+   ========================================================= */
+.wa-fab{position:fixed;z-index:40;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;box-shadow:0 12px 26px -10px rgba(37,211,102,.7);transition:transform .25s}
+.wa-fab:hover{transform:scale(1.08)}
+.wa-fab .icon{width:30px;height:30px}
+.top-fab{position:fixed;z-index:40;right:25px;bottom:88px;width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--rose);color:#fff;box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translateY(12px);transition:all .3s}
+.top-fab.show{opacity:1;visibility:visible;transform:none}
+.top-fab:hover{background:var(--rose-dark)}
+.top-fab .icon{width:20px;height:20px}
+
+/* =========================================================
+   DESKTOP HERO
+   ========================================================= */
+@media (min-width:960px){
+  .hero{padding:150px 0 90px}
+  .hero-grid{grid-template-columns:1.05fr .95fr;gap:40px}
+  .hero-copy{text-align:left}
+  .hero-sub{margin-left:0}
+  .hero-ctas{justify-content:flex-start}
+  section{padding:100px 0}
+}
+@media (max-width:520px){
+  .hero-ctas .btn{width:100%}
+  .hero-visual{min-height:500px}
+  .phone{width:250px;height:520px}
+  .phone .invite{padding:44px 18px 20px}
+  .phone .inv-names{font-size:34px}
+  .phone .inv-intro{margin-top:8px}
+  .phone .inv-divider{margin:10px 0 8px}
+  .phone .inv-count{margin-top:12px}
+}
+
+/* mockup-only reset button */
+.demo-reset{position:fixed;z-index:40;left:16px;bottom:18px;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1.5px dashed rgba(158,42,75,.4);background:rgba(255,248,243,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--rose);font-size:12.5px;font-weight:600;box-shadow:var(--shadow-sm);transition:background .2s, border-color .2s}
+.demo-reset:hover{background:#fff;border-color:var(--rose)}
+.demo-reset span[aria-hidden]{font-size:15px;line-height:1}
+
+/* =========================================================
+   PAGE LOADER (first load + moving to another page)
+   ========================================================= */
+.page-loader{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:
+  radial-gradient(circle at 30% 20%, rgba(247,198,206,.55), transparent 50%),
+  radial-gradient(circle at 75% 80%, rgba(183,201,168,.35), transparent 45%), var(--cream);
+  transition:opacity .5s ease, visibility .5s ease}
+html:not(.js) .page-loader{display:none}
+.page-loader.done{opacity:0;visibility:hidden}
+.pl-inner{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px}
+.pl-env{position:relative;width:96px;height:96px}
+.pl-env svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pl-heart{transform-origin:48px 30px;animation:plHeart 1.6s ease-in-out infinite}
+@keyframes plHeart{0%,100%{transform:translateY(10px) scale(.9)}40%{transform:translateY(-8px) scale(1.08)}55%{transform:translateY(-6px) scale(.98)}70%{transform:translateY(-8px) scale(1.05)}}
+.pl-word{margin-top:14px;font-family:var(--f-serif);font-weight:600;font-size:24px}
+.pl-word em{font-family:var(--f-script);font-style:normal;font-weight:400;color:var(--rose);font-size:1.45em;margin-left:3px}
+.pl-text{margin-top:6px;font-size:14px;color:var(--muted)}
+.pl-bar{position:relative;width:160px;height:4px;margin-top:18px;border-radius:999px;background:rgba(158,42,75,.12);overflow:hidden}
+.pl-bar::after{content:"";position:absolute;top:0;bottom:0;width:40%;border-radius:999px;background:linear-gradient(90deg,var(--blush),var(--rose),var(--gold));animation:plBar 1.3s ease-in-out infinite}
+@keyframes plBar{0%{left:-40%}100%{left:100%}}
+
+/* =========================================================
+   LOCAL LOADER (one part of the page)
+   ========================================================= */
+.local-loader{position:absolute;inset:0;z-index:6;display:grid;place-items:center;align-content:center;gap:8px;border-radius:inherit;
+  background:rgba(255,248,243,.78);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:llIn .2s ease;transition:opacity .25s}
+.local-loader.out{opacity:0}
+@keyframes llIn{from{opacity:0}to{opacity:1}}
+.ll-heart{width:34px;height:34px;fill:var(--rose);animation:beat .9s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}25%{transform:scale(1.22)}45%{transform:scale(.94)}60%{transform:scale(1.12)}}
+.ll-dots{display:flex;gap:5px}
+.ll-dots i{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:dot 1s ease-in-out infinite}
+.ll-dots i:nth-child(2){animation-delay:.15s}.ll-dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+
+/* =========================================================
+   MODAL (language choice, promo, register)
+   ========================================================= */
+body.modal-open{overflow:hidden}
+.modal{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.modal-backdrop{position:absolute;inset:0;background:rgba(58,42,48,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;transition:opacity .3s}
+.modal.open .modal-backdrop{opacity:1}
+.modal-card{position:relative;width:min(420px, 100%);max-height:calc(100vh - 32px);overflow:auto;padding:34px 26px 26px;border-radius:28px;background:var(--cream);box-shadow:0 40px 80px -30px rgba(58,42,48,.6);text-align:center;
+  opacity:0;transform:translateY(18px) scale(.94);transition:opacity .35s ease, transform .4s cubic-bezier(.2,.8,.2,1.15)}
+.modal.open .modal-card{opacity:1;transform:none}
+.m-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:var(--white);color:var(--muted);display:grid;place-items:center;font-size:20px;line-height:1;box-shadow:var(--shadow-sm);z-index:2}
+.m-close:hover{color:var(--rose)}
+.modal-card[data-view="lang"] .m-close{display:none}
+.m-view[hidden]{display:none}
+.m-ico{width:72px;height:72px;margin:0 auto 14px;border-radius:50%;background:var(--blush-soft);display:grid;place-items:center;font-size:34px}
+.m-title{font-size:26px;font-weight:600}
+.m-sub{margin-top:8px;color:var(--muted);font-size:15px}
+.m-foot{margin-top:16px;font-size:13px;color:var(--muted)}
+.m-wide{width:100%;margin-top:22px}
+.m-link{border:0;background:none;padding:10px;margin-top:4px;font-size:14px;font-weight:500;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.m-link:hover{color:var(--rose)}
+.m-link.inline{padding:0;margin:0;color:var(--rose);font-weight:600;font-size:13px}
+.lang-opts{display:grid;gap:12px;margin-top:22px}
+.lang-opt{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;border:1.5px solid var(--line);background:var(--white);text-align:left;transition:all .2s}
+.lang-opt:hover,.lang-opt:focus-visible{border-color:var(--rose);transform:translateY(-2px);box-shadow:var(--shadow)}
+.lo-badge{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff;background:var(--rose)}
+.lang-opt:nth-child(2) .lo-badge{background:var(--gold)}
+.lang-opt b{display:block;font-size:16px}
+.lang-opt small{color:var(--muted);font-size:13px}
+.lang-opt .icon{margin-left:auto;color:var(--rose);width:18px;height:18px}
+
+.promo-top{position:relative;margin:-34px -26px 18px;padding:34px 20px 26px;background:linear-gradient(160deg,#FDE3E8,#F7C6CE 60%,#F3D9A8);overflow:hidden;border-radius:28px 28px 0 0}
+.promo-top .mini{position:absolute;color:rgba(255,255,255,.75);animation:floaty 5s ease-in-out infinite}
+.promo-top .mini svg{width:100%;height:100%;fill:currentColor}
+.seal{position:relative;width:132px;height:132px;margin:0 auto;border-radius:50%;display:grid;place-content:center;color:var(--gold-soft);
+  background:radial-gradient(circle at 30% 25%, #C25070, #7C1E3A 70%);box-shadow:0 18px 36px -14px rgba(124,30,58,.7);transform:rotate(-8deg);animation:sealPulse 2.4s ease-in-out infinite}
+.seal::before{content:"";position:absolute;inset:7px;border-radius:50%;border:1.5px dashed rgba(246,234,208,.7)}
+.seal b{font-family:var(--f-serif);font-size:44px;line-height:1;font-variant-numeric:lining-nums}
+.seal span{font-size:12px;font-weight:600;letter-spacing:.18em}
+@keyframes sealPulse{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(-4deg) scale(1.05)}}
+.m-badge{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--gold-soft);color:#7A5618;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+
+.m-form{margin-top:20px;text-align:left}
+.m-form .field{margin-bottom:12px}
+.m-form[data-mode="login"] .only-reg{display:none}
+.m-form .m-link.inline{display:block;margin:14px auto 0;text-align:center}
+.m-note{margin-top:12px;font-size:12px;color:var(--muted);text-align:center}
+.code-row{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px}
+.code{padding:10px 20px;border-radius:14px;border:2px dashed var(--rose);background:var(--white);font-family:var(--f-serif);font-weight:700;font-size:22px;letter-spacing:.12em;color:var(--rose);font-variant-numeric:lining-nums}
+.copy-btn{padding:10px 16px;border-radius:12px;border:0;background:var(--rose);color:#fff;font-weight:600;font-size:13px}
+.ok-burst{font-size:46px;animation:beat 1.2s ease-in-out 2}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important;transition-duration:.01ms !important}
+  html.js .reveal{opacity:1;transform:none}
+  .how-path{clip-path:none !important}
+  .track,.t-track{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== PAGE LOADER ===== -->
+<div class="page-loader" id="pageLoader" role="status" aria-live="polite">
+  <div class="pl-inner">
+    <div class="pl-env" aria-hidden="true">
+      <svg viewBox="0 0 96 96">
+        <path class="pl-heart" d="M48 52C33 40 28 25 38.5 22c4.7-1.3 8.2 1.8 9.5 5.2 1.3-3.4 4.8-6.5 9.5-5.2C68 25 63 40 48 52Z" fill="#9E2A4B"/>
+        <rect x="10" y="38" width="76" height="50" rx="10" fill="#F7C6CE" stroke="#9E2A4B" stroke-width="3"/>
+        <path d="M12 42 48 66 84 42" fill="none" stroke="#9E2A4B" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="pl-word">Undangan<em>Hati</em></div>
+    <p class="pl-text" data-i18n="ui.loading">Menyediakan jemputan dari hati…</p>
+    <div class="pl-bar"></div>
+  </div>
+</div>
+
+<!-- ===== SVG SPRITE ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M8.6 5.4 10 4l8 8-8 8-1.4-1.4 6.6-6.6z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M5.4 8.6 4 10l8 8 8-8-1.4-1.4L12 15.2z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M5.4 15.4 4 14l8-8 8 8-1.4 1.4L12 8.8z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M13.2 5.3 11.8 6.7l4.3 4.3H4v2h12.1l-4.3 4.3 1.4 1.4L20 12z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/><path d="M8.4 7.3c.3-.6.6-.6 1-.6h.6c.2 0 .4.1.5.4l.8 1.9c.1.3 0 .5-.1.7l-.6.7c-.1.2-.2.4 0 .6.6 1 1.6 2 2.6 2.6.2.1.4.1.6 0l.7-.7c.2-.2.4-.2.7-.1l1.9.8c.3.1.4.3.4.5v.6c0 .4 0 .7-.6 1-1 .6-2.4.6-4.2-.4-1.6-.9-3-2.3-3.9-3.9-1-1.8-1-3.2-.4-4.1z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.1a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path d="M16.6 2c.3 2.4 1.8 4 4.2 4.2v3.4c-1.6.1-3-.4-4.2-1.2v6.4a6 6 0 1 1-6-6h.6v3.5a2.6 2.6 0 1 0 2 2.5V2h3.4z"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 8.5V6.8c0-.8.5-1 1-1h2.5V2.1L14.3 2C10.9 2 10 4.4 10 6.4v2.1H7.5v3.8H10V22h4v-9.7h3l.5-3.8H14z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.4V17h16V7.4l-8 5.3-8-5.3zM5.2 7 12 11.5 18.8 7H5.2z"/></symbol>
+</svg>
+
+<!-- ===== NAVBAR ===== -->
+<header class="nav" id="nav">
+  <a class="logo" href="#utama" aria-label="Undangan Hati">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <rect x="3" y="12" width="34" height="23" rx="5" fill="#F7C6CE" stroke="#9E2A4B" stroke-width="2"/>
+      <path d="M4.5 14 20 25 35.5 14" fill="none" stroke="#9E2A4B" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M20 19C13.5 14 11.5 7.5 16 6.2c2-.5 3.5.8 4 2.2.5-1.4 2-2.7 4-2.2 4.5 1.3 2.5 7.8-4 12.8Z" fill="#9E2A4B"/>
+    </svg>
+    <span class="logo-word">Undangan<em>Hati</em></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#utama" data-i18n="nav.home"></a></li>
+    <li><a href="#cara" data-i18n="nav.how"></a></li>
+    <li><a href="#templat" data-i18n="nav.templates"></a></li>
+    <li><a href="#majlis" data-i18n="nav.events"></a></li>
+    <li><a href="#harga" data-i18n="nav.pricing"></a></li>
+    <li><a href="#soalan" data-i18n="nav.faq"></a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang" role="group" aria-label="Bahasa / Language">
+      <button type="button" data-lang="bm" aria-pressed="true">BM</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="nav-login" href="account/" data-auth="out" data-i18n="nav.login"></a>
+    <div class="user" data-auth="in" hidden>
+      <button class="user-chip" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="userMenu">
+        <span class="user-av" aria-hidden="true"></span><span class="user-name"></span>
+        <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+      </button>
+      <div class="user-menu" id="userMenu" hidden>
+        <p class="user-hi"></p>
+        <button type="button" class="user-logout" data-logout data-i18n="nav.logout"></button>
+      </div>
+    </div>
+    <a class="btn btn-primary nav-cta" href="#demo" data-i18n="nav.cta"></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="mobileMenu" data-i18n-aria="nav.menu"><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#utama" data-i18n="nav.home"></a></li>
+      <li><a href="#cara" data-i18n="nav.how"></a></li>
+      <li><a href="#templat" data-i18n="nav.templates"></a></li>
+      <li><a href="#majlis" data-i18n="nav.events"></a></li>
+      <li><a href="#harga" data-i18n="nav.pricing"></a></li>
+      <li><a href="#soalan" data-i18n="nav.faq"></a></li>
+    </ul>
+    <div class="mm-auth">
+      <a class="mm-login" href="account/" data-auth="out"><span data-i18n="nav.loginFull"></span></a>
+      <div class="mm-user" data-auth="in" hidden>
+        <span class="user-av" aria-hidden="true"></span><span class="user-hi"></span>
+        <button type="button" class="user-logout" data-logout data-i18n="nav.logout"></button>
+      </div>
+    </div>
+    <a class="btn btn-primary" href="#demo" data-i18n="nav.cta"></a>
+  </div>
+</header>
+
+<main>
+<!-- ===== 1. HERO ===== -->
+<section class="hero" id="utama">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="pattern-line"></div>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="pill reveal"><svg class="icon"><use href="#i-heart"/></svg><span data-i18n="hero.badge"></span></span>
+      <h1 class="reveal" style="--d:.08s" data-i18n="hero.title"></h1>
+      <p class="hero-sub reveal" style="--d:.16s" data-i18n="hero.sub"></p>
+      <div class="hero-ctas reveal" style="--d:.24s">
+        <a class="btn btn-primary btn-lg" href="#demo"><span data-i18n="hero.cta1"></span><svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost btn-lg" href="#templat" data-i18n="hero.cta2"></a>
+      </div>
+      <p class="trust reveal" style="--d:.32s"><svg class="icon"><use href="#i-heart"/></svg><span data-i18n="hero.trust"></span></p>
+    </div>
+
+    <div class="hero-visual reveal" style="--d:.2s">
+      <!-- floating decor (parallax via data-speed) -->
+      <div class="float-wrap" data-speed="-0.12" style="top:4%;left:6%;width:38px;height:38px"><div class="float-heart" style="color:var(--rose);opacity:.75"><svg><use href="#i-heart"/></svg></div></div>
+      <div class="float-wrap" data-speed="-0.2" style="top:16%;right:4%;width:54px;height:54px"><div class="float-heart" style="animation-delay:-2s"><svg><use href="#i-heart"/></svg></div></div>
+      <div class="float-wrap" data-speed="-0.08" style="bottom:12%;left:2%;width:28px;height:28px"><div class="float-heart" style="color:var(--gold);animation-delay:-3.5s"><svg><use href="#i-heart"/></svg></div></div>
+      <div class="float-wrap" data-speed="-0.16" style="bottom:22%;right:2%"><div class="env"><svg class="seal"><use href="#i-heart"/></svg></div></div>
+      <div class="float-wrap" data-speed="-0.1" style="top:42%;left:0"><div class="env" style="animation-delay:-3s;transform:scale(.8)"><svg class="seal"><use href="#i-heart"/></svg></div></div>
+      <span class="confetti" style="top:10%;left:30%;background:var(--gold)"></span>
+      <span class="confetti" style="top:30%;right:16%;background:var(--sage);border-radius:50%;animation-delay:-1s"></span>
+      <span class="confetti" style="bottom:8%;left:28%;background:var(--blush);animation-delay:-2s"></span>
+      <span class="confetti" style="bottom:36%;left:16%;background:var(--rose);width:7px;height:7px;border-radius:50%;animation-delay:-3s"></span>
+      <span class="confetti" style="top:6%;right:30%;background:var(--blush);width:8px;height:14px;animation-delay:-4s"></span>
+
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="screen">
+            <div class="invite" data-theme="rose">
+              <div class="inv-orn">✿ ❀ ✿</div>
+              <p class="inv-kicker" data-i18n="kick.wedding"></p>
+              <p class="inv-intro" data-i18n="inv.intro"></p>
+              <h2 class="inv-names">Aisyah<span class="amp">&amp;</span>Danial</h2>
+              <div class="inv-divider">♡</div>
+              <p class="inv-date" id="heroDate"></p>
+              <p class="inv-venue">Dewan Seri Melati, Shah Alam</p>
+              <div class="inv-count" aria-hidden="true">
+                <div><b id="cdD">0</b><span data-i18n="cd.days"></span></div>
+                <div><b id="cdH">0</b><span data-i18n="cd.hours"></span></div>
+                <div><b id="cdM">0</b><span data-i18n="cd.mins"></span></div>
+              </div>
+              <div class="inv-actions" aria-hidden="true"><span>RSVP</span><span data-i18n="inv.map"></span><span data-i18n="inv.cal"></span></div>
+              <div class="shimmer"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 2. HOW IT WORKS ===== -->
+<section class="how" id="cara">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-i18n="how.eyebrow"></span>
+      <h2 data-i18n="how.title"></h2>
+    </div>
+    <div class="how-grid">
+      <div class="how-path reveal-path" aria-hidden="true">
+        <svg viewBox="0 0 600 40" preserveAspectRatio="none">
+          <path d="M0 20 C 100 -10, 200 50, 300 20 S 500 -10, 600 20" fill="none" stroke="#C25070" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+        </svg>
+      </div>
+      <article class="step reveal" style="--d:0s">
+        <div class="step-ill" aria-hidden="true">🎴<span class="step-num">1</span></div>
+        <span class="step-label" data-i18n="how.step1"></span>
+        <h3 data-i18n="how.s1.t"></h3>
+        <span class="tag" data-i18n="how.s1.tag"></span>
+        <p data-i18n="how.s1.d"></p>
+      </article>
+      <article class="step reveal" style="--d:.15s">
+        <div class="step-ill" aria-hidden="true">🎨<span class="step-num">2</span></div>
+        <span class="step-label" data-i18n="how.step2"></span>
+        <h3 data-i18n="how.s2.t"></h3>
+        <span class="tag" data-i18n="how.s2.tag"></span>
+        <p data-i18n="how.s2.d"></p>
+      </article>
+      <article class="step reveal" style="--d:.3s">
+        <div class="step-ill" aria-hidden="true">💌<span class="step-num">3</span></div>
+        <span class="step-label" data-i18n="how.step3"></span>
+        <h3 data-i18n="how.s3.t"></h3>
+        <span class="tag" data-i18n="how.s3.tag"></span>
+        <p data-i18n="how.s3.d"></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3. EVENTS ===== -->
+<section id="majlis">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-i18n="ev.eyebrow"></span>
+      <h2 data-i18n="ev.title"></h2>
+      <p data-i18n="ev.sub"></p>
+    </div>
+    <div class="events-grid" id="eventsGrid"></div>
+  </div>
+</section>
+
+<!-- ===== 4. TEMPLATES ===== -->
+<section class="templates" id="templat">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-i18n="tp.eyebrow"></span>
+      <h2 data-i18n="tp.title"></h2>
+      <p data-i18n="tp.sub"></p>
+    </div>
+    <div class="chips reveal" id="chips" role="group" data-i18n-aria="tp.filter"></div>
+    <div class="carousel reveal">
+      <div class="track" id="tplTrack"></div>
+      <div class="car-btns">
+        <button class="round-btn" type="button" id="tplPrev" data-i18n-aria="ui.prev"><svg class="icon"><use href="#i-left"/></svg></button>
+        <button class="round-btn" type="button" id="tplNext" data-i18n-aria="ui.next"><svg class="icon"><use href="#i-right"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 5. FEATURES ===== -->
+<section id="ciri">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-i18n="fe.eyebrow"></span>
+      <h2 data-i18n="fe.title"></h2>
+    </div>
+    <div class="feat-grid" id="featGrid"></div>
+  </div>
+</section>
+
+<!-- ===== 6. LIVE DEMO ===== -->
+<section class="demo" id="demo">
+  <div class="blob"></div>
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-i18n="dm.eyebrow"></span>
+      <h2 data-i18n="dm.title"></h2>
+      <p data-i18n="dm.sub"></p>
+    </div>
+    <div class="demo-grid">
+      <form class="demo-form reveal" id="demoForm" autocomplete="off" onsubmit="return false">
+        <div class="field">
+          <label for="dEvent" data-i18n="dm.event"></label>
+          <select id="dEvent"></select>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="dName1" data-i18n="dm.name1"></label>
+            <input id="dName1" maxlength="24" value="Aisyah">
+          </div>
+          <div class="field">
+            <label for="dName2" data-i18n="dm.name2"></label>
+            <input id="dName2" maxlength="24" value="Danial">
+          </div>
+        </div>
+        <div class="field">
+          <label for="dDate" data-i18n="dm.date"></label>
+          <input id="dDate" type="date" value="2027-06-12">
+        </div>
+        <div class="field">
+          <span class="lbl" data-i18n="dm.theme"></span>
+          <div class="swatches" role="group" data-i18n-aria="dm.theme">
+            <button class="swatch" type="button" data-theme="rose" aria-pressed="true"><i style="background:linear-gradient(135deg,#FCE4E8,#9E2A4B)"></i><span data-i18n="theme.rose"></span></button>
+            <button class="swatch" type="button" data-theme="sage" aria-pressed="false"><i style="background:linear-gradient(135deg,#E8EFE1,#5E7D52)"></i><span data-i18n="theme.sage"></span></button>
+            <button class="swatch" type="button" data-theme="gold" aria-pressed="false"><i style="background:linear-gradient(135deg,#D4A857,#6E1631)"></i><span data-i18n="theme.gold"></span></button>
+          </div>
+        </div>
+        <p class="demo-note" data-i18n="dm.note"></p>
+        <a class="btn btn-primary" href="#harga"><span data-i18n="dm.cta"></span><svg class="icon"><use href="#i-arrow"/></svg></a>
+      </form>
+
+      <div class="demo-card-wrap reveal" style="--d:.15s">
+        <div class="demo-card" id="demoCard" aria-live="polite">
+          <div class="invite" data-theme="rose" id="demoInvite">
+            <div class="inv-orn">✿ ❀ ✿</div>
+            <p class="inv-kicker" id="pKicker"></p>
+            <p class="inv-intro" data-i18n="inv.intro"></p>
+            <h3 class="inv-names" id="pNames"></h3>
+            <div class="inv-divider">♡</div>
+            <p class="inv-date" id="pDate"></p>
+            <p class="inv-venue">Dewan Seri Melati, Shah Alam</p>
+            <p class="days-left" id="pDays"></p>
+            <div class="inv-actions" aria-hidden="true"><span>RSVP</span><span data-i18n="inv.map"></span><span data-i18n="inv.cal"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7. PRICING ===== -->
+<section id="harga">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-i18n="pr.eyebrow"></span>
+      <h2 data-i18n="pr.title"></h2>
+      <p data-i18n="pr.sub"></p>
+    </div>
+    <!-- Prices are placeholders: edit "RM XX" below -->
+    <div class="price-grid" id="priceGrid"></div>
+  </div>
+</section>
+
+<!-- ===== 8. TESTIMONIALS (PLACEHOLDER CONTENT) ===== -->
+<section id="ulasan" style="padding-top:20px">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-i18n="ts.eyebrow"></span>
+      <h2 data-i18n="ts.title"></h2>
+      <span class="ph-note">⚠️ <span data-i18n="ts.placeholder"></span></span>
+    </div>
+    <div class="t-track reveal" id="tTrack"></div>
+    <div class="car-btns">
+      <button class="round-btn" type="button" id="tPrev" data-i18n-aria="ui.prev"><svg class="icon"><use href="#i-left"/></svg></button>
+      <button class="round-btn" type="button" id="tNext" data-i18n-aria="ui.next"><svg class="icon"><use href="#i-right"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 9. FAQ ===== -->
+<section id="soalan">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-i18n="fq.eyebrow"></span>
+      <h2 data-i18n="fq.title"></h2>
+    </div>
+    <div class="faq-list" id="faqList"></div>
+  </div>
+</section>
+
+<!-- ===== 10. FINAL CTA ===== -->
+<section class="final">
+  <div class="container">
+    <div class="cta-box reveal" id="ctaBox">
+      <h2 data-i18n="cta.title"></h2>
+      <p data-i18n="cta.sub"></p>
+      <a class="btn btn-lg" href="#demo"><span data-i18n="cta.btn"></span><svg class="icon"><use href="#i-heart"/></svg></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===== 11. FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#utama" aria-label="Undangan Hati">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <rect x="3" y="12" width="34" height="23" rx="5" fill="#F7C6CE" stroke="#F7C6CE" stroke-width="2"/>
+            <path d="M4.5 14 20 25 35.5 14" fill="none" stroke="#9E2A4B" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M20 19C13.5 14 11.5 7.5 16 6.2c2-.5 3.5.8 4 2.2.5-1.4 2-2.7 4-2.2 4.5 1.3 2.5 7.8-4 12.8Z" fill="#C25070"/>
+          </svg>
+          <span class="logo-word">Undangan<em>Hati</em></span>
+        </a>
+        <p class="foot-tag" data-i18n="fo.tag"></p>
+      </div>
+      <div>
+        <h4 data-i18n="fo.links"></h4>
+        <ul>
+          <li><a href="#cara" data-i18n="nav.how"></a></li>
+          <li><a href="#templat" data-i18n="nav.templates"></a></li>
+          <li><a href="#harga" data-i18n="nav.pricing"></a></li>
+          <li><a href="#soalan" data-i18n="nav.faq"></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="fo.contact"></h4>
+        <ul>
+          <!-- TODO: replace with real contact details -->
+          <li><a href="mailto:hello@undanganhati.my">hello@undanganhati.my</a></li>
+          <li><a href="https://wa.me/" target="_blank" rel="noopener" data-i18n="fo.wa"></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="fo.follow"></h4>
+        <!-- TODO: replace # with real social profile links -->
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><svg class="icon"><use href="#i-ig"/></svg></a>
+          <a href="#" aria-label="TikTok"><svg class="icon"><use href="#i-tt"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg class="icon"><use href="#i-fb"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <p class="copy" data-i18n="fo.copy"></p>
+  </div>
+</footer>
+
+<!-- Floating buttons -->
+<!-- TODO: add the business WhatsApp number, e.g. https://wa.me/60XXXXXXXXX -->
+<a class="wa-fab" href="https://wa.me/" target="_blank" rel="noopener" data-i18n-aria="ui.wa"><svg class="icon"><use href="#i-wa"/></svg></a>
+<button class="top-fab" type="button" id="topFab" data-i18n-aria="ui.top"><svg class="icon"><use href="#i-up"/></svg></button>
+<!-- MOCKUP ONLY: remove before launch -->
+<button class="demo-reset" type="button" id="demoReset" data-i18n-title="ui.resetTip"><span aria-hidden="true">↺</span> <span data-i18n="ui.reset"></span></button>
+
+<!-- ===== WELCOME MODAL (language / promo / register / success) ===== -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-dismiss></div>
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <button class="m-close" type="button" data-dismiss data-i18n-aria="ui.close">&times;</button>
+
+    <!-- First visit on this device: choose language (shown in both languages on purpose) -->
+    <div class="m-view" data-view="lang">
+      <div class="m-ico" aria-hidden="true">💌</div>
+      <h2 class="m-title" id="mt-lang">Pilih bahasa anda</h2>
+      <p class="m-sub">Choose your language</p>
+      <div class="lang-opts">
+        <button class="lang-opt" type="button" data-pick="bm"><span class="lo-badge">BM</span><span><b>Bahasa Melayu</b><small>Teruskan dalam Bahasa Melayu</small></span><svg class="icon"><use href="#i-right"/></svg></button>
+        <button class="lang-opt" type="button" data-pick="en"><span class="lo-badge">EN</span><span><b>English</b><small>Continue in English</small></span><svg class="icon"><use href="#i-right"/></svg></button>
+      </div>
+      <p class="m-foot">Boleh tukar bila-bila masa di menu atas.<br>You can change it anytime from the top menu.</p>
+    </div>
+
+    <!-- Not logged in: first-timer promo -->
+    <div class="m-view" data-view="promo">
+      <div class="promo-top">
+        <span class="mini" style="top:14px;left:22px;width:22px;height:22px"><svg><use href="#i-heart"/></svg></span>
+        <span class="mini" style="top:40px;right:30px;width:30px;height:30px;animation-delay:-2s"><svg><use href="#i-heart"/></svg></span>
+        <span class="mini" style="bottom:14px;left:60px;width:16px;height:16px;animation-delay:-3s"><svg><use href="#i-heart"/></svg></span>
+        <div class="seal" aria-hidden="true"><b>10%</b><span data-i18n="pm.off"></span></div>
+      </div>
+      <span class="m-badge" data-i18n="pm.badge"></span>
+      <h2 class="m-title" id="mt-promo" data-i18n="pm.title"></h2>
+      <p class="m-sub" data-i18n="pm.text"></p>
+      <a class="btn btn-primary m-wide" href="account/?mode=register"><span data-i18n="pm.cta"></span><svg class="icon"><use href="#i-arrow"/></svg></a>
+      <button class="m-link" type="button" data-dismiss data-i18n="pm.later"></button>
+      <p class="m-foot"><span data-i18n="pm.have"></span> <a class="m-link inline" href="account/" data-i18n="pm.login"></a></p>
+    </div>
+
+    <!-- Registered: show promo code -->
+    <div class="m-view" data-view="success">
+      <div class="ok-burst" aria-hidden="true">🎉</div>
+      <h2 class="m-title" id="mt-success"></h2>
+      <p class="m-sub" data-i18n="ok.text"></p>
+      <div class="code-row">
+        <span class="code" id="promoCode">HATI10</span>
+        <button class="copy-btn" type="button" id="copyCode" data-i18n="ok.copy"></button>
+      </div>
+      <a class="btn btn-primary m-wide" href="#demo" data-dismiss><span data-i18n="ok.cta"></span><svg class="icon"><use href="#i-heart"/></svg></a>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Mockup helper: open the page with ?reset to see the first-visit popups again */
+if (new URLSearchParams(location.search).has('reset')) {
+  try { localStorage.removeItem('uh-lang'); localStorage.removeItem('uh-auth'); sessionStorage.removeItem('uh-auth'); sessionStorage.removeItem('uh-promo-seen'); } catch(e){}
+  history.replaceState(null, '', location.pathname + location.hash);
+}
+
+/* =========================================================
+   TRANSLATIONS: every BM / EN string on the page lives here
+   ========================================================= */
+const I18N = {
+  bm: {
+    "meta.title": "Undangan Hati · Jemputan Digital, Dari Hati",
+    "nav.home": "Utama", "nav.how": "Cara Ia Berfungsi", "nav.templates": "Templat", "nav.events": "Majlis",
+    "nav.pricing": "Harga", "nav.faq": "Soalan Lazim", "nav.cta": "Cipta Kad", "nav.menu": "Buka menu",
+    "nav.login": "Log Masuk", "nav.loginFull": "Log Masuk / Daftar", "nav.logout": "Log keluar", "nav.hi": "Hai, {name} 👋",
+
+    "hero.badge": "Untuk setiap majlis di Malaysia",
+    "hero.title": 'Jemputan Digital, <span class="script">Dari Hati</span>',
+    "hero.sub": "Cipta kad jemputan digital yang cantik untuk setiap majlis dalam masa beberapa minit. Tak perlu cetak, tak perlu pening. Terus kongsi.",
+    "hero.cta1": "Cipta Kad Sekarang", "hero.cta2": "Lihat Templat", "hero.trust": "Percuma untuk mencuba",
+
+    "inv.intro": "Dengan penuh kesyukuran, kami menjemput anda ke majlis kami",
+    "inv.map": "Lokasi", "inv.cal": "Kalendar",
+    "cd.days": "Hari", "cd.hours": "Jam", "cd.mins": "Minit",
+
+    "how.eyebrow": "Semudah 1, 2, 3",
+    "how.title": 'Pilih. Reka. Kongsi. <span class="script">Dengan sepenuh hati.</span>',
+    "how.step1": "Langkah 1", "how.step2": "Langkah 2", "how.step3": "Langkah 3",
+    "how.s1.t": "Pilih", "how.s1.tag": "Pilih dengan hati",
+    "how.s1.d": "Pilih templat yang sesuai dengan majlis anda, daripada aqiqah hinggalah perkahwinan.",
+    "how.s2.t": "Reka", "how.s2.tag": "Reka dengan hati",
+    "how.s2.d": "Masukkan nama, tarikh, lokasi, gambar, warna dan muzik. Jadikan ia milik anda.",
+    "how.s3.t": "Kongsi", "how.s3.tag": "Kongsi dari hati",
+    "how.s3.d": "Pratonton kad anda, kemudian kongsi melalui WhatsApp, Instagram atau pautan.",
+
+    "ev.eyebrow": "Untuk setiap detik bahagia",
+    "ev.title": 'Satu platform, <span class="script">pelbagai majlis</span>',
+    "ev.sub": "Malaysia kaya dengan majlis yang bermakna. Apa pun majlis anda, kami ada kad untuknya.",
+    "ev.wedding": "Perkahwinan", "ev.engagement": "Pertunangan", "ev.aqiqah": "Aqiqah", "ev.babyshower": "Baby Shower",
+    "ev.birthday": "Hari Jadi", "ev.retirement": "Persaraan", "ev.dinner": "Makan Malam Tahunan",
+    "ev.openhouse": "Rumah Terbuka", "ev.doa": "Doa Selamat & Tahlil", "ev.more": "Lain-lain",
+
+    "kick.wedding": "Walimatul Urus", "kick.engagement": "Majlis Pertunangan", "kick.aqiqah": "Majlis Aqiqah",
+    "kick.babyshower": "Majlis Baby Shower", "kick.birthday": "Majlis Hari Jadi", "kick.retirement": "Majlis Persaraan",
+    "kick.dinner": "Makan Malam Tahunan", "kick.openhouse": "Rumah Terbuka", "kick.doa": "Majlis Doa Selamat",
+
+    "tp.eyebrow": "Koleksi templat",
+    "tp.title": 'Cantik sejak <span class="script">pandangan pertama</span>',
+    "tp.sub": "Semua templat boleh diubah suai sepenuhnya. Pilih satu dan jadikan ia milik anda.",
+    "tp.all": "Semua", "tp.use": "Guna Templat Ini", "tp.filter": "Tapis mengikut majlis",
+
+    "fe.eyebrow": "Kenapa Undangan Hati?",
+    "fe.title": 'Semua yang anda perlukan, <span class="script">dalam satu kad</span>',
+    "fe.f1.t": "Mudah & Cepat", "fe.f1.d": "Siap dalam beberapa minit, tanpa kemahiran reka bentuk.",
+    "fe.f2.t": "Senarai RSVP", "fe.f2.d": "Tahu siapa yang hadir dan berapa ramai, terus dari telefon.",
+    "fe.f3.t": "Kongsi WhatsApp", "fe.f3.d": "Satu tekan, terus sampai kepada insan tersayang.",
+    "fe.f4.t": "Peta Lokasi", "fe.f4.d": "Pautan Google Maps & Waze supaya tetamu tak sesat.",
+    "fe.f5.t": "Kiraan Detik", "fe.f5.d": "Kiraan detik ke hari bahagia anda.",
+    "fe.f6.t": "Muzik Latar", "fe.f6.d": "Tambah lagu kegemaran untuk suasana yang lebih bermakna.",
+    "fe.f7.t": "Salam Kaut Digital", "fe.f7.d": "Kod QR atau butiran bank untuk tetamu yang ingin memberi.",
+    "fe.f8.t": "Mesra Telefon", "fe.f8.d": "Nampak cantik di mana-mana skrin, besar atau kecil.",
+    "fe.f9.t": "Jimat & Mesra Alam", "fe.f9.d": "Tiada kos cetakan, tiada kertas terbuang.",
+    "fe.opt": "Pilihan",
+
+    "dm.eyebrow": "Cuba sekarang",
+    "dm.title": 'Lihat kad anda <span class="script">menjadi nyata</span>',
+    "dm.sub": "Taip nama dan tarikh. Kad anda dikemas kini serta-merta.",
+    "dm.event": "Jenis majlis", "dm.name1": "Nama pertama", "dm.name2": "Nama kedua (pilihan)",
+    "dm.date": "Tarikh majlis", "dm.theme": "Tema warna",
+    "dm.note": "Ini hanya pratonton. Kad penuh anda boleh ada gambar, muzik dan RSVP.",
+    "dm.cta": "Teruskan Mereka Kad",
+    "dm.days": "{n} hari lagi", "dm.today": "Hari ini! 🎉", "dm.past": "Tarikh telah berlalu", "dm.nodate": "Pilih tarikh majlis",
+    "theme.rose": "Mawar", "theme.sage": "Sage", "theme.gold": "Emas",
+
+    "pr.eyebrow": "Harga mesra poket",
+    "pr.title": 'Pilih pakej <span class="script">anda</span>',
+    "pr.sub": "Bayar sekali untuk setiap kad. Pilih yang paling sesuai untuk majlis anda.",
+    "pr.per": "/ kad", "pr.popular": "Paling Popular", "pr.choose": "Pilih Pakej",
+    "pr.basic": "Asas", "pr.basic.d": "Untuk majlis kecil yang ringkas",
+    "pr.basic.1": "Templat asas", "pr.basic.2": "Nama, tarikh & lokasi", "pr.basic.3": "Pautan Google Maps & Waze",
+    "pr.basic.4": "Kongsi WhatsApp", "pr.basic.5": "Aktif selama 30 hari",
+    "pr.prem": "Istimewa", "pr.prem.d": "Pilihan paling digemari",
+    "pr.prem.1": "Semua templat", "pr.prem.2": "Senarai RSVP", "pr.prem.3": "Kiraan detik & muzik latar",
+    "pr.prem.4": "Galeri gambar", "pr.prem.5": "Salam kaut digital", "pr.prem.6": "Aktif selama 6 bulan",
+    "pr.excl": "Eksklusif", "pr.excl.d": "Untuk majlis yang paling istimewa",
+    "pr.excl.1": "Semua ciri Istimewa", "pr.excl.2": "Reka bentuk khas oleh pereka kami", "pr.excl.3": "Pautan nama khas",
+    "pr.excl.4": "Sokongan keutamaan", "pr.excl.5": "Aktif selama 1 tahun",
+
+    "ts.eyebrow": "Kata mereka",
+    "ts.title": 'Dari hati <span class="script">ke hati</span>',
+    "ts.placeholder": "Contoh ulasan sahaja. Akan diganti dengan ulasan pelanggan sebenar sebelum pelancaran.",
+    "ts.tag": "Contoh",
+    "ts.1": "Tetamu semua puji kad kami! RSVP pun senang, tak perlu kira manual lagi.",
+    "ts.2": "Siap dalam 10 minit. Terus kongsi dalam group WhatsApp keluarga.",
+    "ts.3": "Kad aqiqah anak kami comel sangat. Ramai tanya buat kat mana.",
+    "ts.4": "Cara yang manis untuk jemput rakan sekerja ke majlis persaraan ayah saya.",
+    "ts.5": "Jimat kos cetakan untuk 300 staf. Peta lokasi sangat membantu.",
+
+    "fq.eyebrow": "Ada soalan?",
+    "fq.title": 'Soalan <span class="script">lazim</span>',
+    "fq.1.q": "Bagaimana saya kongsi kad saya?",
+    "fq.1.a": "Setiap kad ada pautan unik. Tekan butang Kongsi untuk hantar terus ke WhatsApp, Instagram atau Facebook, atau salin pautan.",
+    "fq.2.q": "Boleh tetamu buat RSVP?",
+    "fq.2.a": "Boleh. Tetamu isi nama dan bilangan yang hadir terus di kad. Anda boleh lihat senarai penuh dalam papan pemuka anda.",
+    "fq.3.q": "Boleh saya ubah kad selepas dikongsi?",
+    "fq.3.a": "Boleh. Sebarang perubahan dikemas kini serta-merta pada pautan yang sama, jadi tak perlu hantar semula.",
+    "fq.4.q": "Berapa lama kad saya kekal dalam talian?",
+    "fq.4.a": "Bergantung pada pakej: 30 hari untuk Asas, 6 bulan untuk Istimewa dan 1 tahun untuk Eksklusif.",
+    "fq.5.q": "Apakah kaedah pembayaran yang diterima?",
+    "fq.5.a": "Kami terima FPX (perbankan dalam talian), e-dompet seperti Touch 'n Go dan GrabPay, serta kad debit dan kredit.",
+    "fq.6.q": "Boleh saya cuba dahulu sebelum bayar?",
+    "fq.6.a": "Sudah tentu. Reka dan pratonton kad anda secara percuma. Anda hanya bayar apabila sedia untuk berkongsi.",
+
+    "cta.title": 'Sedia untuk menjemput <span class="script">dengan hati?</span>',
+    "cta.sub": "Insan tersayang sedang menunggu. Cipta kad jemputan anda hari ini.",
+    "cta.btn": "Cipta Kad Sekarang",
+
+    "fo.tag": "Setiap jemputan, dari hati.", "fo.links": "Pautan pantas", "fo.contact": "Hubungi kami",
+    "fo.follow": "Ikuti kami", "fo.wa": "WhatsApp kami",
+    "fo.copy": "© 2026 Undangan Hati. Dibuat dengan ❤️ di Malaysia.",
+
+    "ui.prev": "Sebelumnya", "ui.next": "Seterusnya", "ui.wa": "Sembang di WhatsApp", "ui.top": "Kembali ke atas",
+    "ui.loading": "Menyediakan jemputan dari hati…", "ui.close": "Tutup",
+    "ui.reset": "Ulang demo", "ui.resetTip": "Kosongkan bahasa, log masuk & promo, kemudian mula semula seperti pelawat baharu",
+
+    "pm.badge": "Pengguna Baharu", "pm.off": "DISKAUN",
+    "pm.title": "Hadiah istimewa untuk anda!",
+    "pm.text": "Kali pertama di sini? Daftar sekarang untuk harga promosi: diskaun 10% bagi kad jemputan pertama anda.",
+    "pm.cta": "Daftar Sekarang", "pm.later": "Mungkin nanti", "pm.have": "Sudah ada akaun?", "pm.login": "Log masuk",
+
+
+    "ok.title": "Selamat datang, {name}!", "ok.text": "Diskaun 10% anda sudah aktif. Gunakan kod ini semasa pembayaran:",
+    "ok.copy": "Salin", "ok.copied": "Disalin!", "ok.cta": "Mula Cipta Kad"
+  },
+  en: {
+    "meta.title": "Undangan Hati · Digital Invitations, From the Heart",
+    "nav.home": "Home", "nav.how": "How It Works", "nav.templates": "Templates", "nav.events": "Events",
+    "nav.pricing": "Pricing", "nav.faq": "FAQ", "nav.cta": "Create Card", "nav.menu": "Open menu",
+    "nav.login": "Log In", "nav.loginFull": "Log In / Register", "nav.logout": "Log out", "nav.hi": "Hi, {name} 👋",
+
+    "hero.badge": "For every Malaysian celebration",
+    "hero.title": 'Digital Invitations, <span class="script">From the Heart</span>',
+    "hero.sub": "Create beautiful digital invitation cards for every Malaysian celebration in minutes. No printing, no hassle, just share.",
+    "hero.cta1": "Create Your Card", "hero.cta2": "Browse Templates", "hero.trust": "Free to try",
+
+    "inv.intro": "With grateful hearts, we warmly invite you to our celebration",
+    "inv.map": "Location", "inv.cal": "Calendar",
+    "cd.days": "Days", "cd.hours": "Hrs", "cd.mins": "Mins",
+
+    "how.eyebrow": "Easy as 1, 2, 3",
+    "how.title": 'Choose. Design. Share. <span class="script">With all your heart.</span>',
+    "how.step1": "Step 1", "how.step2": "Step 2", "how.step3": "Step 3",
+    "how.s1.t": "Choose", "how.s1.tag": "Choose with heart",
+    "how.s1.d": "Pick a template that fits your celebration, from aqiqah to wedding.",
+    "how.s2.t": "Design", "how.s2.tag": "Design with heart",
+    "how.s2.d": "Add names, date, venue, photos, colours and music. Make it truly yours.",
+    "how.s3.t": "Share", "how.s3.tag": "Share from the heart",
+    "how.s3.d": "Preview your card, then share it via WhatsApp, Instagram or a link.",
+
+    "ev.eyebrow": "For every happy moment",
+    "ev.title": 'One platform, <span class="script">every celebration</span>',
+    "ev.sub": "Malaysia is full of meaningful celebrations. Whatever yours is, we have a card for it.",
+    "ev.wedding": "Wedding", "ev.engagement": "Engagement", "ev.aqiqah": "Aqiqah", "ev.babyshower": "Baby Shower",
+    "ev.birthday": "Birthday", "ev.retirement": "Retirement", "ev.dinner": "Annual Dinner",
+    "ev.openhouse": "Open House", "ev.doa": "Doa Selamat & Tahlil", "ev.more": "More",
+
+    "kick.wedding": "Wedding Reception", "kick.engagement": "Engagement Ceremony", "kick.aqiqah": "Aqiqah Ceremony",
+    "kick.babyshower": "Baby Shower", "kick.birthday": "Birthday Party", "kick.retirement": "Retirement Celebration",
+    "kick.dinner": "Annual Dinner", "kick.openhouse": "Open House", "kick.doa": "Doa Selamat",
+
+    "tp.eyebrow": "Template collection",
+    "tp.title": 'Lovely at <span class="script">first sight</span>',
+    "tp.sub": "Every template is fully customisable. Pick one and make it yours.",
+    "tp.all": "All", "tp.use": "Use This Template", "tp.filter": "Filter by event",
+
+    "fe.eyebrow": "Why Undangan Hati?",
+    "fe.title": 'Everything you need, <span class="script">in one card</span>',
+    "fe.f1.t": "Easy & Fast", "fe.f1.d": "Ready in minutes, no design skills needed.",
+    "fe.f2.t": "RSVP Tracking", "fe.f2.d": "Know who's coming and how many, right from your phone.",
+    "fe.f3.t": "WhatsApp Sharing", "fe.f3.d": "One tap and it reaches your loved ones.",
+    "fe.f4.t": "Location Map", "fe.f4.d": "Google Maps & Waze links so guests never get lost.",
+    "fe.f5.t": "Countdown Timer", "fe.f5.d": "A live countdown to your big day.",
+    "fe.f6.t": "Background Music", "fe.f6.d": "Add a favourite song to set the mood.",
+    "fe.f7.t": "Digital Money Gift", "fe.f7.d": "A QR code or bank details for guests who wish to give.",
+    "fe.f8.t": "Mobile-Friendly", "fe.f8.d": "Looks beautiful on any screen, big or small.",
+    "fe.f9.t": "Save Money & Eco-Friendly", "fe.f9.d": "No printing costs, no wasted paper.",
+    "fe.opt": "Optional",
+
+    "dm.eyebrow": "Try it now",
+    "dm.title": 'Watch your card <span class="script">come to life</span>',
+    "dm.sub": "Type the names and a date. Your card updates instantly.",
+    "dm.event": "Event type", "dm.name1": "First name", "dm.name2": "Second name (optional)",
+    "dm.date": "Event date", "dm.theme": "Colour theme",
+    "dm.note": "This is just a preview. Your full card can include photos, music and RSVP.",
+    "dm.cta": "Continue Designing",
+    "dm.days": "{n} days to go", "dm.today": "It's today! 🎉", "dm.past": "This date has passed", "dm.nodate": "Pick your event date",
+    "theme.rose": "Rose", "theme.sage": "Sage", "theme.gold": "Gold",
+
+    "pr.eyebrow": "Friendly pricing",
+    "pr.title": 'Choose your <span class="script">package</span>',
+    "pr.sub": "Pay once per card. Pick the one that suits your celebration best.",
+    "pr.per": "/ card", "pr.popular": "Most Popular", "pr.choose": "Choose Plan",
+    "pr.basic": "Basic", "pr.basic.d": "For small, simple gatherings",
+    "pr.basic.1": "Basic templates", "pr.basic.2": "Names, date & venue", "pr.basic.3": "Google Maps & Waze links",
+    "pr.basic.4": "WhatsApp sharing", "pr.basic.5": "Online for 30 days",
+    "pr.prem": "Premium", "pr.prem.d": "Our most-loved choice",
+    "pr.prem.1": "All templates", "pr.prem.2": "RSVP tracking", "pr.prem.3": "Countdown & background music",
+    "pr.prem.4": "Photo gallery", "pr.prem.5": "Digital money gift", "pr.prem.6": "Online for 6 months",
+    "pr.excl": "Exclusive", "pr.excl.d": "For your most special day",
+    "pr.excl.1": "Everything in Premium", "pr.excl.2": "Custom design by our designers", "pr.excl.3": "Custom link name",
+    "pr.excl.4": "Priority support", "pr.excl.5": "Online for 1 year",
+
+    "ts.eyebrow": "Kind words",
+    "ts.title": 'From heart <span class="script">to heart</span>',
+    "ts.placeholder": "Sample reviews only. To be replaced with real customer reviews before launch.",
+    "ts.tag": "Sample",
+    "ts.1": "All our guests loved the card! RSVP was so easy, no more counting by hand.",
+    "ts.2": "Done in 10 minutes. Shared straight to the family WhatsApp group.",
+    "ts.3": "Our baby's aqiqah card was so cute. Everyone asked where we made it.",
+    "ts.4": "A sweet way to invite colleagues to my father's retirement party.",
+    "ts.5": "Saved printing costs for 300 staff. The location map really helped.",
+
+    "fq.eyebrow": "Got questions?",
+    "fq.title": 'Frequently asked <span class="script">questions</span>',
+    "fq.1.q": "How do I share my card?",
+    "fq.1.a": "Every card gets its own link. Tap Share to send it straight to WhatsApp, Instagram or Facebook, or copy the link.",
+    "fq.2.q": "Can guests RSVP?",
+    "fq.2.a": "Yes. Guests enter their name and party size right on the card. You see the full list in your dashboard.",
+    "fq.3.q": "Can I edit after sharing?",
+    "fq.3.a": "Yes. Changes update instantly on the same link, so there's no need to resend.",
+    "fq.4.q": "How long does my card stay online?",
+    "fq.4.a": "It depends on your plan: 30 days for Basic, 6 months for Premium and 1 year for Exclusive.",
+    "fq.5.q": "What payment methods are accepted?",
+    "fq.5.a": "We accept FPX online banking, e-wallets like Touch 'n Go and GrabPay, and debit and credit cards.",
+    "fq.6.q": "Can I try before paying?",
+    "fq.6.a": "Of course. Design and preview your card for free. You only pay when you're ready to share.",
+
+    "cta.title": 'Ready to invite <span class="script">from the heart?</span>',
+    "cta.sub": "Your loved ones are waiting. Create your invitation today.",
+    "cta.btn": "Create Your Card Now",
+
+    "fo.tag": "Every invitation, from the heart.", "fo.links": "Quick links", "fo.contact": "Contact us",
+    "fo.follow": "Follow us", "fo.wa": "WhatsApp us",
+    "fo.copy": "© 2026 Undangan Hati. Made with ❤️ in Malaysia.",
+
+    "ui.prev": "Previous", "ui.next": "Next", "ui.wa": "Chat on WhatsApp", "ui.top": "Back to top",
+    "ui.loading": "Preparing invitations from the heart…", "ui.close": "Close",
+    "ui.reset": "Reset demo", "ui.resetTip": "Clear language, login & promo, then start again as a new visitor",
+
+    "pm.badge": "First-Timer", "pm.off": "OFF",
+    "pm.title": "A special gift for you!",
+    "pm.text": "First time here? Register now for the promo price: 10% off your first invitation card.",
+    "pm.cta": "Register Now", "pm.later": "Maybe later", "pm.have": "Already have an account?", "pm.login": "Log in",
+
+
+    "ok.title": "Welcome, {name}!", "ok.text": "Your 10% discount is active. Use this code at checkout:",
+    "ok.copy": "Copy", "ok.copied": "Copied!", "ok.cta": "Start Creating"
+  }
+};
+
+/* =========================================================
+   CONTENT DATA (text comes from I18N keys)
+   ========================================================= */
+const EVENTS = [
+  { id:"wedding",    ico:"💍", c:"var(--blush-soft)" },
+  { id:"engagement", ico:"💝", c:"var(--lav-soft)" },
+  { id:"aqiqah",     ico:"🌙", c:"var(--sage-soft)" },
+  { id:"babyshower", ico:"🍼", c:"var(--sky-soft)" },
+  { id:"birthday",   ico:"🎂", c:"var(--gold-soft)" },
+  { id:"retirement", ico:"🌅", c:"var(--blush-soft)" },
+  { id:"dinner",     ico:"🥂", c:"var(--lav-soft)" },
+  { id:"openhouse",  ico:"🏡", c:"var(--sage-soft)" },
+  { id:"doa",        ico:"🤲", c:"var(--gold-soft)" },
+  { id:"more",       ico:"✨", c:"var(--sky-soft)" }
+];
+
+const TEMPLATES = [
+  { name:"Mawar Klasik",   ev:"wedding",    n1:"Aisyah",  n2:"Danial", orn:"✿ ❀ ✿", bg:"linear-gradient(165deg,#FFF9F5,#FBDCE3)", fg:"#7C1E3A", ac:"#C9973F", theme:"rose" },
+  { name:"Songket Emas",   ev:"wedding",    n1:"Farah",   n2:"Imran",  orn:"✦ ✧ ✦", bg:"linear-gradient(165deg,#7C1E3A,#4E1226)", fg:"#F6EAD0", ac:"#D4A857", theme:"gold", cls:"songket" },
+  { name:"Cincin Rindu",   ev:"engagement", n1:"Liyana",  n2:"Haikal", orn:"♡ ♡ ♡", bg:"linear-gradient(170deg,#FDEDF0,#F4BFCB)", fg:"#9E2A4B", ac:"#B8863A", theme:"rose" },
+  { name:"Bintang Kecil",  ev:"aqiqah",     n1:"Nur Nayla", n2:"",     orn:"☾ ✧ ✧", bg:"linear-gradient(170deg,#F6F9F1,#CFDDC3)", fg:"#3E5A35", ac:"#B48A3C", theme:"sage" },
+  { name:"Awan Gebu",      ev:"babyshower", n1:"Baby Adam", n2:"",     orn:"☁ ♡ ☁", bg:"linear-gradient(170deg,#EAF2FB,#FBE3EA)", fg:"#4A5F86", ac:"#C08AA0", theme:"rose" },
+  { name:"Belon Ceria",    ev:"birthday",   n1:"Mei Ling", n2:"",      orn:"✺ ✺ ✺", bg:"linear-gradient(170deg,#FFF4DC,#F9D3DC)", fg:"#9E2A4B", ac:"#C9973F", theme:"rose" },
+  { name:"Senja Bahagia",  ev:"retirement", n1:"Encik Rahman", n2:"",  orn:"☀ ✦ ☀", bg:"linear-gradient(180deg,#FBE9CF,#EFC3A8)", fg:"#6B3B22", ac:"#A86F2E", theme:"gold" },
+  { name:"Malam Gemilang", ev:"dinner",     n1:"Malam Anugerah", n2:"", orn:"✧ ✦ ✧", bg:"linear-gradient(170deg,#1F2A44,#3A2A50)", fg:"#F6EAD0", ac:"#D4A857", theme:"gold" },
+  { name:"Pelita Raya",    ev:"openhouse",  n1:"Keluarga Ismail", n2:"", orn:"✺ ✦ ✺", bg:"linear-gradient(170deg,#1F4A3A,#2F6B52)", fg:"#F6EAD0", ac:"#D4A857", theme:"sage", cls:"songket" },
+  { name:"Kasih Doa",      ev:"doa",        n1:"Keluarga Ahmad", n2:"", orn:"☾ ✧ ☾", bg:"linear-gradient(170deg,#FBF6EC,#E1EAD8)", fg:"#3E5A35", ac:"#B48A3C", theme:"sage" }
+];
+
+const FEATURES = [
+  { k:"f1", ico:"⚡", c:"var(--gold-soft)" }, { k:"f2", ico:"📋", c:"var(--blush-soft)" }, { k:"f3", ico:"💬", c:"var(--sage-soft)" },
+  { k:"f4", ico:"📍", c:"var(--blush-soft)" }, { k:"f5", ico:"⏳", c:"var(--lav-soft)" },  { k:"f6", ico:"🎵", c:"var(--sky-soft)" },
+  { k:"f7", ico:"🎁", c:"var(--gold-soft)", opt:true }, { k:"f8", ico:"📱", c:"var(--sky-soft)" }, { k:"f9", ico:"🌿", c:"var(--sage-soft)" }
+];
+
+/* Placeholder prices: change "RM XX" here */
+const PLANS = [
+  { k:"basic", ico:"🌸", price:"RM XX", items:5 },
+  { k:"prem",  ico:"💖", price:"RM XX", items:6, popular:true },
+  { k:"excl",  ico:"👑", price:"RM XX", items:5 }
+];
+
+/* PLACEHOLDER testimonials: replace with real customer reviews before launch */
+const TESTIMONIALS = [
+  { k:"ts.1", name:"Nur Aisyah", ev:"wedding",    c:"var(--blush-soft)" },
+  { k:"ts.2", name:"Mei Ling",   ev:"birthday",   c:"var(--gold-soft)" },
+  { k:"ts.3", name:"Hafiz",      ev:"aqiqah",     c:"var(--sage-soft)" },
+  { k:"ts.4", name:"Priya",      ev:"retirement", c:"var(--lav-soft)" },
+  { k:"ts.5", name:"Kamal",      ev:"dinner",     c:"var(--sky-soft)" }
+];
+
+const FAQS = 6;
+const HERO_EVENT_DATE = "2027-06-12T11:00:00";
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+};
+const session = {
+  get(k){ try { return sessionStorage.getItem(k); } catch(e){ return null; } },
+  set(k,v){ try { sessionStorage.setItem(k,v); } catch(e){} }
+};
+const firstVisit = store.get('uh-lang') === null;      // never chose a language on this device
+let lang = store.get('uh-lang') === 'en' ? 'en' : 'bm';
+const wait = ms => new Promise(r => setTimeout(r, reduceMotion ? Math.min(ms, 150) : ms));
+
+/* Small loader over one element; returns a function that removes it */
+function showLocal(el){
+  const ov = document.createElement('div');
+  ov.className = 'local-loader';
+  ov.setAttribute('role', 'status');
+  ov.innerHTML = '<svg class="ll-heart" aria-hidden="true"><use href="#i-heart"/></svg><div class="ll-dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="sr-only">' + t('ui.loading') + '</span>';
+  el.appendChild(ov);
+  return () => { ov.classList.add('out'); setTimeout(() => ov.remove(), 250); };
+}
+const t = (key) => (I18N[lang][key] ?? I18N.bm[key] ?? key);
+
+/* =========================================================
+   RENDER REPEATING SECTIONS
+   ========================================================= */
+function renderEvents(){
+  $('#eventsGrid').innerHTML = EVENTS.map((e,i) => `
+    <button type="button" class="ev-card reveal" style="--c:${e.c};--d:${(i%5)*0.06}s" data-ev="${e.id}">
+      <span class="ev-ico" aria-hidden="true">${e.ico}</span>
+      <span data-i18n="ev.${e.id}"></span>
+    </button>`).join('');
+}
+
+function renderTemplates(){
+  const evs = [...new Set(TEMPLATES.map(x => x.ev))];
+  $('#chips').innerHTML =
+    `<button type="button" class="chip" data-filter="all" aria-pressed="true" data-i18n="tp.all"></button>` +
+    evs.map(ev => `<button type="button" class="chip" data-filter="${ev}" aria-pressed="false" data-i18n="ev.${ev}"></button>`).join('');
+
+  $('#tplTrack').innerHTML = TEMPLATES.map((x,i) => `
+    <article class="tpl-item" data-ev="${x.ev}">
+      <div class="tpl ${x.cls||''}" style="--bg:${x.bg};--fg:${x.fg};--ac:${x.ac}">
+        <div class="tpl-inner">
+          <div class="tpl-orn" aria-hidden="true">${x.orn}</div>
+          <div class="tpl-kick" data-i18n="kick.${x.ev}"></div>
+          <div class="tpl-names">${x.n1}${x.n2 ? ' &amp; ' + x.n2 : ''}</div>
+          <div class="tpl-line"></div>
+          <div class="tpl-date">12 · 06 · 2027</div>
+        </div>
+        <button type="button" class="btn btn-primary tpl-use" data-tpl="${i}" data-i18n="tp.use"></button>
+      </div>
+      <div class="tpl-meta"><strong>${x.name}</strong><span data-i18n="ev.${x.ev}"></span></div>
+    </article>`).join('');
+}
+
+function renderFeatures(){
+  $('#featGrid').innerHTML = FEATURES.map((f,i) => `
+    <article class="feat reveal" style="--d:${(i%3)*0.08}s">
+      <div class="feat-ico" style="--c:${f.c}" aria-hidden="true">${f.ico}</div>
+      <div>
+        <h3><span data-i18n="fe.${f.k}.t"></span>${f.opt ? ' <span class="opt" data-i18n="fe.opt"></span>' : ''}</h3>
+        <p data-i18n="fe.${f.k}.d"></p>
+      </div>
+    </article>`).join('');
+}
+
+function renderPricing(){
+  $('#priceGrid').innerHTML = PLANS.map((p,i) => `
+    <article class="plan reveal ${p.popular ? 'popular' : ''}" style="--d:${i*0.1}s">
+      ${p.popular ? '<span class="badge">⭐ <span data-i18n="pr.popular"></span></span>' : ''}
+      <div class="plan-ico" aria-hidden="true">${p.ico}</div>
+      <h3 data-i18n="pr.${p.k}"></h3>
+      <p class="desc" data-i18n="pr.${p.k}.d"></p>
+      <div class="price"><b>${p.price}</b><span data-i18n="pr.per"></span></div>
+      <ul>${Array.from({length:p.items}, (_,j) => `<li><svg class="icon"><use href="#i-check"/></svg><span data-i18n="pr.${p.k}.${j+1}"></span></li>`).join('')}</ul>
+      <a class="btn ${p.popular ? 'btn-primary' : 'btn-ghost'}" href="#demo" data-i18n="pr.choose"></a>
+    </article>`).join('');
+}
+
+function renderTestimonials(){
+  $('#tTrack').innerHTML = TESTIMONIALS.map(x => `
+    <article class="t-card">
+      <p class="t-quote" data-i18n="${x.k}"></p>
+      <div class="t-who">
+        <div class="avatar" style="--c:${x.c}" aria-hidden="true">${x.name.split(' ').map(w=>w[0]).join('').slice(0,2)}</div>
+        <div><b>${x.name}</b><span data-i18n="ev.${x.ev}"></span></div>
+        <span class="t-tag" data-i18n="ts.tag"></span>
+      </div>
+    </article>`).join('');
+}
+
+function renderFaq(){
+  $('#faqList').innerHTML = Array.from({length:FAQS}, (_,i) => `
+    <div class="faq-item reveal" style="--d:${i*0.05}s">
+      <button type="button" class="faq-q" aria-expanded="false" aria-controls="fa${i}" id="fq${i}">
+        <span data-i18n="fq.${i+1}.q"></span>
+        <span class="chev" aria-hidden="true"><svg class="icon"><use href="#i-down"/></svg></span>
+      </button>
+      <div class="faq-a" id="fa${i}" role="region" aria-labelledby="fq${i}"><div><p data-i18n="fq.${i+1}.a"></p></div></div>
+    </div>`).join('');
+}
+
+function renderDemoSelect(){
+  const sel = $('#dEvent'), cur = sel.value || 'wedding';
+  sel.innerHTML = EVENTS.filter(e => e.id !== 'more').map(e => `<option value="${e.id}">${t('ev.'+e.id)}</option>`).join('');
+  sel.value = cur;
+}
+
+/* =========================================================
+   LANGUAGE
+   ========================================================= */
+function swapText(){
+  document.documentElement.lang = lang === 'bm' ? 'ms' : 'en';
+  document.title = t('meta.title');
+  $$('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
+  $$('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+  $$('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  $$('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
+  $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  renderDemoSelect();
+  updateHeroDate();
+  updateDemo(false);
+  updateAuthTexts();
+}
+let langBusy = false;
+async function setLang(next, animate){
+  if (langBusy) return;
+  const changed = next !== lang;
+  lang = next; store.set('uh-lang', lang);
+  if (!changed) return;
+  if (!animate){ swapText(); return; }
+  // partial loading: toggle spinner + text skeleton while the new language "loads"
+  langBusy = true;
+  const toggle = $('.lang');
+  $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  toggle.classList.add('busy');
+  document.body.classList.add('lang-loading');
+  await wait(650);
+  swapText();
+  document.body.classList.remove('lang-loading');
+  toggle.classList.remove('busy');
+  langBusy = false;
+}
+$$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang, true)));
+
+/* =========================================================
+   DATES & COUNTDOWN
+   ========================================================= */
+function fmtDate(d){
+  return new Intl.DateTimeFormat(lang === 'bm' ? 'ms-MY' : 'en-GB', { weekday:'long', day:'numeric', month:'long', year:'numeric' }).format(d);
+}
+function updateHeroDate(){ $('#heroDate').textContent = fmtDate(new Date(HERO_EVENT_DATE)); }
+function tickCountdown(){
+  let diff = Math.max(0, new Date(HERO_EVENT_DATE) - new Date());
+  const d = Math.floor(diff / 864e5); diff -= d * 864e5;
+  const h = Math.floor(diff / 36e5);  diff -= h * 36e5;
+  const m = Math.floor(diff / 6e4);
+  $('#cdD').textContent = d; $('#cdH').textContent = String(h).padStart(2,'0'); $('#cdM').textContent = String(m).padStart(2,'0');
+}
+
+/* =========================================================
+   LIVE DEMO
+   ========================================================= */
+function updateDemo(animate = true){
+  const ev = $('#dEvent').value || 'wedding';
+  const n1 = $('#dName1').value.trim() || (lang === 'bm' ? 'Nama' : 'Name');
+  const n2 = $('#dName2').value.trim();
+  const names = $('#pNames');
+  names.textContent = '';
+  names.append(document.createTextNode(n1));
+  if (n2){ const a = document.createElement('span'); a.className = 'amp'; a.textContent = '&'; names.append(a, document.createTextNode(n2)); }
+
+  $('#pKicker').textContent = t('kick.' + ev);
+
+  const v = $('#dDate').value;
+  const days = $('#pDays');
+  if (!v){ $('#pDate').textContent = '—'; days.textContent = t('dm.nodate'); }
+  else {
+    const [y,mo,da] = v.split('-').map(Number);
+    const date = new Date(y, mo-1, da);
+    $('#pDate').textContent = fmtDate(date);
+    const today = new Date(); today.setHours(0,0,0,0);
+    const n = Math.round((date - today) / 864e5);
+    days.textContent = n > 0 ? t('dm.days').replace('{n}', n) : n === 0 ? t('dm.today') : t('dm.past');
+  }
+  if (animate && !reduceMotion){ const c = $('#demoCard'); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); }
+}
+['#dEvent','#dName1','#dName2','#dDate'].forEach(s => $(s).addEventListener('input', () => updateDemo()));
+function setTheme(theme){
+  $('#demoInvite').dataset.theme = theme;
+  $$('.swatch').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === theme)));
+}
+$$('.swatch').forEach(b => b.addEventListener('click', () => { setTheme(b.dataset.theme); updateDemo(); }));
+
+/* =========================================================
+   INTERACTIONS
+   ========================================================= */
+function wireTemplates(){
+  const track = $('#tplTrack');
+  function filter(ev){
+    $$('.chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.filter === ev)));
+    const done = showLocal($('.carousel'));          // partial loading on the gallery only
+    $$('.tpl-item').forEach(it => { it.hidden = !(ev === 'all' || it.dataset.ev === ev); });
+    track.scrollTo({ left:0 });
+    wait(500).then(done);
+  }
+  $('#chips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) filter(c.dataset.filter); });
+  $('#tplPrev').addEventListener('click', () => track.scrollBy({ left: -track.clientWidth * .8 }));
+  $('#tplNext').addEventListener('click', () => track.scrollBy({ left:  track.clientWidth * .8 }));
+
+  // "Use this template" -> load it into the live demo
+  track.addEventListener('click', e => {
+    const b = e.target.closest('.tpl-use'); if (!b) return;
+    const x = TEMPLATES[+b.dataset.tpl];
+    $('#demo').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+    const done = showLocal($('#demoCard'));          // partial loading on the preview card only
+    wait(800).then(() => {
+      $('#dEvent').value = x.ev; $('#dName1').value = x.n1; $('#dName2').value = x.n2;
+      setTheme(x.theme); updateDemo(); done();
+    });
+  });
+
+  // Event cards -> filter templates
+  $('#eventsGrid').addEventListener('click', e => {
+    const c = e.target.closest('.ev-card'); if (!c) return;
+    const ev = c.dataset.ev;
+    filter(TEMPLATES.some(x => x.ev === ev) ? ev : 'all');
+    $('#templat').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
+}
+
+function wireTestimonials(){
+  const tr = $('#tTrack');
+  $('#tPrev').addEventListener('click', () => tr.scrollBy({ left: -tr.clientWidth * .8 }));
+  $('#tNext').addEventListener('click', () => tr.scrollBy({ left:  tr.clientWidth * .8 }));
+}
+
+function wireFaq(){
+  $('#faqList').addEventListener('click', e => {
+    const q = e.target.closest('.faq-q'); if (!q) return;
+    const item = q.parentElement, open = !item.classList.contains('open');
+    $$('.faq-item.open').forEach(o => { o.classList.remove('open'); o.querySelector('.faq-q').setAttribute('aria-expanded','false'); });
+    if (open){ item.classList.add('open'); q.setAttribute('aria-expanded','true'); }
+  });
+}
+
+function wireNav(){
+  const nav = $('#nav'), burger = $('.burger'), menu = $('#mobileMenu'), top = $('#topFab');
+  const closeMenu = () => { menu.classList.remove('open'); burger.setAttribute('aria-expanded','false'); };
+  burger.addEventListener('click', () => {
+    const open = !menu.classList.contains('open');
+    menu.classList.toggle('open', open); burger.setAttribute('aria-expanded', String(open));
+  });
+  menu.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+  document.addEventListener('click', e => { if (!nav.contains(e.target)) closeMenu(); });
+
+  top.addEventListener('click', () => window.scrollTo({ top:0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+
+  // parallax targets
+  const par = $$('[data-speed]');
+  let ticking = false;
+  function onScroll(){
+    const y = window.scrollY;
+    nav.classList.toggle('scrolled', y > 24);
+    top.classList.toggle('show', y > 700);
+    if (!reduceMotion && y < 1000) par.forEach(el => { el.style.transform = `translate3d(0, ${y * parseFloat(el.dataset.speed)}px, 0)`; });
+    ticking = false;
+  }
+  window.addEventListener('scroll', () => { if (!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, { passive:true });
+  onScroll();
+
+  // highlight active section
+  const links = $$('.nav-links a, .mobile-menu a:not(.btn)');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      const id = en.target.id;
+      const map = { ciri:'templat', demo:'harga', ulasan:'harga' }; // sections without own nav item
+      const target = links.some(a => a.getAttribute('href') === '#' + id) ? id : map[id];
+      if (target) links.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + target));
+    });
+  }, { rootMargin:'-45% 0px -50% 0px' });
+  $$('main section[id]').forEach(s => io.observe(s));
+}
+
+function wireReveal(){
+  const els = $$('.reveal, .reveal-path');
+  if (reduceMotion || !('IntersectionObserver' in window)){ els.forEach(e => e.classList.add('in')); return; }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold:.14, rootMargin:'0px 0px -40px 0px' });
+  els.forEach(e => io.observe(e));
+}
+
+function risingHearts(){
+  if (reduceMotion) return;
+  const box = $('#ctaBox');
+  for (let i = 0; i < 14; i++){
+    const s = document.createElement('span');
+    const size = 14 + Math.random() * 26;
+    s.className = 'rise';
+    s.setAttribute('aria-hidden','true');
+    s.style.cssText = `left:${Math.random()*100}%;width:${size}px;height:${size}px;animation-duration:${7+Math.random()*7}s;animation-delay:${-Math.random()*12}s`;
+    s.innerHTML = '<svg><use href="#i-heart"/></svg>';
+    box.appendChild(s);
+  }
+}
+
+/* =========================================================
+   MOCK AUTH (replace with real login later)
+   ========================================================= */
+function getAuth(){
+  for (const st of [() => localStorage, () => sessionStorage]){
+    try { const a = JSON.parse(st().getItem('uh-auth')); if (a) return a; } catch(e){}
+  }
+  return null;
+}
+function clearAuth(){ try { localStorage.removeItem('uh-auth'); sessionStorage.removeItem('uh-auth'); } catch(e){} }
+function updateAuthTexts(){
+  const a = getAuth();
+  $('#mt-success').textContent = t('ok.title').replace('{name}', (a && a.name) || '');
+  $$('[data-auth="out"]').forEach(el => { el.hidden = !!a; });
+  $$('[data-auth="in"]').forEach(el => { el.hidden = !a; });
+  if (a){
+    const initials = a.name.split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase();
+    $$('.user-av').forEach(el => { el.textContent = initials; });
+    $$('.user-name').forEach(el => { el.textContent = a.name; });
+    $$('.user-hi').forEach(el => { el.textContent = t('nav.hi').replace('{name}', a.name); });
+  }
+}
+function wireAuth(){
+  const chip = $('.user-chip'), menu = $('#userMenu');
+  const close = () => { menu.hidden = true; chip.setAttribute('aria-expanded', 'false'); };
+  chip.addEventListener('click', e => { e.stopPropagation(); const open = menu.hidden; menu.hidden = !open; chip.setAttribute('aria-expanded', String(open)); });
+  document.addEventListener('click', e => { if (!e.target.closest('.user')) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  $$('[data-logout]').forEach(b => b.addEventListener('click', async () => {
+    const done = showLocal($('#nav'));
+    await wait(600);
+    clearAuth(); close(); updateAuthTexts(); done();
+  }));
+}
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+const modal = $('#modal'), mCard = $('.modal-card');
+let lastFocus = null, modalResolve = null, hideTimer = null;
+const focusables = () => $$('.m-view:not([hidden]) :is(button, a, input, select), .m-close', mCard).filter(el => el.offsetParent !== null);
+
+function showView(view){
+  $$('.m-view', modal).forEach(v => { v.hidden = v.dataset.view !== view; });
+  mCard.dataset.view = view;
+  mCard.setAttribute('aria-labelledby', 'mt-' + view);
+  setTimeout(() => { const f = focusables(); (f.find(el => !el.classList.contains('m-close')) || f[0])?.focus(); }, 60);
+}
+function openModal(view){
+  return new Promise(resolve => {
+    modalResolve = resolve;
+    clearTimeout(hideTimer);
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    showView(view);
+    requestAnimationFrame(() => requestAnimationFrame(() => modal.classList.add('open')));
+  });
+}
+function closeModal(result){
+  modal.classList.remove('open');
+  document.body.classList.remove('modal-open');
+  hideTimer = setTimeout(() => { modal.hidden = true; }, 350);
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+  if (modalResolve){ const r = modalResolve; modalResolve = null; r(result); }
+}
+
+function wireModal(){
+  modal.addEventListener('click', e => {
+    const dis = e.target.closest('[data-dismiss]');
+    if (dis && mCard.dataset.view !== 'lang'){ closeModal('dismissed'); return; }  // href="#demo" links still scroll
+    const pick = e.target.closest('[data-pick]');
+    if (pick) closeModal(pick.dataset.pick);
+  });
+  document.addEventListener('keydown', e => {
+    if (modal.hidden) return;
+    if (e.key === 'Escape' && mCard.dataset.view !== 'lang') closeModal('dismissed');
+    if (e.key === 'Tab'){
+      const f = focusables(); if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
+  });
+
+  $('#copyCode').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('#promoCode').textContent); } catch(e){}
+    const b = $('#copyCode'); b.textContent = t('ok.copied');
+    setTimeout(() => { b.textContent = t('ok.copy'); }, 1600);
+  });
+}
+
+/* =========================================================
+   PAGE LOADER
+   ========================================================= */
+const T0 = performance.now();
+const loader = $('#pageLoader');
+function hidePageLoader(){ loader.classList.add('done'); }
+function showPageLoader(){ loader.classList.remove('done'); }
+
+// Moving to another page on this site -> full page loader first
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href]');
+  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  if (a.target === '_blank' || a.hasAttribute('download')) return;
+  const url = new URL(a.href, location.href);
+  if (url.origin !== location.origin) return;
+  if (url.pathname === location.pathname && url.search === location.search) return;  // same page (#section)
+  e.preventDefault();
+  showPageLoader();
+  setTimeout(() => { location.href = url.href; }, reduceMotion ? 0 : 450);
+});
+window.addEventListener('pageshow', e => { if (e.persisted) hidePageLoader(); });  // back button
+
+// MOCKUP ONLY: forget language, login & promo, then replay as a first-time visitor
+$('#demoReset').addEventListener('click', () => {
+  try {
+    ['uh-lang', 'uh-auth'].forEach(k => localStorage.removeItem(k));
+    ['uh-auth', 'uh-promo-seen'].forEach(k => sessionStorage.removeItem(k));
+  } catch(e){}
+  showPageLoader();
+  setTimeout(() => { location.href = location.pathname; }, reduceMotion ? 0 : 450);
+});
+
+async function welcomeFlow(){
+  // 0) just registered on /account -> show the 10% code
+  if (new URLSearchParams(location.search).has('welcome')){
+    history.replaceState(null, '', location.pathname + location.hash);
+    if (getAuth()){ await openModal('success'); return; }
+  }
+  // 1) first time on this device -> choose language
+  if (firstVisit){
+    const picked = await openModal('lang');
+    await wait(250);
+    if (picked === 'bm' || picked === 'en'){
+      if (picked === lang) store.set('uh-lang', lang);
+      else await setLang(picked, true);
+    }
+    await wait(350);
+  }
+  // 2) not logged in -> first-timer promo (once per browser session)
+  if (!getAuth() && !session.get('uh-promo-seen')){
+    session.set('uh-promo-seen', '1');
+    await openModal('promo');
+  }
+}
+
+/* =========================================================
+   INIT
+   ========================================================= */
+renderEvents(); renderTemplates(); renderFeatures(); renderPricing(); renderTestimonials(); renderFaq();
+swapText();
+tickCountdown(); setInterval(tickCountdown, 30000);
+wireTemplates(); wireTestimonials(); wireFaq(); wireNav(); wireReveal(); risingHearts(); wireModal(); wireAuth();
+
+let started = false;
+function finishLoading(){
+  if (started) return; started = true;
+  const left = Math.max(0, 1200 - (performance.now() - T0));   // keep loader visible long enough to feel smooth
+  setTimeout(() => { hidePageLoader(); setTimeout(welcomeFlow, 450); }, reduceMotion ? 0 : left);
+}
+if (document.readyState === 'complete') finishLoading();
+else window.addEventListener('load', finishLoading);
+setTimeout(finishLoading, 4000);   // never get stuck if a font is slow
+</script>
+</body>
+</html>
