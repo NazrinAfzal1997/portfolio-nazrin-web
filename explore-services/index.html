@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Explore My Work</title>
-<meta name="description" content="Links to Nazrin Afzal's portfolio and the Tazkirah Hati Kita pages.">
+<meta name="description" content="Links to Nazrin Afzal's portfolio, the Tazkirah Hati Kita pages and the Undangan Hati project.">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" sizes="32x32" href="/explore-services/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/explore-services/favicon-192.png">
@@ -325,6 +325,10 @@ main{ position:relative; width:100%; max-width:440px; }
 
   /* portfolio card: keep the essentials only */
   .biz-link .tag, .desc-sub, .chips{ display:none; }
+  /* project card: keep the "Preview" tag (not launched yet), drop the footer caption */
+  #projects .tag{ display:inline-flex; }
+  #projects .handle{ display:none; }
+  #projects .visit{ margin-left:auto; }
   .biz-foot:has(.reach .sep){ flex-wrap:wrap; row-gap:6px; }
 
   /* social: no box around the box, just the business card + a clean list */
@@ -446,6 +450,50 @@ main{ position:relative; width:100%; max-width:440px; }
   .link, .arrow{ transition:none; }
   .link:hover, .biz-link:hover{ transform:none; }
 }
+/* ---------- confirm modal (before opening a project in a new tab) ---------- */
+.confirm{
+  width:min(400px, calc(100% - 32px));
+  margin:auto; padding:28px 26px 22px;
+  border:1px solid var(--gold-dim); border-radius:18px;
+  color:var(--ink-body);
+  background:
+    radial-gradient(90% 70% at 0% 0%, rgba(212,175,55,.12), transparent 60%),
+    linear-gradient(160deg, #1D1A15, #0F0D0A);
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.95), 0 0 60px -30px rgba(212,175,55,.4);
+}
+.confirm::backdrop{ background:rgba(5,4,3,.72); backdrop-filter:blur(3px); }
+.confirm[open]{ animation:pop 260ms var(--ease); }
+.confirm[open]::backdrop{ animation:fadein 260ms var(--ease); }
+@keyframes pop{ from{ opacity:0; transform:translateY(10px) scale(.97); } }
+@keyframes fadein{ from{ opacity:0; } }
+.confirm-icon{
+  width:44px; height:44px; border-radius:12px; margin-bottom:16px;
+  display:grid; place-items:center; color:#0B0A08;
+  background:linear-gradient(140deg, #E6C65A, var(--gold) 45%, #A8871F);
+  box-shadow:0 8px 22px -8px rgba(212,175,55,.6);
+}
+.confirm-icon svg{ width:20px; height:20px; }
+.confirm h2{ font-family:var(--font-display); font-weight:600; color:var(--ink); font-size:1.15rem; }
+.confirm p{ margin-top:8px; font-size:.9rem; line-height:1.55; }
+.confirm-actions{ display:flex; justify-content:flex-end; gap:10px; margin-top:24px; }
+.btn-ghost, .btn-gold{
+  padding:10px 18px; border-radius:999px; cursor:pointer;
+  font-family:var(--font-display); font-size:.88rem; font-weight:600;
+  transition:background 250ms var(--ease), color 250ms var(--ease), border-color 250ms var(--ease), box-shadow 250ms var(--ease);
+}
+.btn-ghost{ background:transparent; color:var(--ink); border:1px solid rgba(212,175,55,.3); }
+.btn-ghost:hover{ border-color:var(--gold-dim); color:var(--gold); background:rgba(212,175,55,.08); }
+.btn-gold{
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--gold); color:#0B0A08; border:1px solid var(--gold);
+  box-shadow:0 8px 22px -8px rgba(212,175,55,.65);
+}
+.btn-gold:hover{ background:#E6C65A; box-shadow:0 10px 28px -8px rgba(212,175,55,.85); }
+.btn-gold svg{ width:15px; height:15px; }
+.btn-ghost:focus-visible, .btn-gold:focus-visible{ border-radius:999px; }
+@media (prefers-reduced-motion: reduce){
+  .confirm[open], .confirm[open]::backdrop{ animation:none; }
+}
 </style>
 </head>
 <body>
@@ -462,6 +510,7 @@ main{ position:relative; width:100%; max-width:440px; }
   <div class="tabs fade" role="tablist" aria-label="Sections" style="animation-delay:80ms">
     <button class="tab" role="tab" id="tab-portfolio" aria-controls="portfolio" aria-selected="true">Portfolio</button>
     <button class="tab" role="tab" id="tab-tazkirah" aria-controls="tazkirah" aria-selected="false">Social Media</button>
+    <button class="tab" role="tab" id="tab-projects" aria-controls="projects" aria-selected="false">Projects</button>
   </div>
   <div class="stage">
   <div class="deck" id="deck">
@@ -558,11 +607,55 @@ main{ position:relative; width:100%; max-width:440px; }
       </ul>
     </div>
   </section>
+
+  <section class="group fade" id="projects" role="tabpanel" aria-labelledby="tab-projects" style="animation-delay:320ms">
+    <h2 class="label"><span>//</span> Projects</h2>
+    <a class="bizcard biz-link" href="/undangan-hati/" target="_blank" rel="noopener" data-confirm-new-tab aria-label="View Undangan Hati project (opens in a new tab)">
+      <div class="brand">
+        <span class="monogram monogram-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+        </span>
+        <div class="brand-text">
+          <h3>Undangan Hati</h3>
+          <span class="tag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5" fill="currentColor" stroke="none"/></svg>
+            Preview · In development
+          </span>
+        </div>
+      </div>
+      <p class="desc"><span lang="ms">Reka, pratonton dan kongsi kad jemputan digital untuk majlis anda.</span><span class="desc-en">Design, preview and share digital invitation cards for your events.</span></p>
+      <p class="desc-sub">A product I'm designing and building: templates, card editor, guest RSVP and share links.</p>
+      <ul class="chips" aria-label="Event types">
+        <li>Perkahwinan</li><li>Akikah</li><li>Persaraan</li><li>RSVP</li>
+      </ul>
+      <div class="biz-rule" aria-hidden="true"></div>
+      <div class="biz-foot">
+        <span class="handle">Kad Jemputan Digital</span>
+        <span class="visit">View project
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </span>
+      </div>
+    </a>
+  </section>
   </div>
   </div>
   </div>
   </div>
 </main>
+
+<dialog class="confirm" id="confirmNewTab" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+  <div class="confirm-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg>
+  </div>
+  <h2 id="confirmTitle">Open in a new tab?</h2>
+  <p id="confirmText">This project will open in a new tab. Are you sure you want to open it?</p>
+  <div class="confirm-actions">
+    <button type="button" class="btn-ghost" data-cancel>Cancel</button>
+    <button type="button" class="btn-gold" data-ok>Yes, open it
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+    </button>
+  </div>
+</dialog>
 
 <script>
 /* background follower-growth graphs, one per tile */
@@ -688,7 +781,34 @@ main{ position:relative; width:100%; max-width:440px; }
     });
   });
 
-  select(location.hash.slice(1) === 'tazkirah' ? 'tazkirah' : 'portfolio');
+  var start = location.hash.slice(1);
+  select(tabs.some(function(t){ return t.getAttribute('aria-controls') === start; }) ? start : 'portfolio');
+})();
+</script>
+<script>
+/* ask before opening a project in a new tab */
+(function(){
+  var dlg = document.getElementById('confirmNewTab');
+  if (!dlg || !dlg.showModal) return;          // very old browsers: the link just opens in a new tab
+  var href = null;
+
+  Array.prototype.forEach.call(document.querySelectorAll('a[data-confirm-new-tab]'), function(a){
+    a.addEventListener('click', function(e){
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;   // user already chose how to open it
+      e.preventDefault();
+      href = a.href;
+      dlg.showModal();
+      dlg.querySelector('[data-ok]').focus();
+    });
+  });
+
+  dlg.querySelector('[data-ok]').addEventListener('click', function(){
+    if (href) window.open(href, '_blank', 'noopener');
+    dlg.close();
+  });
+  dlg.querySelector('[data-cancel]').addEventListener('click', function(){ dlg.close(); });
+  dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });   // click on backdrop
+  dlg.addEventListener('close', function(){ href = null; });
 })();
 </script>
 </body>
