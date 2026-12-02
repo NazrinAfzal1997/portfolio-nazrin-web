@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urus Majlis · Undangan Hati</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFF8F3">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='3' y='12' width='34' height='23' rx='5' fill='%23F7C6CE' stroke='%239E2A4B' stroke-width='2.2'/%3E%3Cpath d='M4.5 14 20 25 35.5 14' fill='none' stroke='%239E2A4B' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M20 19C13.5 14 11.5 7.5 16 6.2c2-.5 3.5.8 4 2.2.5-1.4 2-2.7 4-2.2 4.5 1.3 2.5 7.8-4 12.8Z' fill='%239E2A4B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/core.css">
+<link rel="stylesheet" href="../assets/card.css">
+<style>
+.back{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-size:13.5px;font-weight:600;text-decoration:none}
+.back .icon{width:16px;height:16px}
+
+/* event header */
+.ehead{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:14px 0 22px}
+.ehead .uc-mini{--k:.36}
+.ehead .tx{flex:1;min-width:220px}
+.ehead h1{font-size:clamp(26px,4.4vw,38px);margin-top:4px}
+.ehead .meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:13.5px;color:var(--muted)}
+.ehead .meta span{display:inline-flex;align-items:center;gap:5px}
+.ehead .meta .icon{width:14px;height:14px}
+.count{font-weight:600;color:var(--rose)}
+.ehead .acts{display:flex;gap:8px;flex-wrap:wrap}
+
+/* budget */
+.budget{margin-bottom:18px}
+.bnums{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 18px}
+@media (min-width:760px){ .bnums{grid-template-columns:repeat(4,1fr)} }
+.bnum span{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
+.bnum b{display:block;font-family:var(--f-serif);font-size:clamp(20px,3vw,26px);line-height:1.2;font-variant-numeric:lining-nums;margin-top:2px}
+.bnum.paid b{color:var(--ok)}
+.bnum.bal b{color:var(--rose)}
+.bedit{border:0;background:var(--blush-soft);color:var(--rose);border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:600}
+.bar{height:10px;border-radius:999px;background:#F3E6E9;overflow:hidden;margin-top:18px}
+.bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--ok),#7DBA86);transition:width .6s ease}
+.bline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:var(--muted)}
+.bline .warn{color:var(--err);font-weight:600}
+.bline .okk{color:#2F6B3A;font-weight:600}
+
+/* reminders */
+.due{margin-bottom:22px;border-color:rgba(212,168,87,.55);background:linear-gradient(180deg,#FFFBF2,#fff)}
+.due h2{font-size:18px;display:flex;align-items:center;gap:8px}
+.drow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0}
+.drow + .drow{border-top:1px solid rgba(158,42,75,.08)}
+.drow .who{flex:1;min-width:180px}
+.drow .who b{display:block;font-size:14.5px}
+.drow .who small{color:var(--muted);font-size:12.5px}
+.drow .amt{font-family:var(--f-serif);font-size:18px;font-variant-numeric:lining-nums}
+.badge-err{background:#FCE8E6;color:var(--err)}
+
+/* tabs */
+.ptabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--white);border:1px solid var(--line);width:max-content;max-width:100%;margin-bottom:18px}
+.ptabs button{border:0;background:none;padding:9px 20px;border-radius:999px;font-weight:600;font-size:14px;color:var(--muted);white-space:nowrap}
+.ptabs button[aria-selected="true"]{background:var(--rose);color:#fff}
+.ptabs .n{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:999px;background:rgba(0,0,0,.08);font-size:11.5px}
+.ptabs button[aria-selected="true"] .n{background:rgba(255,255,255,.25)}
+.view{position:relative;min-height:200px;padding-bottom:90px}
+@media (max-width:560px){
+  .ptabs{width:100%}
+  .ptabs button{flex:1;padding:9px 8px;font-size:13px}
+  .vbar{flex-wrap:wrap}
+  .vbar .chips{order:2;flex-basis:100%}
+  .vbar .btn{margin-left:auto}
+  .ehead{gap:14px}
+}
+
+/* vendors */
+.vbar{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.vbar .chips{flex:1;min-width:0}
+.vbar .btn{flex:none}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.vcard{display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:22px;background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow-sm);cursor:pointer;text-align:left;animation:fadeUp .4s ease both;transition:box-shadow .25s,transform .25s,border-color .25s}
+.vcard:hover{box-shadow:var(--shadow);transform:translateY(-3px);border-color:rgba(158,42,75,.3)}
+.vtop{display:flex;gap:12px;align-items:center}
+.vemo{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:var(--blush-soft)}
+.vtop .tx{min-width:0;flex:1}
+.vcat{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--rose)}
+.vcard h3{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vperson{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vmoney{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.vmoney b{font-family:var(--f-serif);font-size:22px;font-variant-numeric:lining-nums}
+.vmoney small{font-size:12.5px;color:var(--muted)}
+.vcard .bar{margin-top:0;height:8px}
+.vnext{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
+.vnext .icon{width:14px;height:14px}
+.vnext.overdue{color:var(--err);font-weight:600}
+.vnext.soon{color:#8A6417;font-weight:600}
+.vnext.done{color:#2F6B3A;font-weight:600}
+.vlinks{display:flex;gap:6px;flex-wrap:wrap;padding-top:4px;border-top:1px dashed rgba(158,42,75,.15);padding-top:12px}
+.lbtn{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--cream);color:var(--rose);text-decoration:none;font-size:13px;font-weight:700;transition:all .2s}
+.lbtn:hover{border-color:var(--rose);background:var(--white)}
+.lbtn .icon{width:16px;height:16px}
+.lbtn.wa{color:#1F8F4E}
+.vadd{display:grid;place-items:center;align-content:center;gap:10px;min-height:220px;border-radius:22px;border:2px dashed rgba(158,42,75,.3);background:none;color:var(--rose);font-weight:600;transition:background .2s}
+.vadd:hover{background:var(--blush-soft)}
+.vadd i{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--blush-soft)}
+.vadd .icon{width:22px;height:22px}
+
+/* modal (wider than the shared confirm box) */
+.uh-modal-card.wide{width:min(620px,100%);padding:26px 24px 20px}
+.mhead{display:flex;gap:12px;align-items:center;padding-right:40px;margin-bottom:16px}
+.mhead h3{font-size:22px}
+.mfoot{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.mfoot .r{display:flex;gap:10px;margin-left:auto}
+.sect{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:20px 0 10px}
+.crow{display:flex;flex-wrap:wrap;gap:8px}
+.cpill{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:var(--white);border:1px solid var(--line);font-size:13.5px;color:var(--ink);text-decoration:none;max-width:100%}
+.cpill:hover{border-color:var(--rose);color:var(--rose)}
+.cpill .icon{width:15px;height:15px;color:var(--rose)}
+.cpill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.notes{padding:12px 14px;border-radius:14px;background:var(--white);border:1px solid var(--line);font-size:14px;white-space:pre-wrap}
+
+/* payment timeline */
+.tl{display:grid;gap:10px}
+.ph{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:start;padding:14px;border-radius:16px;background:var(--white);border:1px solid var(--line)}
+.ph .dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:#F0EAEC;color:var(--muted);margin-top:2px}
+.ph.paid .dot{background:var(--ok-soft);color:#2F6B3A}
+.ph.overdue{border-color:rgba(179,38,30,.35);background:#FFF8F7}
+.ph.overdue .dot{background:#FCE8E6;color:var(--err)}
+.ph.soon{border-color:rgba(212,168,87,.6);background:#FFFBF2}
+.ph.soon .dot{background:var(--gold-soft);color:#7A5618}
+.ph .dot .icon{width:15px;height:15px}
+.ph h4{font-family:var(--f-sans);font-size:14.5px;font-weight:600}
+.ph .when{font-size:12.5px;color:var(--muted)}
+.ph .amt{font-family:var(--f-serif);font-size:18px;font-variant-numeric:lining-nums;text-align:right}
+.ph .pnote{grid-column:2 / 4;font-size:13px;color:var(--muted);font-style:italic}
+.ph .pacts{grid-column:2 / 4;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.rthumb{display:inline-flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;border-radius:12px;border:1px solid var(--line);background:var(--cream);font-size:12.5px;font-weight:600;color:var(--rose)}
+.rthumb img{width:34px;height:34px;border-radius:8px;object-fit:cover}
+.sumline{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--muted)}
+
+/* edit form */
+.phed{display:grid;gap:10px}
+.phrow{position:relative;display:grid;grid-template-columns:1.3fr 1fr 1.2fr auto;gap:8px;align-items:end;padding:12px;border-radius:14px;background:var(--white);border:1px solid var(--line)}
+.phrow .field{margin:0}
+.phrow .field > label{font-size:12px;font-weight:500;color:var(--muted);margin-bottom:4px}
+.phrow input:not([type=checkbox]){padding:9px 11px !important;font-size:14px !important}
+.phrow .pd{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--muted);padding-bottom:8px;white-space:nowrap}
+.phrow .pd input{width:18px;height:18px;accent-color:var(--ok)}
+.phrow .note{grid-column:1 / -1}
+.phrow .x{position:absolute;top:-9px;right:-9px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--white);color:var(--muted);font-size:15px;line-height:1}
+.phrow .x:hover{color:var(--err);border-color:var(--err)}
+@media (max-width:560px){
+  .phrow{grid-template-columns:1fr 1fr}
+  .phrow .f-label{grid-column:1 / -1}
+}
+.presets{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px;font-size:12.5px;color:var(--muted)}
+.presets .chip{padding:5px 11px;font-size:12.5px}
+.phsum{margin-top:10px;font-size:13px;font-weight:600}
+.phsum.ok{color:#2F6B3A}.phsum.bad{color:var(--err)}
+
+/* checklist */
+.cprog{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.cprog .bar{flex:1;margin:0}
+.cprog b{font-family:var(--f-serif);font-size:20px;font-variant-numeric:lining-nums;white-space:nowrap}
+.tadd{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tadd input,.tadd select{padding:11px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);font:inherit;font-size:14px;color:var(--ink)}
+.tadd input{flex:1;min-width:200px}
+.tgroup + .tgroup{margin-top:20px}
+.tgroup h3{font-family:var(--f-sans);font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;display:flex;justify-content:space-between}
+.tlist{list-style:none;margin:0;padding:0;border-radius:18px;background:var(--white);border:1px solid var(--line);overflow:hidden}
+.titem{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.titem + .titem{border-top:1px solid rgba(158,42,75,.08)}
+.titem label{flex:1;display:flex;align-items:center;gap:12px;cursor:pointer;font-size:14.5px}
+.titem input{flex:none;width:20px;height:20px;accent-color:var(--rose);cursor:pointer}
+.titem.done label span{color:var(--muted);text-decoration:line-through}
+.titem .del{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:none;color:var(--muted);opacity:.5}
+.titem .del:hover{opacity:1;color:var(--err);background:#FCE8E6}
+.titem .del .icon{width:15px;height:15px;margin:auto}
+.lightbox img{width:100%;max-height:70vh;object-fit:contain;border-radius:14px;background:#fff}
+</style>
+</head>
+<body>
+<div class="page-loader" id="pageLoader"></div>
+<script src="../assets/core.js"></script>
+
+<header id="appbar"></header>
+
+<main class="container" id="main"></main>
+
+<script src="../assets/data.js"></script>
+<script src="../assets/card.js"></script>
+<script>
+const I18N = {
+  bm: {
+    "p.page": "Urus Majlis · Undangan Hati", "p.back": "Papan Pemuka", "p.eyebrow": "Urus Majlis",
+    "p.days": "{n} hari lagi", "p.today": "Hari ini! 🎉", "p.past": "Majlis sudah berlalu", "p.editCard": "Sunting Kad", "p.viewCard": "Lihat Kad",
+    "p.budget": "Bajet", "p.setBudget": "Tetapkan", "p.editBudget": "Ubah", "p.committed": "Kontrak vendor", "p.paid": "Sudah dibayar", "p.balance": "Baki perlu dibayar",
+    "p.paidPct": "{p}% daripada kontrak sudah dibayar", "p.left": "Baki bajet {a}", "p.over": "Melebihi bajet {a}", "p.noBudget": "Bajet belum ditetapkan",
+    "p.dueT": "Bayaran perlu dibuat", "p.overdue": "Lewat {n} hari", "p.dueToday": "Hari ini", "p.dueIn": "{n} hari lagi", "p.markPaid": "Tandakan dibayar",
+    "p.tabV": "Vendor & Bayaran", "p.tabT": "Senarai Semak", "p.all": "Semua", "p.addV": "Tambah Vendor",
+    "p.vEmptyT": "Belum ada vendor", "p.vEmptyS": "Masukkan jurugambar, katering, pelamin dan lain-lain untuk jejak bayaran mengikut fasa.",
+    "p.phasesPaid": "{a}/{b} fasa dibayar", "p.noPhases": "Tiada fasa bayaran", "p.next": "Seterusnya: {l} · {d}", "p.allPaid": "Selesai dibayar",
+    "p.call": "Telefon", "p.email": "E-mel",
+    "p.contact": "Hubungi", "p.notes": "Nota", "p.payments": "Bayaran", "p.unpaid": "Belum dibayar", "p.paidOn": "Dibayar {d}", "p.dueOn": "Due {d}", "p.noDue": "Tiada tarikh",
+    "p.undoPaid": "Batal dibayar", "p.receipt": "Resit", "p.addReceipt": "Muat naik resit", "p.receiptSaved": "Resit disimpan", "p.receiptBig": "Storan pelayar penuh. Cuba gambar yang lebih kecil.",
+    "p.delReceipt": "Padam resit", "p.edit": "Sunting", "p.del": "Padam", "p.delVT": "Padam “{n}”?", "p.delVS": "Vendor ini dan semua rekod bayarannya akan dipadam.", "p.deleted": "Vendor dipadam",
+    "p.newV": "Vendor baharu", "p.editV": "Sunting vendor", "p.fCat": "Kategori", "p.fCatOther": "Nama kategori", "p.fName": "Nama syarikat / vendor", "p.fContact": "Orang dihubungi",
+    "p.fPhone": "No. telefon", "p.fEmail": "E-mel", "p.fLinks": "Pautan media sosial / laman web", "p.fLinksHint": "Satu pautan setiap baris",
+    "p.fTotal": "Jumlah harga (RM)", "p.fNotes": "Nota (pakej, masa, syarat…)", "p.fPhases": "Fasa bayaran", "p.preset": "Cepat:", "p.p1": "Bayar penuh", "p.p2": "Deposit 30% + Baki", "p.p3": "3 fasa (30/40/30)",
+    "p.phLabel": "Fasa", "p.phAmt": "Jumlah (RM)", "p.phDue": "Tarikh due", "p.phPaid": "Dibayar", "p.phNote": "Nota bayaran (cth. no. rujukan)", "p.addPh": "Tambah fasa",
+    "p.deposit": "Deposit", "p.second": "Bayaran kedua", "p.final": "Baki", "p.full": "Bayaran penuh", "p.phaseN": "Fasa {n}",
+    "p.sumOk": "Jumlah fasa sama dengan harga ✓", "p.sumBad": "Jumlah fasa {a} — harga {b} (beza {c})",
+    "p.req": "Wajib diisi", "p.badLink": "Pautan tidak sah: {l}", "p.saved": "Vendor disimpan", "p.save": "Simpan",
+    "p.budgetT": "Bajet majlis", "p.budgetS": "Jumlah yang anda rancang untuk belanjakan bagi majlis ini.", "p.budgetSaved": "Bajet disimpan",
+    "p.tEmptyT": "Senarai semak kosong", "p.tEmptyS": "Mula dengan senarai cadangan untuk majlis ini, atau tambah tugasan sendiri.", "p.suggest": "Guna senarai cadangan", "p.suggestMore": "Tambah cadangan",
+    "p.suggested": "{n} tugasan ditambah", "p.tAdd": "Tambah tugasan…", "p.add": "Tambah", "p.tDone": "{a}/{b} selesai",
+    "w.12": "12 bulan sebelum", "w.6": "6 bulan sebelum", "w.3": "3 bulan sebelum", "w.1": "1 bulan sebelum", "w.week": "Minggu majlis", "w.": "Tugasan lain",
+    "p.notFoundT": "Majlis tidak dijumpai", "p.notFoundS": "Kad ini mungkin telah dipadam.", "p.storage": "Storan pelayar penuh — perubahan mungkin tidak disimpan.",
+    "p.mockNote": "Mockup: data disimpan dalam pelayar ini sahaja."
+  },
+  en: {
+    "p.page": "Event Manager · Undangan Hati", "p.back": "Dashboard", "p.eyebrow": "Event Manager",
+    "p.days": "{n} days to go", "p.today": "Today! 🎉", "p.past": "This event has passed", "p.editCard": "Edit Card", "p.viewCard": "View Card",
+    "p.budget": "Budget", "p.setBudget": "Set", "p.editBudget": "Edit", "p.committed": "Vendor contracts", "p.paid": "Paid", "p.balance": "Balance to pay",
+    "p.paidPct": "{p}% of contracts paid", "p.left": "{a} left in budget", "p.over": "Over budget by {a}", "p.noBudget": "No budget set yet",
+    "p.dueT": "Payments due", "p.overdue": "{n} days late", "p.dueToday": "Today", "p.dueIn": "In {n} days", "p.markPaid": "Mark as paid",
+    "p.tabV": "Vendors & Payments", "p.tabT": "Checklist", "p.all": "All", "p.addV": "Add Vendor",
+    "p.vEmptyT": "No vendors yet", "p.vEmptyS": "Add your photographer, caterer, dais and more to track payments phase by phase.",
+    "p.phasesPaid": "{a}/{b} phases paid", "p.noPhases": "No payment phases", "p.next": "Next: {l} · {d}", "p.allPaid": "Fully paid",
+    "p.call": "Call", "p.email": "Email",
+    "p.contact": "Contact", "p.notes": "Notes", "p.payments": "Payments", "p.unpaid": "Not paid", "p.paidOn": "Paid {d}", "p.dueOn": "Due {d}", "p.noDue": "No date",
+    "p.undoPaid": "Mark unpaid", "p.receipt": "Receipt", "p.addReceipt": "Upload receipt", "p.receiptSaved": "Receipt saved", "p.receiptBig": "Browser storage is full. Try a smaller photo.",
+    "p.delReceipt": "Delete receipt", "p.edit": "Edit", "p.del": "Delete", "p.delVT": "Delete “{n}”?", "p.delVS": "This vendor and all its payment records will be deleted.", "p.deleted": "Vendor deleted",
+    "p.newV": "New vendor", "p.editV": "Edit vendor", "p.fCat": "Category", "p.fCatOther": "Category name", "p.fName": "Company / vendor name", "p.fContact": "Contact person",
+    "p.fPhone": "Phone number", "p.fEmail": "Email", "p.fLinks": "Social media / website links", "p.fLinksHint": "One link per line",
+    "p.fTotal": "Total price (RM)", "p.fNotes": "Notes (package, timing, terms…)", "p.fPhases": "Payment phases", "p.preset": "Quick:", "p.p1": "Pay in full", "p.p2": "30% deposit + balance", "p.p3": "3 phases (30/40/30)",
+    "p.phLabel": "Phase", "p.phAmt": "Amount (RM)", "p.phDue": "Due date", "p.phPaid": "Paid", "p.phNote": "Payment note (e.g. reference no.)", "p.addPh": "Add phase",
+    "p.deposit": "Deposit", "p.second": "Second payment", "p.final": "Balance", "p.full": "Full payment", "p.phaseN": "Phase {n}",
+    "p.sumOk": "Phases add up to the price ✓", "p.sumBad": "Phases total {a} — price {b} (difference {c})",
+    "p.req": "Required", "p.badLink": "Invalid link: {l}", "p.saved": "Vendor saved", "p.save": "Save",
+    "p.budgetT": "Event budget", "p.budgetS": "How much you plan to spend on this event in total.", "p.budgetSaved": "Budget saved",
+    "p.tEmptyT": "Checklist is empty", "p.tEmptyS": "Start with the suggested list for this event, or add your own tasks.", "p.suggest": "Use suggested list", "p.suggestMore": "Add suggestions",
+    "p.suggested": "{n} tasks added", "p.tAdd": "Add a task…", "p.add": "Add", "p.tDone": "{a}/{b} done",
+    "w.12": "12 months before", "w.6": "6 months before", "w.3": "3 months before", "w.1": "1 month before", "w.week": "Event week", "w.": "Other tasks",
+    "p.notFoundT": "Event not found", "p.notFoundS": "This card may have been deleted.", "p.storage": "Browser storage is full — changes may not be saved.",
+    "p.mockNote": "Mockup: data is saved in this browser only."
+  }
+};
+
+const { $, $$, esc, t } = UH;
+const D = UHData;
+const params = new URLSearchParams(location.search);
+const cardId = params.get('c') || '';
+let tab = params.get('tab') === 'tasks' ? 'tasks' : 'vendors';
+let catFilter = 'all';
+let card = null, plan = null;
+
+/* ---------- formatting ---------- */
+const loc = () => UH.lang === 'en' ? 'en-GB' : 'ms-MY';
+const rm = n => 'RM ' + (+n || 0).toLocaleString('en-MY', { minimumFractionDigits: (+n || 0) % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const fdate = s => s ? new Intl.DateTimeFormat(loc(), { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(s + 'T00:00:00')) : '';
+const catLabel = v => v.cat === 'other' && v.catLabel ? v.catLabel : D.cat(v.cat)[UH.lang];
+const cardName = c => [c.names.a, c.names.b].filter(Boolean).join(' & ') || '—';
+const W_ORDER = ['12', '6', '3', '1', 'week', ''];
+const LINK_ICON = { instagram: 'IG', tiktok: 'TT', facebook: '<svg class="icon"><use href="#i-fb"/></svg>', youtube: 'YT', threads: '@', x: 'X', whatsapp: '<svg class="icon"><use href="#i-wa"/></svg>', web: '🌐' };
+const LINK_NAME = { instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook', youtube: 'YouTube', threads: 'Threads', x: 'X', whatsapp: 'WhatsApp', web: 'Website' };
+
+function save() { if (!D.planner.save(card.id, plan)) UH.toast(t('p.storage'), 3500); }
+function dueText(st, days) {
+  return st === 'overdue' ? t('p.overdue', { n: -days }) : days === 0 ? t('p.dueToday') : t('p.dueIn', { n: days });
+}
+
+/* ---------- modal helper ---------- */
+function openModal(html, { wide = true, cls = '' } = {}) {
+  const m = document.createElement('div');
+  m.className = 'uh-modal';
+  m.innerHTML = `<div class="uh-modal-bg"></div><div class="uh-modal-card ${wide ? 'wide' : ''} ${cls}" role="dialog" aria-modal="true">
+    <button type="button" class="uh-modal-x" data-close aria-label="${t('ui.close')}">×</button>${html}</div>`;
+  const prev = document.activeElement;
+  document.body.appendChild(m); document.body.classList.add('modal-open');
+  const close = () => { m.remove(); if (!$('.uh-modal')) document.body.classList.remove('modal-open'); document.removeEventListener('keydown', onKey); prev?.focus?.(); };
+  const onKey = e => { if (e.key === 'Escape' && m === $$('.uh-modal').pop()) close(); };
+  document.addEventListener('keydown', onKey);
+  m.addEventListener('click', e => { if (e.target.closest('[data-close]') || e.target.classList.contains('uh-modal-bg')) close(); });
+  setTimeout(() => ($('input,select,textarea', m) || $('.uh-modal-x', m)).focus(), 30);
+  return { el: m, close };
+}
+
+/* ---------- page ---------- */
+function render() {
+  card = D.cards.get(cardId);
+  if (!card) {
+    $('#main').innerHTML = `<a class="back" href="../dashboard/"><svg class="icon"><use href="#i-left"/></svg>${t('p.back')}</a>
+      <div class="empty panel" style="margin-top:24px"><div class="big">🔍</div><h3>${t('p.notFoundT')}</h3><p>${t('p.notFoundS')}</p>
+      <a class="btn btn-primary" href="../dashboard/">${t('p.back')}</a></div>`;
+    return;
+  }
+  plan = D.planner.get(card.id);
+  const s = D.planStats(plan);
+  const days = D.daysBetween(D.today(), card.date);
+  const count = days > 0 ? t('p.days', { n: days }) : days === 0 ? t('p.today') : t('p.past');
+  const remain = s.budget - s.total;
+
+  $('#main').innerHTML = `
+    <a class="back" href="../dashboard/"><svg class="icon"><use href="#i-left"/></svg>${t('p.back')}</a>
+    <div class="ehead">
+      <div class="uc-mini">${UHCard.thumb(card)}</div>
+      <div class="tx"><span class="eyebrow">${t('p.eyebrow')}</span><h1>${esc(cardName(card))}</h1>
+        <div class="meta"><span>${t('ev.' + card.event)}</span><span><svg class="icon"><use href="#i-cal"/></svg>${esc(fdate(card.date))}</span><span class="count">${count}</span></div></div>
+      <div class="acts"><a class="btn btn-ghost btn-sm" href="../editor/?c=${encodeURIComponent(card.id)}"><svg class="icon"><use href="#i-edit"/></svg>${t('p.editCard')}</a></div>
+    </div>
+
+    <section class="panel budget" aria-label="${t('p.budget')}">
+      <div class="bnums">
+        <div class="bnum"><span>${t('p.budget')} <button type="button" class="bedit" data-act="budget">${s.budget ? t('p.editBudget') : t('p.setBudget')}</button></span><b>${s.budget ? rm(s.budget) : '—'}</b></div>
+        <div class="bnum"><span>${t('p.committed')}</span><b>${rm(s.total)}</b></div>
+        <div class="bnum paid"><span>${t('p.paid')}</span><b>${rm(s.paid)}</b></div>
+        <div class="bnum bal"><span>${t('p.balance')}</span><b>${rm(s.balance)}</b></div>
+      </div>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${s.pct}"><i style="width:${s.pct}%"></i></div>
+      <div class="bline"><span>${t('p.paidPct', { p: s.pct })}</span>
+        ${!s.budget ? `<span>${t('p.noBudget')}</span>` : remain >= 0 ? `<span class="okk">${t('p.left', { a: rm(remain) })}</span>` : `<span class="warn">${t('p.over', { a: rm(-remain) })}</span>`}</div>
+    </section>
+
+    ${s.due.length ? `<section class="panel due" aria-labelledby="dueT"><h2 id="dueT">⏰ ${t('p.dueT')}</h2>
+      ${s.due.map(d => `<div class="drow">
+        <span class="badge ${d.status === 'overdue' ? 'badge-err' : 'badge-gold'}">${dueText(d.status, d.days)}</span>
+        <div class="who"><b>${esc(d.vendor.name)}</b><small>${esc(d.phase.label)} · ${esc(fdate(d.phase.due))}</small></div>
+        <span class="amt">${rm(d.phase.amount)}</span>
+        <button type="button" class="btn btn-soft btn-sm" data-act="pay" data-v="${esc(d.vendor.id)}" data-p="${esc(d.phase.id)}"><svg class="icon"><use href="#i-check"/></svg>${t('p.markPaid')}</button>
+      </div>`).join('')}</section>` : ''}
+
+    <div class="ptabs" role="tablist">
+      <button type="button" role="tab" data-tab="vendors" aria-selected="${tab === 'vendors'}">${t('p.tabV')}<span class="n">${s.vendors}</span></button>
+      <button type="button" role="tab" data-tab="tasks" aria-selected="${tab === 'tasks'}">${t('p.tabT')}<span class="n">${s.done}/${s.tasks}</span></button>
+    </div>
+    <section class="view" id="view" role="tabpanel"></section>
+    <p class="demo-note" style="margin:-60px 0 80px">${t('p.mockNote')}</p>`;
+  renderView();
+}
+
+function renderView() {
+  if (tab === 'vendors') renderVendors(); else renderTasks();
+}
+
+function vendorCard(v, i) {
+  const paid = D.vendorPaid(v), total = +v.total || 0, pct = total ? Math.min(100, Math.round(paid / total * 100)) : 0;
+  const phases = v.phases || [], nPaid = phases.filter(p => p.paid).length;
+  const next = phases.filter(p => !p.paid).sort((a, b) => (a.due || '9').localeCompare(b.due || '9'))[0];
+  const st = next ? D.phaseStatus(next) : 'done';
+  const nextLine = !phases.length ? `<span class="vnext"><svg class="icon"><use href="#i-clock"/></svg>${t('p.noPhases')}</span>`
+    : !next ? `<span class="vnext done"><svg class="icon"><use href="#i-check"/></svg>${t('p.allPaid')}</span>`
+    : `<span class="vnext ${st}"><svg class="icon"><use href="#i-clock"/></svg>${esc(t('p.next', { l: next.label, d: next.due ? fdate(next.due) : t('p.noDue') }))}</span>`;
+  const wa = D.waNumber(v.phone);
+  const links = (v.links || []).map(D.parseLink).filter(Boolean);
+  const contacts = [
+    v.phone ? `<a class="lbtn" href="tel:${esc(v.phone.replace(/[^\d+]/g, ''))}" title="${t('p.call')}" aria-label="${t('p.call')}" data-no-loader>📞</a>` : '',
+    wa ? `<a class="lbtn wa" href="https://wa.me/${wa}" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp"><svg class="icon"><use href="#i-wa"/></svg></a>` : '',
+    v.email ? `<a class="lbtn" href="mailto:${esc(v.email)}" title="${t('p.email')}" aria-label="${t('p.email')}" data-no-loader><svg class="icon"><use href="#i-mail"/></svg></a>` : '',
+    ...links.map(l => `<a class="lbtn" href="${esc(l.url)}" target="_blank" rel="noopener" title="${LINK_NAME[l.kind]}" aria-label="${LINK_NAME[l.kind]}">${LINK_ICON[l.kind]}</a>`)
+  ].join('');
+  return `<article class="vcard" data-open="${esc(v.id)}" tabindex="0" role="button" aria-label="${esc(v.name)}" style="animation-delay:${i * .04}s">
+    <div class="vtop"><span class="vemo" aria-hidden="true">${D.cat(v.cat).e}</span><div class="tx"><div class="vcat">${esc(catLabel(v))}</div><h3>${esc(v.name)}</h3>${v.contact ? `<div class="vperson">${esc(v.contact)}</div>` : ''}</div></div>
+    <div class="vmoney"><b>${rm(total)}</b><small>${t('p.phasesPaid', { a: nPaid, b: phases.length })}</small></div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    ${nextLine}
+    ${contacts ? `<div class="vlinks">${contacts}</div>` : ''}
+  </article>`;
+}
+
+function renderVendors() {
+  const vs = plan.vendors || [];
+  if (!vs.length) {
+    $('#view').innerHTML = `<div class="empty panel"><div class="big">📸</div><h3>${t('p.vEmptyT')}</h3><p>${t('p.vEmptyS')}</p>
+      <button type="button" class="btn btn-primary" data-act="addV"><svg class="icon"><use href="#i-plus"/></svg>${t('p.addV')}</button></div>`;
+    return;
+  }
+  const cats = D.VENDOR_CATS.filter(c => vs.some(v => v.cat === c.id));
+  if (catFilter !== 'all' && !cats.some(c => c.id === catFilter)) catFilter = 'all';
+  const shown = vs.filter(v => catFilter === 'all' || v.cat === catFilter);
+  $('#view').innerHTML = `<div class="vbar">
+      <div class="chips" role="group"><button type="button" class="chip" data-cat="all" aria-pressed="${catFilter === 'all'}">${t('p.all')} · ${vs.length}</button>
+        ${cats.map(c => `<button type="button" class="chip" data-cat="${c.id}" aria-pressed="${catFilter === c.id}">${c.e} ${esc(c[UH.lang])} · ${vs.filter(v => v.cat === c.id).length}</button>`).join('')}</div>
+      <button type="button" class="btn btn-primary btn-sm" data-act="addV"><svg class="icon"><use href="#i-plus"/></svg>${t('p.addV')}</button>
+    </div>
+    <div class="vgrid">${shown.map(vendorCard).join('')}
+      <button type="button" class="vadd" data-act="addV"><i><svg class="icon"><use href="#i-plus"/></svg></i>${t('p.addV')}</button></div>`;
+}
+
+/* ---------- vendor detail ---------- */
+function openVendor(id) {
+  const v = plan.vendors.find(x => x.id === id); if (!v) return;
+  const paid = D.vendorPaid(v);
+  const links = (v.links || []).map(D.parseLink).filter(Boolean);
+  const wa = D.waNumber(v.phone);
+  const contacts = [
+    v.phone ? `<a class="cpill" href="tel:${esc(v.phone.replace(/[^\d+]/g, ''))}" data-no-loader>📞 <span>${esc(v.phone)}</span></a>` : '',
+    wa ? `<a class="cpill" href="https://wa.me/${wa}" target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg><span>WhatsApp</span></a>` : '',
+    v.email ? `<a class="cpill" href="mailto:${esc(v.email)}" data-no-loader><svg class="icon"><use href="#i-mail"/></svg><span>${esc(v.email)}</span></a>` : '',
+    ...links.map(l => `<a class="cpill" href="${esc(l.url)}" target="_blank" rel="noopener"><b style="color:var(--rose);font-size:12px">${LINK_ICON[l.kind]}</b><span>${esc(l.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</span></a>`)
+  ].join('');
+  const phases = v.phases || [];
+  const m = openModal(`
+    <div class="mhead"><span class="vemo" aria-hidden="true">${D.cat(v.cat).e}</span><div><div class="vcat">${esc(catLabel(v))}</div><h3>${esc(v.name)}</h3>${v.contact ? `<div class="vperson">${esc(v.contact)}</div>` : ''}</div></div>
+    ${contacts ? `<div class="sect">${t('p.contact')}</div><div class="crow">${contacts}</div>` : ''}
+    ${v.notes ? `<div class="sect">${t('p.notes')}</div><div class="notes">${esc(v.notes)}</div>` : ''}
+    <div class="sect">${t('p.payments')}</div>
+    <div class="tl">${phases.length ? phases.map(ph => {
+      const st = D.phaseStatus(ph), days = ph.due ? D.daysBetween(D.today(), ph.due) : 0;
+      const rc = ph.receipt ? D.receipts.get(ph.id) : null;
+      return `<div class="ph ${st}">
+        <span class="dot">${st === 'paid' ? '<svg class="icon"><use href="#i-check"/></svg>' : st === 'overdue' ? '!' : '<svg class="icon"><use href="#i-clock"/></svg>'}</span>
+        <div><h4>${esc(ph.label)}</h4><div class="when">${st === 'paid' ? t('p.paidOn', { d: fdate(ph.paidOn) || '—' }) : ph.due ? t('p.dueOn', { d: fdate(ph.due) }) + (st === 'overdue' || st === 'soon' ? ' · ' + dueText(st, days) : '') : t('p.noDue')}</div></div>
+        <div class="amt">${rm(ph.amount)}</div>
+        ${ph.note ? `<div class="pnote">${esc(ph.note)}</div>` : ''}
+        <div class="pacts">
+          ${ph.paid ? `<button type="button" class="btn btn-ghost btn-sm" data-act="unpay" data-p="${esc(ph.id)}">${t('p.undoPaid')}</button>`
+                    : `<button type="button" class="btn btn-soft btn-sm" data-act="pay" data-p="${esc(ph.id)}"><svg class="icon"><use href="#i-check"/></svg>${t('p.markPaid')}</button>`}
+          ${rc ? `<button type="button" class="rthumb" data-act="viewRc" data-p="${esc(ph.id)}"><img src="${rc}" alt="">${t('p.receipt')}</button>`
+               : `<label class="btn btn-ghost btn-sm" style="cursor:pointer"><svg class="icon"><use href="#i-image"/></svg>${t('p.addReceipt')}<input type="file" accept="image/*" data-rc="${esc(ph.id)}" hidden></label>`}
+        </div></div>`;
+    }).join('') : `<p class="muted">${t('p.noPhases')}</p>`}</div>
+    <div class="sumline"><span>${t('p.paid')}: <b style="color:var(--ok)">${rm(paid)}</b> / ${rm(v.total)}</span><span>${t('p.balance')}: <b style="color:var(--rose)">${rm(Math.max(0, (+v.total || 0) - paid))}</b></span></div>
+    <div class="mfoot"><button type="button" class="btn btn-danger btn-sm" data-act="delV"><svg class="icon"><use href="#i-trash"/></svg>${t('p.del')}</button>
+      <div class="r"><button type="button" class="btn btn-primary btn-sm" data-act="editV"><svg class="icon"><use href="#i-edit"/></svg>${t('p.edit')}</button></div></div>`);
+  m.el.addEventListener('click', async e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const a = b.dataset.act;
+    if (a === 'pay' || a === 'unpay') { setPaid(v.id, b.dataset.p, a === 'pay'); m.close(); openVendor(v.id); }
+    if (a === 'editV') { m.close(); editVendor(v.id); }
+    if (a === 'viewRc') viewReceipt(v.id, b.dataset.p, () => { m.close(); openVendor(v.id); });
+    if (a === 'delV') {
+      const ok = await UH.confirmBox({ title: t('p.delVT', { n: v.name }), text: t('p.delVS'), ok: t('p.del'), danger: true });
+      if (!ok) return;
+      (v.phases || []).forEach(ph => D.receipts.del(ph.id));
+      plan.vendors = plan.vendors.filter(x => x.id !== v.id); save(); m.close(); UH.toast(t('p.deleted')); render();
+    }
+  });
+  m.el.addEventListener('change', async e => {
+    const inp = e.target.closest('[data-rc]'); if (!inp || !inp.files[0]) return;
+    const url = await shrinkImage(inp.files[0]);
+    const ph = v.phases.find(p => p.id === inp.dataset.rc);
+    if (!url || !D.receipts.set(ph.id, url)) { UH.toast(t('p.receiptBig'), 3500); return; }
+    ph.receipt = true; save(); UH.toast(t('p.receiptSaved')); m.close(); openVendor(v.id);
+  });
+}
+
+function setPaid(vid, pid, paid) {
+  const v = plan.vendors.find(x => x.id === vid), ph = v && v.phases.find(p => p.id === pid); if (!ph) return;
+  ph.paid = paid; ph.paidOn = paid ? D.today() : '';
+  save(); render();
+}
+
+function viewReceipt(vid, pid, after) {
+  const src = D.receipts.get(pid); if (!src) return;
+  const m = openModal(`<div class="mhead"><h3>${t('p.receipt')}</h3></div><div class="lightbox"><img src="${src}" alt="${t('p.receipt')}"></div>
+    <div class="mfoot"><button type="button" class="btn btn-danger btn-sm" data-del><svg class="icon"><use href="#i-trash"/></svg>${t('p.delReceipt')}</button>
+    <div class="r"><a class="btn btn-ghost btn-sm" href="${src}" download="resit.jpg"><svg class="icon"><use href="#i-download"/></svg>JPG</a></div></div>`);
+  $('[data-del]', m.el).addEventListener('click', () => {
+    const v = plan.vendors.find(x => x.id === vid), ph = v.phases.find(p => p.id === pid);
+    D.receipts.del(pid); ph.receipt = false; save(); m.close(); after && after();
+  });
+}
+
+/* phone photos are big: scale to max 1200px JPEG so they fit in browser storage */
+function shrinkImage(file) {
+  return new Promise(resolve => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, 1200 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); resolve(c.toDataURL('image/jpeg', .72));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); resolve(null); };
+    img.src = url;
+  });
+}
+
+/* ---------- add / edit vendor ---------- */
+function phaseRow(ph, i) {
+  return `<div class="phrow" data-id="${esc(ph.id)}">
+    <button type="button" class="x" data-rm aria-label="${t('p.del')}">×</button>
+    <div class="field f-label"><label>${t('p.phLabel')}</label><input name="label" value="${esc(ph.label)}" placeholder="${esc(t('p.phaseN', { n: i + 1 }))}"></div>
+    <div class="field"><label>${t('p.phAmt')}</label><input name="amount" type="number" min="0" step="0.01" inputmode="decimal" value="${ph.amount === '' || ph.amount == null ? '' : esc(ph.amount)}"></div>
+    <div class="field"><label>${t('p.phDue')}</label><input name="due" type="date" value="${esc(ph.due || '')}"></div>
+    <label class="pd"><input name="paid" type="checkbox" ${ph.paid ? 'checked' : ''}>${t('p.phPaid')}</label>
+    <div class="field note"><input name="note" value="${esc(ph.note || '')}" placeholder="${t('p.phNote')}" aria-label="${t('p.phNote')}"></div>
+  </div>`;
+}
+
+function editVendor(id) {
+  const existing = id ? plan.vendors.find(x => x.id === id) : null;
+  const v = existing ? JSON.parse(JSON.stringify(existing)) : { id: 'v' + D.rid() + D.rid(), cat: catFilter !== 'all' ? catFilter : 'photo', catLabel: '', name: '', contact: '', phone: '', email: '', links: [], notes: '', total: '', phases: [], createdAt: Date.now() };
+  const m = openModal(`
+    <div class="mhead"><h3>${t(existing ? 'p.editV' : 'p.newV')}</h3></div>
+    <form id="vform" novalidate>
+      <div class="row2">
+        <div class="field"><label for="fCat">${t('p.fCat')}</label><select id="fCat" name="cat">${D.VENDOR_CATS.map(c => `<option value="${c.id}" ${c.id === v.cat ? 'selected' : ''}>${c.e} ${esc(c[UH.lang])}</option>`).join('')}</select></div>
+        <div class="field" id="catOther" ${v.cat === 'other' ? '' : 'hidden'}><label for="fCatL">${t('p.fCatOther')}</label><input id="fCatL" name="catLabel" value="${esc(v.catLabel)}" maxlength="40"></div>
+      </div>
+      <div class="field"><label for="fName">${t('p.fName')} *</label><input id="fName" name="name" value="${esc(v.name)}" maxlength="80" required><span class="err">${t('p.req')}</span></div>
+      <div class="row2">
+        <div class="field"><label for="fContact">${t('p.fContact')}</label><input id="fContact" name="contact" value="${esc(v.contact)}" maxlength="60"></div>
+        <div class="field"><label for="fPhone">${t('p.fPhone')}</label><input id="fPhone" name="phone" type="tel" value="${esc(v.phone)}" placeholder="012-345 6789" maxlength="20"></div>
+      </div>
+      <div class="field"><label for="fEmail">${t('p.fEmail')}</label><input id="fEmail" name="email" type="email" value="${esc(v.email)}" maxlength="80"></div>
+      <div class="field"><label for="fLinks">${t('p.fLinks')} <span class="hint">${t('p.fLinksHint')}</span></label><textarea id="fLinks" name="links" rows="2" style="min-height:64px" placeholder="instagram.com/…">${esc((v.links || []).join('\n'))}</textarea><span class="err" id="linkErr"></span></div>
+      <div class="field"><label for="fTotal">${t('p.fTotal')} *</label><input id="fTotal" name="total" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(v.total)}" required><span class="err">${t('p.req')}</span></div>
+      <div class="sect" style="margin-top:6px">${t('p.fPhases')}</div>
+      <div class="presets">${t('p.preset')} <button type="button" class="chip" data-preset="1">${t('p.p1')}</button><button type="button" class="chip" data-preset="2">${t('p.p2')}</button><button type="button" class="chip" data-preset="3">${t('p.p3')}</button></div>
+      <div class="phed" id="phed">${(v.phases || []).map(phaseRow).join('')}</div>
+      <button type="button" class="btn btn-ghost btn-sm" data-addph style="margin-top:10px"><svg class="icon"><use href="#i-plus"/></svg>${t('p.addPh')}</button>
+      <div class="phsum" id="phsum"></div>
+      <div class="field" style="margin-top:16px"><label for="fNotes">${t('p.fNotes')}</label><textarea id="fNotes" name="notes" rows="3">${esc(v.notes)}</textarea></div>
+      <div class="mfoot"><span></span><div class="r"><button type="button" class="btn btn-ghost btn-sm" data-close>${t('ui.cancel')}</button><button type="submit" class="btn btn-primary btn-sm">${t('p.save')}</button></div></div>
+    </form>`);
+  const f = $('#vform', m.el), phed = $('#phed', f);
+
+  const readPhases = () => $$('.phrow', phed).map(r => {
+    const old = (v.phases || []).find(p => p.id === r.dataset.id) || {};
+    const paid = $('[name=paid]', r).checked;
+    return { id: r.dataset.id, label: $('[name=label]', r).value.trim() || $('[name=label]', r).placeholder, amount: $('[name=amount]', r).value === '' ? '' : +$('[name=amount]', r).value,
+      due: $('[name=due]', r).value, paid, paidOn: paid ? (old.paid && old.paidOn ? old.paidOn : D.today()) : '', note: $('[name=note]', r).value.trim(), receipt: !!old.receipt };
+  });
+  const updSum = () => {
+    const phs = readPhases(), total = +f.total.value || 0, sum = phs.reduce((s, p) => s + (+p.amount || 0), 0), el = $('#phsum', f);
+    if (!phs.length || !total) { el.textContent = ''; return; }
+    const diff = Math.round((total - sum) * 100) / 100;
+    el.className = 'phsum ' + (diff === 0 ? 'ok' : 'bad');
+    el.textContent = diff === 0 ? t('p.sumOk') : t('p.sumBad', { a: rm(sum), b: rm(total), c: rm(Math.abs(diff)) });
+  };
+  const addRow = ph => { phed.insertAdjacentHTML('beforeend', phaseRow(ph, $$('.phrow', phed).length)); updSum(); };
+
+  f.cat.addEventListener('change', () => { $('#catOther', f).hidden = f.cat.value !== 'other'; });
+  f.addEventListener('input', e => { e.target.closest('.field')?.classList.remove('invalid'); updSum(); });
+  f.addEventListener('change', updSum);
+  f.addEventListener('click', e => {
+    if (e.target.closest('[data-addph]')) { addRow({ id: 'p' + D.rid() + D.rid(), label: '', amount: '', due: '', paid: false, note: '' }); $$('.phrow [name=label]', phed).pop().focus(); }
+    const rmb = e.target.closest('[data-rm]'); if (rmb) { rmb.closest('.phrow').remove(); updSum(); }
+    const pre = e.target.closest('[data-preset]');
+    if (pre) {
+      const total = +f.total.value || 0;
+      if (!total) { f.total.closest('.field').classList.add('invalid'); f.total.focus(); return; }
+      const ev = card.date, split = { 1: [[t('p.full'), 1]], 2: [[t('p.deposit'), .3], [t('p.final'), .7]], 3: [[t('p.deposit'), .3], [t('p.second'), .4], [t('p.final'), .3]] }[pre.dataset.preset];
+      const dues = split.length === 1 ? [ev] : split.length === 2 ? [D.today(), ev] : [D.today(), '', ev];
+      phed.innerHTML = '';
+      let left = total;
+      split.forEach(([label, k], i) => {
+        const amt = i === split.length - 1 ? Math.round(left * 100) / 100 : Math.round(total * k);
+        left -= amt;
+        addRow({ id: 'p' + D.rid() + D.rid(), label, amount: amt, due: dues[i] && dues[i] > D.today() || i === 0 ? dues[i] : '', paid: false, note: '' });
+      });
+    }
+  });
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    let bad = null;
+    ['name', 'total'].forEach(n => { const ok = f[n].value.trim() !== '' && (n !== 'total' || +f[n].value >= 0); f[n].closest('.field').classList.toggle('invalid', !ok); if (!ok && !bad) bad = f[n]; });
+    const rawLinks = f.links.value.split(/\n+/).map(s => s.trim()).filter(Boolean);
+    const badLink = rawLinks.find(l => !D.parseLink(l));
+    f.links.closest('.field').classList.toggle('invalid', !!badLink);
+    if (badLink) { $('#linkErr', f).textContent = t('p.badLink', { l: badLink }); bad = bad || f.links; }
+    if (bad) { bad.focus(); return; }
+    const phs = readPhases();
+    (v.phases || []).filter(o => o.receipt && !phs.some(p => p.id === o.id)).forEach(o => D.receipts.del(o.id));
+    Object.assign(v, {
+      cat: f.cat.value, catLabel: f.cat.value === 'other' ? f.catLabel.value.trim() : '', name: f.name.value.trim(), contact: f.contact.value.trim(),
+      phone: f.phone.value.trim(), email: f.email.value.trim(), links: rawLinks.map(l => D.parseLink(l).url), notes: f.notes.value.trim(),
+      total: +f.total.value, phases: phs.map(p => ({ ...p, amount: +p.amount || 0 }))
+    });
+    if (existing) plan.vendors[plan.vendors.indexOf(existing)] = v; else plan.vendors.push(v);
+    save(); m.close(); UH.toast(t('p.saved')); render();
+  });
+  updSum();
+}
+
+function editBudget() {
+  const m = openModal(`<div class="mhead"><h3>${t('p.budgetT')}</h3></div><p class="muted" style="margin:-8px 0 16px">${t('p.budgetS')}</p>
+    <form id="bform"><div class="field"><label for="fBud">RM</label><input id="fBud" name="b" type="number" min="0" step="100" inputmode="decimal" value="${plan.budget || ''}"></div>
+    <div class="mfoot"><span></span><div class="r"><button type="button" class="btn btn-ghost btn-sm" data-close>${t('ui.cancel')}</button><button class="btn btn-primary btn-sm">${t('p.save')}</button></div></div></form>`, { wide: false });
+  $('#bform', m.el).addEventListener('submit', e => {
+    e.preventDefault(); plan.budget = Math.max(0, +e.target.b.value || 0); save(); m.close(); UH.toast(t('p.budgetSaved')); render();
+  });
+}
+
+/* ---------- checklist ---------- */
+function suggestions() { return D.CHECKLISTS[card.event] || D.CHECKLISTS._default; }
+function renderTasks() {
+  const ts = plan.tasks || [], done = ts.filter(x => x.done).length, pct = ts.length ? Math.round(done / ts.length * 100) : 0;
+  const texts = new Set(ts.map(x => x.text.toLowerCase()));
+  const more = suggestions().filter(x => !texts.has(x.bm.toLowerCase()) && !texts.has(x.en.toLowerCase())).length;
+  const groups = W_ORDER.filter(w => ts.some(x => (x.w || '') === w));
+  const addForm = `<form class="tadd" id="tadd"><input name="text" maxlength="120" placeholder="${t('p.tAdd')}" aria-label="${t('p.tAdd')}" required>
+    <select name="w" aria-label="${t('p.phDue')}">${W_ORDER.map(w => `<option value="${w}" ${w === '' ? 'selected' : ''}>${t('w.' + w)}</option>`).join('')}</select>
+    <button class="btn btn-primary btn-sm"><svg class="icon"><use href="#i-plus"/></svg>${t('p.add')}</button>
+    ${ts.length && more ? `<button type="button" class="btn btn-ghost btn-sm" data-act="suggest">✨ ${t('p.suggestMore')} (${more})</button>` : ''}</form>`;
+  if (!ts.length) {
+    $('#view').innerHTML = `<div class="empty panel"><div class="big">📝</div><h3>${t('p.tEmptyT')}</h3><p>${t('p.tEmptyS')}</p>
+      <button type="button" class="btn btn-primary" data-act="suggest">✨ ${t('p.suggest')}</button></div><div style="margin-top:18px">${addForm}</div>`;
+    return;
+  }
+  $('#view').innerHTML = `<div class="cprog"><div class="bar"><i style="width:${pct}%"></i></div><b>${t('p.tDone', { a: done, b: ts.length })}</b></div>
+    ${addForm}
+    ${groups.map(w => {
+      const items = ts.filter(x => (x.w || '') === w);
+      return `<div class="tgroup"><h3><span>${t('w.' + w)}</span><span>${items.filter(x => x.done).length}/${items.length}</span></h3><ul class="tlist">
+        ${items.map(x => `<li class="titem ${x.done ? 'done' : ''}"><label><input type="checkbox" data-task="${esc(x.id)}" ${x.done ? 'checked' : ''}><span>${esc(x.text)}</span></label>
+          <button type="button" class="del" data-tdel="${esc(x.id)}" aria-label="${t('p.del')}"><svg class="icon"><use href="#i-trash"/></svg></button></li>`).join('')}
+      </ul></div>`;
+    }).join('')}`;
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  if (e.target.closest('.uh-modal')) return;                 // modals handle their own clicks
+  const tb = e.target.closest('.ptabs [data-tab]');
+  if (tb && tb.dataset.tab !== tab) {
+    tab = tb.dataset.tab;
+    const u = new URLSearchParams(location.search); if (tab === 'tasks') u.set('tab', 'tasks'); else u.delete('tab');
+    history.replaceState(null, '', location.pathname + '?' + u);
+    $$('.ptabs [data-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+    const done = UH.showLocal($('#view')); renderView(); UH.wait(300).then(done);
+    return;
+  }
+  const ch = e.target.closest('[data-cat]'); if (ch) { catFilter = ch.dataset.cat; renderVendors(); return; }
+  const a = e.target.closest('[data-act]');
+  if (a) {
+    const act = a.dataset.act;
+    if (act === 'budget') editBudget();
+    if (act === 'addV') editVendor(null);
+    if (act === 'pay') setPaid(a.dataset.v, a.dataset.p, true);
+    if (act === 'suggest') {
+      const texts = new Set((plan.tasks || []).map(x => x.text.toLowerCase()));
+      const add = suggestions().filter(x => !texts.has(x.bm.toLowerCase()) && !texts.has(x.en.toLowerCase()))
+        .map(x => ({ id: 't' + D.rid() + D.rid(), text: x[UH.lang], w: x.w, done: false }));
+      plan.tasks = [...(plan.tasks || []), ...add]; save(); UH.toast(t('p.suggested', { n: add.length })); render();
+    }
+    return;
+  }
+  const td = e.target.closest('[data-tdel]');
+  if (td) { plan.tasks = plan.tasks.filter(x => x.id !== td.dataset.tdel); save(); render(); return; }
+  if (e.target.closest('.vcard a')) return;                   // contact buttons on the card
+  const vc = e.target.closest('[data-open]'); if (vc) openVendor(vc.dataset.open);
+});
+document.addEventListener('keydown', e => {
+  const vc = e.target.closest && e.target.closest('.vcard[data-open]');
+  if (vc && e.target === vc && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openVendor(vc.dataset.open); }
+});
+document.addEventListener('change', e => {
+  const cb = e.target.closest('[data-task]'); if (!cb) return;
+  const x = plan.tasks.find(y => y.id === cb.dataset.task); if (!x) return;
+  x.done = cb.checked; save();
+  cb.closest('.titem').classList.toggle('done', x.done);
+  setTimeout(render, 250);                                    // refresh counts after the tick animation
+});
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'tadd') return;
+  e.preventDefault();
+  const text = e.target.text.value.trim(); if (!text) return;
+  plan.tasks = [...(plan.tasks || []), { id: 't' + D.rid() + D.rid(), text, w: e.target.w.value, done: false }];
+  save(); render(); $('#tadd input')?.focus();
+});
+
+if (UH.init({ i18n: I18N, title: 'p.page', requireAuth: true, active: 'dashboard', onLang: () => render() })) render();
+</script>
+</body>
+</html>

@@ -73,6 +73,75 @@
   const EWALLETS = ["Touch 'n Go eWallet", 'GrabPay', 'Boost', 'ShopeePay'];
   const GIFT_BANKS = ['Maybank', 'CIMB', 'Public Bank', 'RHB', 'Hong Leong', 'AmBank', 'Bank Islam', 'Bank Rakyat', 'BSN', 'Affin', 'Alliance', 'Muamalat', 'OCBC', 'UOB'];
 
+  /* ---------- event manager (Urus Majlis): vendor categories + checklist suggestions ---------- */
+  const VENDOR_CATS = [
+    { id: 'venue',    e: '🏛️', bm: 'Dewan / Lokasi',       en: 'Venue' },
+    { id: 'catering', e: '🍛', bm: 'Katering',             en: 'Catering' },
+    { id: 'photo',    e: '📷', bm: 'Fotografi',            en: 'Photography' },
+    { id: 'video',    e: '🎥', bm: 'Videografi',           en: 'Videography' },
+    { id: 'bridal',   e: '💐', bm: 'Pelamin & Andaman',    en: 'Dais & Bridal' },
+    { id: 'makeup',   e: '💄', bm: 'Mak Andam / Solekan',  en: 'Makeup Artist' },
+    { id: 'attire',   e: '👗', bm: 'Busana',               en: 'Attire' },
+    { id: 'deco',     e: '🎀', bm: 'Dekorasi',             en: 'Decoration' },
+    { id: 'canopy',   e: '⛺', bm: 'Kanopi & Khemah',      en: 'Canopy & Tents' },
+    { id: 'sound',    e: '🎤', bm: 'PA & Hiburan',         en: 'Sound & Entertainment' },
+    { id: 'gifts',    e: '🎁', bm: 'Cenderahati',          en: 'Door Gifts' },
+    { id: 'cake',     e: '🎂', bm: 'Kek & Pencuci Mulut',  en: 'Cake & Desserts' },
+    { id: 'transport',e: '🚗', bm: 'Pengangkutan',         en: 'Transport' },
+    { id: 'other',    e: '📌', bm: 'Lain-lain',            en: 'Others' }
+  ];
+  /* suggested to-dos per event type; w = when (months before the event, or 'week' = event week) */
+  const T = (w, bm, en) => ({ w, bm, en });
+  const CHECKLISTS = {
+    wedding: [
+      T('12', 'Tetapkan tarikh dan bajet', 'Set the date and budget'),
+      T('12', 'Tempah dewan / lokasi', 'Book the venue'),
+      T('12', 'Sediakan senarai tetamu awal', 'Draft the guest list'),
+      T('12', 'Hadiri kursus pra-perkahwinan', 'Attend the pre-marriage course'),
+      T('12', 'Hantar permohonan nikah ke pejabat agama', 'Submit the marriage application'),
+      T('6', 'Tempah katering dan rasa menu', 'Book the caterer and do a food tasting'),
+      T('6', 'Tempah jurugambar dan videografer', 'Book the photographer and videographer'),
+      T('6', 'Tempah pelamin dan mak andam', 'Book the dais and makeup artist'),
+      T('6', 'Pilih busana pengantin', 'Choose the wedding attire'),
+      T('6', 'Tempah kanopi dan sistem PA', 'Book the canopy and sound system'),
+      T('3', 'Hantar kad jemputan digital', 'Send the digital invitations'),
+      T('3', 'Tempah cenderahati', 'Order the door gifts'),
+      T('3', 'Cuba solekan (makeup trial)', 'Makeup trial'),
+      T('3', 'Fitting busana', 'Attire fitting'),
+      T('3', 'Ujian HIV dan lengkapkan dokumen nikah', 'HIV test and complete nikah documents'),
+      T('1', 'Sahkan jumlah tetamu dengan katering', 'Confirm the headcount with the caterer'),
+      T('1', 'Jelaskan baki bayaran vendor', 'Settle the vendor balances'),
+      T('1', 'Susun atur tempat duduk', 'Plan the seating'),
+      T('1', 'Ingatkan tetamu untuk RSVP', 'Remind guests to RSVP'),
+      T('week', 'Sahkan masa dengan semua vendor', 'Confirm timings with every vendor'),
+      T('week', 'Sediakan hantaran dan sampul', 'Prepare the hantaran and envelopes'),
+      T('week', 'Rehat secukupnya 😊', 'Get enough rest 😊')
+    ],
+    aqiqah: [
+      T('3', 'Tetapkan tarikh dan bajet', 'Set the date and budget'),
+      T('3', 'Tempah kambing aqiqah', 'Book the aqiqah goat'),
+      T('3', 'Sediakan senarai tetamu', 'Prepare the guest list'),
+      T('1', 'Tempah katering', 'Book the caterer'),
+      T('1', 'Jemput ustaz untuk doa dan cukur jambul', 'Invite an ustaz for the doa and cukur jambul'),
+      T('1', 'Hantar kad jemputan digital', 'Send the digital invitations'),
+      T('1', 'Tempah cenderahati', 'Order the door gifts'),
+      T('week', 'Sahkan jumlah tetamu', 'Confirm the headcount'),
+      T('week', 'Sediakan tempat dan kerusi', 'Set up the venue and seating'),
+      T('week', 'Jelaskan baki bayaran vendor', 'Settle the vendor balances')
+    ],
+    _default: [
+      T('3', 'Tetapkan tarikh dan bajet', 'Set the date and budget'),
+      T('3', 'Tempah lokasi', 'Book the venue'),
+      T('3', 'Sediakan senarai tetamu', 'Prepare the guest list'),
+      T('1', 'Tempah katering', 'Book the caterer'),
+      T('1', 'Hantar kad jemputan digital', 'Send the digital invitations'),
+      T('1', 'Atur dekorasi', 'Arrange the decoration'),
+      T('week', 'Sahkan jumlah tetamu', 'Confirm the headcount'),
+      T('week', 'Jelaskan baki bayaran vendor', 'Settle the vendor balances'),
+      T('week', 'Sahkan masa dengan semua vendor', 'Confirm timings with every vendor')
+    ]
+  };
+
   /* ---------- storage helpers ---------- */
   const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
   const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
@@ -125,8 +194,80 @@
     remove(id) {
       write('uh-cards', read('uh-cards', []).filter(c => c.id !== id));
       const r = read('uh-rsvps', {}); delete r[id]; write('uh-rsvps', r);
+      planner.remove(id);
     }
   };
+
+  /* ---------- event manager data (per card / event) ----------
+     plan = { budget, vendors: [{ id, cat, catLabel, name, contact, phone, email, links[], notes, total,
+              phases: [{ id, label, amount, due 'YYYY-MM-DD', paid, paidOn, note, receipt(bool) }] }],
+              tasks: [{ id, text, w, done }] }
+     Receipt images live in their own key (uh-receipts) so the plan itself stays small. */
+  const emptyPlan = () => ({ budget: 0, vendors: [], tasks: [], updatedAt: 0 });
+  const planner = {
+    get(cardId) { const p = read('uh-plans', {})[cardId]; return p ? { ...emptyPlan(), ...p } : emptyPlan(); },
+    save(cardId, plan) {
+      const all = read('uh-plans', {}); plan.updatedAt = Date.now(); all[cardId] = plan;
+      return write('uh-plans', all);
+    },
+    remove(cardId) {
+      const all = read('uh-plans', {}), p = all[cardId];
+      if (p) (p.vendors || []).forEach(v => (v.phases || []).forEach(ph => receipts.del(ph.id)));
+      delete all[cardId]; write('uh-plans', all);
+    }
+  };
+  const receipts = {
+    get(id) { return read('uh-receipts', {})[id] || null; },
+    set(id, dataUrl) { const all = read('uh-receipts', {}); all[id] = dataUrl; return write('uh-receipts', all); },
+    del(id) { const all = read('uh-receipts', {}); if (id in all) { delete all[id]; write('uh-receipts', all); } }
+  };
+
+  const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const daysBetween = (a, b) => Math.round((Date.parse(b + 'T00:00:00') - Date.parse(a + 'T00:00:00')) / 864e5);
+  const SOON_DAYS = 14;
+  /* paid | overdue | soon (due within 14 days) | later | open (no due date) */
+  function phaseStatus(ph, now = today()) {
+    if (ph.paid) return 'paid';
+    if (!ph.due) return 'open';
+    const d = daysBetween(now, ph.due);
+    return d < 0 ? 'overdue' : d <= SOON_DAYS ? 'soon' : 'later';
+  }
+  const vendorPaid = v => (v.phases || []).reduce((s, ph) => s + (ph.paid ? +ph.amount || 0 : 0), 0);
+  function planStats(plan, now = today()) {
+    const vendors = plan.vendors || [], tasks = plan.tasks || [];
+    const total = vendors.reduce((s, v) => s + (+v.total || 0), 0);
+    const paid = vendors.reduce((s, v) => s + vendorPaid(v), 0);
+    const due = [];
+    vendors.forEach(v => (v.phases || []).forEach(ph => {
+      const st = phaseStatus(ph, now);
+      if (st === 'overdue' || st === 'soon') due.push({ vendor: v, phase: ph, status: st, days: daysBetween(now, ph.due) });
+    }));
+    due.sort((a, b) => a.phase.due.localeCompare(b.phase.due));
+    return {
+      budget: +plan.budget || 0, total, paid, balance: Math.max(0, total - paid),
+      pct: total ? Math.round(paid / total * 100) : 0, vendors: vendors.length, due,
+      overdue: due.filter(d => d.status === 'overdue').length,
+      tasks: tasks.length, done: tasks.filter(t => t.done).length
+    };
+  }
+  /* WhatsApp needs the number in international form (Malaysia: 01x → 601x) */
+  function waNumber(phone) {
+    let d = String(phone || '').replace(/\D/g, '');
+    if (d.startsWith('0')) d = '6' + d;
+    return d.length >= 9 ? d : '';
+  }
+  /* only http(s) links are kept; returns { url, kind } or null */
+  function parseLink(text) {
+    const raw = String(text || '').trim(); if (!raw) return null;
+    let u; try { u = new URL(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw.replace(/^\/+/, '')); } catch (e) { return null; }
+    if (!/^https?:$/.test(u.protocol) || !u.hostname.includes('.')) return null;
+    const h = u.hostname.toLowerCase().replace(/^(www|m)\./, '');
+    const kind = /(^|\.)instagram\.com$/.test(h) ? 'instagram' : /(^|\.)tiktok\.com$/.test(h) ? 'tiktok' :
+      /(^|\.)(facebook\.com|fb\.com|fb\.me)$/.test(h) ? 'facebook' : /(^|\.)(youtube\.com|youtu\.be)$/.test(h) ? 'youtube' :
+      /(^|\.)threads\.(net|com)$/.test(h) ? 'threads' : /(^|\.)(x\.com|twitter\.com)$/.test(h) ? 'x' :
+      /(^|\.)(wa\.me|whatsapp\.com)$/.test(h) ? 'whatsapp' : 'web';
+    return { url: u.href, kind };
+  }
 
   const rsvps = {
     list(cardId) { return (read('uh-rsvps', {})[cardId] || []).sort((a, b) => b.at - a.at); },
@@ -200,12 +341,36 @@
       msg: msgs[i], at: Date.now() - (i + 1) * 3.6e6 * 7
     }));
     write('uh-rsvps', all);
+
+    /* event manager sample: vendors with phased payments + checklist */
+    const day = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+    const P = (label, amount, due, paid, note) => ({ id: 'p' + rid() + rid(), label, amount, due, paid: !!paid, paidOn: paid ? day(paid) : '', note: note || '', receipt: false });
+    const V = (cat, name, contact, phone, links, total, phases, notes) => ({ id: 'v' + rid() + rid(), cat, catLabel: '', name, contact, phone, email: '', links, notes: notes || '', total, phases, createdAt: Date.now() });
+    const wedPlan = {
+      budget: 30000,
+      vendors: [
+        V('venue', 'Dewan Seri Melati', 'Puan Rohana', '0193456789', [], 5000,
+          [P('Deposit', 1500, day(-60), -62), P('Baki', 3500, day(30))], 'Termasuk meja & kerusi untuk 500 orang. Masuk dewan jam 8 pagi.'),
+        V('catering', 'Dapur Mak Teh Catering', 'Mak Teh', '0123456789', ['https://instagram.com/dapurmakteh'], 12000,
+          [P('Deposit', 3000, day(-45), -46), P('Bayaran kedua', 5000, day(9)), P('Baki', 4000, day(80))], 'Nasi minyak + 4 lauk, 800 pax. Rasa menu dah buat.'),
+        V('photo', 'Lensa Kasih Studio', 'Hakim', '0172233445', ['https://instagram.com/lensakasih', 'https://lensakasih.my'], 4500,
+          [P('Deposit', 1500, day(-30), -30), P('Bayaran kedua', 1500, day(-5), -4), P('Baki', 1500, day(85))], 'Pakej penuh: nikah + sanding, 2 jurugambar.'),
+        V('video', 'Cerita Kita Films', 'Amir', '0118899776', ['https://tiktok.com/@ceritakitafilms'], 3500,
+          [P('Deposit', 1000, day(-3)), P('Baki', 2500, day(85))], 'Highlight 3 minit + video penuh.'),
+        V('bridal', 'Seri Pelamin Andaman', 'Kak Zah', '0134567890', ['https://facebook.com/seripelamin'], 6000,
+          [P('Deposit', 2000, day(-20), -20), P('Baki', 4000, day(60))])
+      ],
+      tasks: CHECKLISTS.wedding.map((x, i) => ({ id: 't' + rid() + rid(), text: x.bm, w: x.w, done: i < 9 && i !== 4 }))
+    };
+    const allPlans = read('uh-plans', {}); allPlans['c-demo-wed'] = wedPlan; write('uh-plans', allPlans);
   }
 
   window.UHData = {
     EVENTS, PALETTES, FONTS, TEXT_FONTS, SIZES, TEMPLATES, PREMIUM_FEATURES, PLANS, PROMO, BANKS, EWALLETS, GIFT_BANKS,
     tpl: id => TEMPLATES.find(x => x.id === id) || TEMPLATES[0],
     newCard, cards, rsvps, encode, decode, slugify, seedDemo, parseMapLink,
+    VENDOR_CATS, CHECKLISTS, planner, receipts, phaseStatus, vendorPaid, planStats, waNumber, parseLink, today, daysBetween, rid,
+    cat: id => VENDOR_CATS.find(c => c.id === id) || VENDOR_CATS[VENDOR_CATS.length - 1],
     usesPremium: card => PREMIUM_FEATURES.filter(f =>
       f === 'music' ? card.music && card.music !== 'none' : f === 'photo' ? !!card.photo : !!(card.features && card.features[f]))
   };

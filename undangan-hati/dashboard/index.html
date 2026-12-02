@@ -16,44 +16,75 @@
 .top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:32px 0 20px}
 .top h1{font-size:clamp(28px,5vw,40px);margin-top:6px}
 .top p{color:var(--muted);margin-top:4px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:24px}
-@media (min-width:820px){ .stats{grid-template-columns:repeat(4,1fr)} }
-.stat{display:flex;gap:12px;align-items:center;padding:16px;border-radius:20px;background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
-.stat i{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-style:normal;font-size:20px;background:var(--c)}
-.stat b{display:block;font-family:var(--f-serif);font-size:26px;line-height:1.1;font-variant-numeric:lining-nums}
-.stat span{font-size:12.5px;color:var(--muted)}
-.tabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--white);border:1px solid var(--line);width:max-content;max-width:100%;margin-bottom:20px}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--white);border:1px solid var(--line);width:max-content;max-width:100%}
 .tabs button{border:0;background:none;padding:9px 20px;border-radius:999px;font-weight:600;font-size:14px;color:var(--muted)}
 .tabs button[aria-selected="true"]{background:var(--rose);color:#fff}
 .tabs .n{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:999px;background:rgba(0,0,0,.08);font-size:11.5px}
 .tabs button[aria-selected="true"] .n{background:rgba(255,255,255,.25)}
 .view{padding-bottom:90px;position:relative;min-height:200px}
 
-/* cards grid */
-.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
-.ccard{display:flex;flex-direction:column;border-radius:22px;background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow-sm);overflow:hidden;animation:fadeUp .4s ease both;transition:box-shadow .25s, transform .25s}
-.ccard:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
-.ccard .th{position:relative;padding:12px 12px 0}
-.ccard .th .uc-thumb{aspect-ratio:4/3.4;border-radius:14px}
-.ccard .th .badge{position:absolute;top:20px;left:20px;z-index:2}
-.ccard .bd{padding:12px 16px 4px;flex:1}
-.ccard h3{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ccard .meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--muted);margin-top:4px}
-.ccard .meta span{display:inline-flex;align-items:center;gap:4px}
-.ccard .meta .icon{width:13px;height:13px}
-.ccard .ft{display:flex;gap:6px;align-items:center;padding:12px 16px 14px}
-.ccard .ft .btn{flex:1;min-width:0;padding:9px 8px;font-size:13px}
-.ccard .ft .more{flex:none}
+/* next event hero */
+.hero{position:relative;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;padding:24px;margin-bottom:30px;border-radius:28px;overflow:hidden;
+  background:radial-gradient(120% 140% at 100% 0%,#FBDCE3 0%,transparent 55%),linear-gradient(160deg,#fff,#FFF5F0);border:1px solid var(--line);box-shadow:var(--shadow);animation:fadeUp .45s ease both}
+.hero .uc-mini{--k:.62;box-shadow:var(--shadow-sm)}
+.hero .kick{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rose)}
+.hero h2{font-size:clamp(24px,3.6vw,34px);margin-top:4px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:13.5px;color:var(--muted)}
+.hero .meta span{display:inline-flex;align-items:center;gap:5px}
+.hero .meta .icon{width:14px;height:14px}
+.cd{display:flex;align-items:baseline;gap:6px;margin-top:12px}
+.cd b{font-family:var(--f-serif);font-size:44px;line-height:1;color:var(--rose);font-variant-numeric:lining-nums}
+.cd span{font-size:14px;color:var(--muted);font-weight:500}
+.halert{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;padding:10px 14px;border-radius:14px;font-size:13.5px;font-weight:500;background:var(--gold-soft);color:#7A5618}
+.halert.err{background:#FCE8E6;color:var(--err)}
+.hacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+@media (max-width:640px){ .hero{grid-template-columns:auto 1fr;gap:16px;padding:18px} .hero .uc-mini{--k:.4;align-self:start} .hero .hacts{grid-column:1 / -1} .cd b{font-size:36px} }
+
+/* section head */
+.shead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+
+/* event rows */
+.elist{display:grid;gap:14px}
+.erow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 20px;align-items:start;padding:16px;border-radius:24px;background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow-sm);animation:fadeUp .4s ease both;transition:box-shadow .25s}
+.erow:hover{box-shadow:var(--shadow)}
+.erow.past{opacity:.78}
+.erow .uc-mini{--k:.5}
+.erow .etop{display:flex;align-items:flex-start;gap:10px}
+.erow .etop .tx{flex:1;min-width:0}
+.erow h3{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.erow .meta{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12.5px;color:var(--muted);margin-top:3px}
+.erow .meta span{display:inline-flex;align-items:center;gap:4px}
+.erow .meta .icon{width:13px;height:13px}
+.erow .meta .cdn{color:var(--rose);font-weight:600}
+.mets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.met{padding:9px 11px;border-radius:14px;background:var(--cream);border:1px solid rgba(158,42,75,.08);min-width:0}
+.met span{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.met b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:lining-nums}
+.met .mbar{height:4px;border-radius:999px;background:#F0E2E6;margin-top:5px;overflow:hidden}
+.met .mbar i{display:block;height:100%;background:var(--ok);border-radius:inherit}
+.met.warn{background:#FFF6F5;border-color:rgba(179,38,30,.2)}
+.met.warn b{color:var(--err)}
+.eacts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.eacts .more{margin-left:auto}
+@media (max-width:720px){
+  .erow{gap:12px 14px;padding:14px}
+  .erow .uc-mini{--k:.34}
+  .mets{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .erow .body{display:contents}
+  .erow .etop{grid-column:2}
+  .mets,.eacts{grid-column:1 / -1}
+  .eacts{display:grid;grid-template-columns:1.25fr 1fr 1fr auto;gap:6px}
+  .eacts .btn{padding:8px 6px;font-size:12.5px;gap:5px}
+  .eacts .btn .icon{width:14px;height:14px}
+  .eacts .more{margin-left:0}
+  .met b{white-space:normal;font-size:13px;line-height:1.35}
+}
 .more{position:relative}
-.more-menu{position:absolute;right:0;bottom:calc(100% + 6px);z-index:10;min-width:180px;padding:6px;border-radius:16px;background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow-lg)}
+.more-menu{position:absolute;right:0;bottom:calc(100% + 6px);z-index:10;min-width:190px;padding:6px;border-radius:16px;background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow-lg)}
 .more-menu button,.more-menu a{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border:0;border-radius:10px;background:none;font-size:13.5px;color:var(--ink);text-decoration:none;text-align:left}
 .more-menu button:hover,.more-menu a:hover{background:var(--blush-soft)}
 .more-menu .icon{width:16px;height:16px;color:var(--rose)}
 .more-menu .danger,.more-menu .danger .icon{color:var(--err)}
-.newcard{display:grid;place-items:center;align-content:center;gap:10px;min-height:300px;border-radius:22px;border:2px dashed rgba(158,42,75,.3);color:var(--rose);text-decoration:none;font-weight:600;transition:background .2s}
-.newcard:hover{background:var(--blush-soft)}
-.newcard i{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--blush-soft)}
-.newcard .icon{width:24px;height:24px}
 
 /* rsvp */
 .rbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
@@ -93,12 +124,14 @@ td.num{font-variant-numeric:tabular-nums lining-nums}
 <main class="container">
   <div class="top">
     <div><span class="eyebrow" data-i18n="d.eyebrow"></span><h1 id="hello"></h1><p data-i18n="d.sub"></p></div>
-    <a class="btn btn-primary" href="../templates/"><svg class="icon"><use href="#i-plus"/></svg><span data-i18n="d.new"></span></a>
   </div>
-  <div class="stats" id="stats"></div>
-  <div class="tabs" role="tablist">
-    <button type="button" role="tab" id="tabCards" aria-selected="true" data-tab="cards"><span data-i18n="d.tabCards"></span><span class="n" id="nCards">0</span></button>
-    <button type="button" role="tab" id="tabRsvp" aria-selected="false" data-tab="rsvp"><span data-i18n="d.tabRsvp"></span><span class="n" id="nRsvp">0</span></button>
+  <div id="hero"></div>
+  <div class="shead">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tabCards" aria-selected="true" data-tab="cards"><span data-i18n="d.tabCards"></span><span class="n" id="nCards">0</span></button>
+      <button type="button" role="tab" id="tabRsvp" aria-selected="false" data-tab="rsvp"><span data-i18n="d.tabRsvp"></span><span class="n" id="nRsvp">0</span></button>
+    </div>
+    <a class="btn btn-primary btn-sm" href="../templates/" id="newBtn"><svg class="icon"><use href="#i-plus"/></svg><span data-i18n="d.new"></span></a>
   </div>
   <section class="view" id="view" role="tabpanel"></section>
 </main>
@@ -108,10 +141,14 @@ td.num{font-variant-numeric:tabular-nums lining-nums}
 <script>
 const I18N = {
   bm: {
-    "d.page": "Papan Pemuka · Undangan Hati", "d.eyebrow": "Papan pemuka", "d.hello": "Hai, {name}", "d.sub": "Urus kad jemputan dan senarai RSVP anda di sini.",
-    "d.new": "Kad Baharu", "d.tabCards": "Kad Saya", "d.tabRsvp": "RSVP",
+    "d.page": "Papan Pemuka · Undangan Hati", "d.eyebrow": "Papan pemuka", "d.hello": "Hai, {name} 👋", "d.sub": "Kad jemputan, RSVP, vendor dan bayaran — semua majlis anda di satu tempat.",
+    "d.new": "Majlis Baharu", "d.tabCards": "Majlis Saya",
+    "d.next": "Majlis seterusnya", "d.days": "hari lagi", "d.day1": "hari lagi", "d.today": "Hari ini! 🎉", "d.past": "Sudah berlalu", "d.daysS": "{n} hari lagi",
+    "d.manage": "Urus Majlis", "d.mCard": "Kad", "d.mRsvp": "RSVP", "d.mPay": "Bayaran", "d.mTask": "Senarai semak", "d.rsvpOffS": "Dimatikan",
+    "d.paxS": "{r} jawapan · {p} hadir", "d.payNone": "Tiada vendor", "d.taskNone": "Belum mula",
+    "d.dueAlert": "⏰ {n} bayaran perlu dibuat dalam 14 hari", "d.overAlert": "⚠️ {n} bayaran sudah lewat", "d.allGood": "✓ Tiada bayaran tertunggak", "d.tabRsvp": "RSVP",
     "d.sCards": "Jumlah kad", "d.sPub": "Diterbitkan", "d.sRsvp": "Jawapan RSVP", "d.sPax": "Tetamu hadir",
-    "d.emptyT": "Belum ada kad lagi", "d.emptyS": "Pilih templat dan cipta kad pertama anda dalam beberapa minit.",
+    "d.emptyT": "Belum ada majlis lagi", "d.emptyS": "Pilih templat kad jemputan untuk mula. Selepas itu, urus vendor, bayaran dan senarai semak majlis anda di sini.",
     "d.pick": "Pilih Templat", "d.seed": "Muat data contoh", "d.seeded": "Data contoh dimuatkan",
     "d.edit": "Sunting", "d.share": "Kongsi", "d.publish": "Terbitkan", "d.view": "Lihat kad", "d.rsvps": "Lihat RSVP", "d.dup": "Salin kad", "d.del": "Padam",
     "d.delT": "Padam “{n}”?", "d.delS": "Kad dan semua RSVP akan dipadam. Tindakan ini tidak boleh dibatalkan.", "d.deleted": "Kad dipadam",
@@ -123,10 +160,14 @@ const I18N = {
     "d.share1": "Kongsi kad", "d.rsvpOff": "RSVP dimatikan untuk kad ini."
   },
   en: {
-    "d.page": "Dashboard · Undangan Hati", "d.eyebrow": "Dashboard", "d.hello": "Hi, {name}", "d.sub": "Manage your invitation cards and RSVP lists here.",
-    "d.new": "New Card", "d.tabCards": "My Cards", "d.tabRsvp": "RSVP",
+    "d.page": "Dashboard · Undangan Hati", "d.eyebrow": "Dashboard", "d.hello": "Hi, {name} 👋", "d.sub": "Invitations, RSVPs, vendors and payments — all your events in one place.",
+    "d.new": "New Event", "d.tabCards": "My Events",
+    "d.next": "Next event", "d.days": "days to go", "d.day1": "day to go", "d.today": "Today! 🎉", "d.past": "Passed", "d.daysS": "{n} days to go",
+    "d.manage": "Manage Event", "d.mCard": "Card", "d.mRsvp": "RSVP", "d.mPay": "Payments", "d.mTask": "Checklist", "d.rsvpOffS": "Off",
+    "d.paxS": "{r} replies · {p} coming", "d.payNone": "No vendors", "d.taskNone": "Not started",
+    "d.dueAlert": "⏰ {n} payments due in the next 14 days", "d.overAlert": "⚠️ {n} payments are overdue", "d.allGood": "✓ No payments due", "d.tabRsvp": "RSVP",
     "d.sCards": "Total cards", "d.sPub": "Published", "d.sRsvp": "RSVP replies", "d.sPax": "Guests attending",
-    "d.emptyT": "No cards yet", "d.emptyS": "Pick a template and create your first card in minutes.",
+    "d.emptyT": "No events yet", "d.emptyS": "Pick an invitation template to start. Then manage your vendors, payments and checklist here.",
     "d.pick": "Choose a Template", "d.seed": "Load sample data", "d.seeded": "Sample data loaded",
     "d.edit": "Edit", "d.share": "Share", "d.publish": "Publish", "d.view": "View card", "d.rsvps": "View RSVPs", "d.dup": "Duplicate", "d.del": "Delete",
     "d.delT": "Delete “{n}”?", "d.delS": "The card and all its RSVPs will be deleted. This can't be undone.", "d.deleted": "Card deleted",
@@ -148,44 +189,82 @@ let rCard = params.get('c') || '', rFilter = 'all', rQuery = '';
 const cardName = c => [c.names.a, c.names.b].filter(Boolean).join(' & ') || '—';
 const when = ts => new Intl.DateTimeFormat(UH.lang === 'en' ? 'en-GB' : 'ms-MY', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(ts));
 
-function renderStats() {
+const today = D.today();
+function sorted() {
+  const list = D.cards.list();
+  const up = list.filter(c => c.date >= today).sort((x, y) => x.date.localeCompare(y.date));
+  const past = list.filter(c => c.date < today).sort((x, y) => y.date.localeCompare(x.date));
+  return [...up, ...past];
+}
+const countdown = c => { const n = D.daysBetween(today, c.date); return n > 0 ? t('d.daysS', { n }) : n === 0 ? t('d.today') : t('d.past'); };
+const enc = encodeURIComponent;
+
+function renderHeader() {
   const list = D.cards.list();
   const all = list.flatMap(c => D.rsvps.list(c.id));
-  const pax = all.reduce((s, r) => s + (r.attend === 'yes' ? r.pax : 0), 0);
-  $('#stats').innerHTML = [
-    ['💌', 'var(--blush-soft)', list.length, 'd.sCards'],
-    ['✅', 'var(--ok-soft)', list.filter(c => c.status === 'published').length, 'd.sPub'],
-    ['📋', 'var(--gold-soft)', all.length, 'd.sRsvp'],
-    ['👥', 'var(--lav-soft)', pax, 'd.sPax']
-  ].map(([e, c, n, k]) => `<div class="stat"><i style="--c:${c}">${e}</i><div><b>${n}</b><span>${t(k)}</span></div></div>`).join('');
   $('#nCards').textContent = list.length;
   $('#nRsvp').textContent = all.length;
   const a = UH.auth.get();
   $('#hello').textContent = t('d.hello', { name: (a?.name || '').split(' ')[0] });
+  $('#newBtn').hidden = !list.length;
+
+  const next = sorted().find(c => c.date >= today);
+  if (!next) { $('#hero').innerHTML = ''; return; }
+  const s = D.planStats(D.planner.get(next.id));
+  const n = D.daysBetween(today, next.date), pub = next.status === 'published';
+  const soon = s.due.length - s.overdue;
+  $('#hero').innerHTML = `<section class="hero" aria-labelledby="heroT">
+    <div class="uc-mini">${UHCard.thumb(next)}</div>
+    <div>
+      <span class="kick">${t('d.next')}</span>
+      <h2 id="heroT">${esc(cardName(next))}</h2>
+      <div class="meta"><span>${t('ev.' + next.event)}</span><span><svg class="icon"><use href="#i-cal"/></svg>${esc(UHCard.fmtDate(next.date, UH.lang, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))}</span>
+        <span class="badge ${pub ? 'badge-ok' : 'badge-grey'}">${t('st.' + next.status)}</span></div>
+      <div class="cd">${n === 0 ? `<b>${t('d.today')}</b>` : `<b>${n}</b><span>${t(n === 1 ? 'd.day1' : 'd.days')}</span>`}</div>
+      ${s.overdue ? `<div class="halert err">${t('d.overAlert', { n: s.overdue })}</div>` : soon ? `<div class="halert">${t('d.dueAlert', { n: soon })}</div>` : ''}
+      <div class="hacts">
+        <a class="btn btn-primary" href="../planner/?c=${enc(next.id)}">📋 ${t('d.manage')}</a>
+        <a class="btn btn-ghost" href="../editor/?c=${enc(next.id)}"><svg class="icon"><use href="#i-edit"/></svg>${t('d.edit')}</a>
+        <a class="btn btn-ghost" href="../${pub ? 'share' : 'checkout'}/?c=${enc(next.id)}">${pub ? `<svg class="icon"><use href="#i-share"/></svg>${t('d.share')}` : t('d.publish')}</a>
+      </div>
+    </div></section>`;
+}
+
+function eventRow(c, i) {
+  const pub = c.status === 'published', past = c.date < today;
+  const rs = D.rsvps.list(c.id), pax = rs.reduce((n, r) => n + (r.attend === 'yes' ? r.pax : 0), 0);
+  const s = D.planStats(D.planner.get(c.id));
+  const met = (label, val, extra = '', cls = '') => `<div class="met ${cls}"><span>${label}</span><b>${val}</b>${extra}</div>`;
+  return `<article class="erow ${past ? 'past' : ''}" style="animation-delay:${i * .05}s">
+    <div class="uc-mini">${UHCard.thumb(c)}</div>
+    <div class="body">
+      <div class="etop"><div class="tx"><h3>${esc(cardName(c))}</h3>
+        <div class="meta"><span>${t('ev.' + c.event)}</span><span><svg class="icon"><use href="#i-cal"/></svg>${esc(UHCard.fmtDate(c.date, UH.lang, { day: 'numeric', month: 'short', year: 'numeric' }))}</span><span class="cdn">${countdown(c)}</span></div></div>
+        <span class="badge ${pub ? 'badge-ok' : 'badge-grey'}">${t('st.' + c.status)}</span></div>
+      <div class="mets">
+        ${met(t('d.mCard'), (pub ? '✓ ' : '') + t('st.' + c.status) + (c.plan ? ' · 👑' : ''))}
+        ${met(t('d.mRsvp'), c.features?.rsvp ? t('d.paxS', { r: rs.length, p: pax }) : t('d.rsvpOffS'))}
+        ${met(t('d.mPay'), s.vendors ? s.pct + '% · ' + s.vendors + ' vendor' : t('d.payNone'), s.vendors ? `<div class="mbar"><i style="width:${s.pct}%"></i></div>` : '', s.overdue ? 'warn' : '')}
+        ${met(t('d.mTask'), s.tasks ? s.done + '/' + s.tasks : t('d.taskNone'), s.tasks ? `<div class="mbar"><i style="width:${Math.round(s.done / s.tasks * 100)}%"></i></div>` : '')}
+      </div>
+      <div class="eacts">
+        <a class="btn btn-primary btn-sm" href="../planner/?c=${enc(c.id)}">📋 ${t('d.manage')}</a>
+        <a class="btn btn-ghost btn-sm" href="../editor/?c=${enc(c.id)}"><svg class="icon"><use href="#i-edit"/></svg>${t('d.edit')}</a>
+        <a class="btn btn-ghost btn-sm" href="../${pub ? 'share' : 'checkout'}/?c=${enc(c.id)}">${pub ? `<svg class="icon"><use href="#i-share"/></svg>${t('d.share')}` : t('d.publish')}</a>
+        <div class="more"><button class="icon-btn" type="button" data-more="${esc(c.id)}" aria-haspopup="true" aria-expanded="false" aria-label="More"><span aria-hidden="true" style="font-size:20px;line-height:1">⋯</span></button></div>
+      </div>
+    </div></article>`;
 }
 
 function renderCards() {
-  const list = D.cards.list();
+  const list = sorted();
   if (!list.length) {
     $('#view').innerHTML = `<div class="empty panel"><div class="big">💌</div><h3>${t('d.emptyT')}</h3><p>${t('d.emptyS')}</p>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn btn-primary" href="../templates/">${t('d.pick')}</a>
       <button class="btn btn-ghost" type="button" id="seed">${t('d.seed')}</button></div></div>`;
     return;
   }
-  $('#view').innerHTML = `<div class="cgrid">${list.map((c, i) => {
-    const pub = c.status === 'published', n = D.rsvps.list(c.id).length;
-    return `<article class="ccard" style="animation-delay:${i * .05}s">
-      <div class="th"><span class="badge ${pub ? 'badge-ok' : 'badge-grey'}">${t('st.' + c.status)}</span>${UHCard.thumb(c)}</div>
-      <div class="bd"><h3>${esc(cardName(c))}</h3>
-        <div class="meta"><span>${t('ev.' + c.event)}</span><span><svg class="icon"><use href="#i-cal"/></svg>${esc(UHCard.fmtDate(c.date, UH.lang, { day: 'numeric', month: 'short', year: 'numeric' }))}</span>
-        ${c.features?.rsvp ? `<span><svg class="icon"><use href="#i-users"/></svg>${n} RSVP</span>` : ''}${c.plan ? `<span>👑 ${t('plan.' + c.plan)}</span>` : ''}</div></div>
-      <div class="ft">
-        <a class="btn btn-ghost" href="../editor/?c=${encodeURIComponent(c.id)}"><svg class="icon"><use href="#i-edit"/></svg>${t('d.edit')}</a>
-        <a class="btn btn-primary" href="../${pub ? 'share' : 'checkout'}/?c=${encodeURIComponent(c.id)}">${pub ? `<svg class="icon"><use href="#i-share"/></svg>${t('d.share')}` : t('d.publish')}</a>
-        <div class="more"><button class="icon-btn" type="button" data-more="${esc(c.id)}" aria-haspopup="true" aria-expanded="false" aria-label="More"><span aria-hidden="true" style="font-size:20px;line-height:1">⋯</span></button></div>
-      </div></article>`;
-  }).join('')}
-    <a class="newcard" href="../templates/"><i><svg class="icon"><use href="#i-plus"/></svg></i>${t('d.newCard')}</a></div>`;
+  $('#view').innerHTML = `<div class="elist">${list.map(eventRow).join('')}</div>`;
 }
 
 function openMore(btn) {
@@ -249,7 +328,7 @@ function exportCsv() {
 }
 
 async function render(withLoader) {
-  renderStats();
+  renderHeader();
   const done = withLoader ? UH.showLocal($('#view')) : null;
   if (tab === 'cards') renderCards(); else renderRsvp();
   $$('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));

@@ -114,3 +114,8 @@
 .uc-thumb .t-l{position:relative;width:48px;height:1px;background:var(--uc-ac);margin:10px 0 8px}
 .uc-thumb .t-d{position:relative;font-family:var(--uc-serif);font-size:10.5px;letter-spacing:.14em}
 .uc-thumb .t-ph{position:relative;width:58px;height:58px;border-radius:50%;object-fit:cover;margin-bottom:8px;border:2px solid var(--uc-ac)}
+
+/* small version of a thumb: renders at full size and scales down, so nothing gets cropped.
+   <div class="uc-mini" style="--k:.5">${UHCard.thumb(card)}</div>  (--k = scale, 1 = 220px wide) */
+.uc-mini{--k:.5;position:relative;flex:none;width:calc(220px * var(--k));height:calc(300.7px * var(--k));border-radius:calc(18px * var(--k) + 4px);overflow:hidden}
+.uc-mini > .uc-thumb{position:absolute;top:0;left:0;width:220px;aspect-ratio:auto;height:300.7px;transform:scale(var(--k));transform-origin:0 0}
