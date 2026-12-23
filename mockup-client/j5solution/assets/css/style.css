@@ -276,7 +276,7 @@ main:focus { outline: none; }
    Clicks pass through it. */
 body::after, .welcome::after {
   content: ""; position: fixed; inset: 0; z-index: 110; pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='260'%3E%3Ctext x='190' y='138' transform='rotate(-25 190 130)' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='34' letter-spacing='2' fill='%23809199' fill-opacity='.24'%3EMOCKUP ONLY%3C/text%3E%3C/svg%3E") center / 380px 260px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='260'%3E%3Ctext x='190' y='138' transform='rotate(-25 190 130)' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='34' letter-spacing='2' fill='%23809199' fill-opacity='.24'%3E%3Ctspan x='190'%3EMOCKUP ONLY%3C/tspan%3E%3Ctspan x='190' dy='30' font-size='22' letter-spacing='1'%3E- By nazrin-%3C/tspan%3E%3C/text%3E%3C/svg%3E") center / 380px 260px;
   print-color-adjust: exact; -webkit-print-color-adjust: exact;
 }
 .welcome { position: fixed; }
