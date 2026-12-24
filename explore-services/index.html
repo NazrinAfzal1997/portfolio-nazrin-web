@@ -48,6 +48,8 @@ body{
   position:fixed; inset:0; pointer-events:none; opacity:.05;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
+/* full-page background colour per tab (desktop only), painted by the pixel-wave script */
+.pixels{ display:none; position:fixed; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; }
 a{ color:inherit; text-decoration:none; }
 :focus-visible{ outline:2px solid var(--gold); outline-offset:3px; border-radius:12px; }
 
@@ -355,6 +357,7 @@ main{ position:relative; width:100%; max-width:440px; }
 .tabs{ display:none; }
 
 @media (min-width: 900px){
+  .pixels{ display:block; }
   body{ align-items:center; min-height:100vh; padding:48px 32px; }
   main{
     max-width:980px;
@@ -415,6 +418,39 @@ main{ position:relative; width:100%; max-width:440px; }
     content:""; position:absolute; inset:10px;
     border:1px solid rgba(212,175,55,.10);
     border-radius:15px; pointer-events:none;
+  }
+
+  /* card + tab bar follow the open tab's colour (data-theme set by script; backgrounds are in THEMES).
+     Gold stays for buttons and numbers. Portfolio keeps the default black and gold. */
+  .tabs, .tab{ transition:background 400ms var(--ease), color 250ms var(--ease),
+                          border-color 400ms var(--ease), box-shadow 250ms var(--ease); }
+  [data-theme="tazkirah"]{
+    --accent:#4FD1A5; --accent-rgb:79,209,165;
+    --card-hi:#103A2F; --card-lo:#061B16;
+    --bg:#04140F; --surface:#07211A; --line:rgba(79,209,165,.20);
+    --ink-body:#AFC4BB; --ink-faint:#86A096;
+  }
+  [data-theme="projects"]{
+    --accent:#7FAEFF; --accent-rgb:127,174,255;
+    --card-hi:#17295A; --card-lo:#080F26;
+    --bg:#060C1F; --surface:#0B1638; --line:rgba(127,174,255,.20);
+    --ink-body:#B0BBD3; --ink-faint:#8995B3;
+  }
+  .deck[data-theme]:not([data-theme="portfolio"]){
+    color:var(--ink-body);
+    border-color:rgba(var(--accent-rgb),.55);
+    background:
+      linear-gradient(115deg, transparent 38%, rgba(255,255,255,.04) 50%, transparent 62%),
+      radial-gradient(90% 70% at 0% 0%, rgba(var(--accent-rgb),.12), transparent 60%),
+      linear-gradient(160deg, var(--card-hi), var(--card-lo));
+    box-shadow:0 40px 80px -40px rgba(0,0,0,.95), 0 0 60px -30px rgba(var(--accent-rgb),.45);
+  }
+  .deck[data-theme]:not([data-theme="portfolio"])::after{ border-color:rgba(var(--accent-rgb),.14); }
+  .tabs[data-theme]:not([data-theme="portfolio"]) .tab{ border-color:rgba(var(--accent-rgb),.28); }
+  .tabs[data-theme]:not([data-theme="portfolio"]) .tab:hover{ background:rgba(var(--accent-rgb),.14); color:var(--accent); }
+  .tabs[data-theme]:not([data-theme="portfolio"]) .tab[aria-selected="true"]{
+    background:var(--accent); border-color:var(--accent); color:#0B0A08;
+    box-shadow:0 6px 20px -6px rgba(var(--accent-rgb),.55);
   }
   .deck .fade{ animation:none; opacity:1; transform:none; }
 
@@ -497,6 +533,7 @@ main{ position:relative; width:100%; max-width:440px; }
 </style>
 </head>
 <body>
+<canvas class="pixels" id="pixels" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
 
 <main>
@@ -708,15 +745,124 @@ main{ position:relative; width:100%; max-width:440px; }
 })();
 </script>
 <script>
+/* Pixel-wave background: switching tabs sweeps the whole page to that tab's colour.
+   Portfolio has no entry in THEMES: its pixels are cleared, showing the normal page background. */
+var pixelWave = (function(){
+  var THEMES = {                      /* base colour, glow at the top, flash on the wave's edge */
+    tazkirah: { base:'#062A22', glow:'#0F5A47', crest:'#4FD1A5' },
+    projects: { base:'#0A1533', glow:'#1F418F', crest:'#7FAEFF' }
+  };
+  var GOLD = '#D4AF37';
+  var TOTAL = 700, CELL_MS = 240;    /* whole wave, and how long one pixel takes to turn */
+
+  var cv = document.getElementById('pixels');
+  var ctx = cv.getContext && cv.getContext('2d');
+  if (!ctx) return { show:function(){}, sweep:function(){} };
+  var now = null, raf = 0;
+
+  function layer(){
+    var c = document.createElement('canvas');
+    c.width = cv.width; c.height = cv.height;
+    return c;
+  }
+
+  function render(id){                /* finished background for a tab */
+    var c = layer(), g = c.getContext('2d'), t = THEMES[id], w = c.width, h = c.height;
+    if (!t) return c;
+    g.fillStyle = t.base; g.fillRect(0, 0, w, h);
+    g.translate(w / 2, 0); g.scale(w * .75, h * .85);
+    var r = g.createRadialGradient(0, 0, 0, 0, 0, 1);
+    r.addColorStop(0, t.glow); r.addColorStop(1, t.base);
+    g.fillStyle = r; g.beginPath(); g.arc(0, 0, 1, 0, Math.PI * 2); g.fill();
+    return c;
+  }
+
+  function show(id){                  /* no animation */
+    cancelAnimationFrame(raf);
+    now = id;
+    cv.width = window.innerWidth;     /* also clears the canvas; 1x is plenty for a soft gradient and keeps the wave fast */
+    cv.height = window.innerHeight;
+    ctx.drawImage(render(id), 0, 0);
+  }
+
+  function sweep(id, dir){            /* dir 1: right to left, -1: left to right (same way the card flips) */
+    cancelAnimationFrame(raf);
+    now = id;
+    var to = render(id);
+
+    var size = Math.max(8, Math.round(cv.width / 120));
+    var cols = Math.ceil(cv.width / size), rows = Math.ceil(cv.height / size);
+
+    /* one flat colour per pixel, read from a tiny copy of the finished background */
+    var tiny = document.createElement('canvas');
+    tiny.width = cols; tiny.height = rows;
+    var tg = tiny.getContext('2d', { willReadFrequently:true });
+    tg.drawImage(to, 0, 0, cols, rows);
+    var rgba = tg.getImageData(0, 0, cols, rows).data;
+    var crest = ((THEMES[id] || {}).crest || GOLD).match(/\w\w/g).map(function(v){ return parseInt(v, 16); });
+
+    var cells = [], lo = Infinity, hi = -Infinity;
+    for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++){
+      var d = (dir > 0 ? cols - 1 - x : x) / cols
+            + .07 * Math.sin(y / rows * 7) + .035 * Math.sin(y / rows * 17 + 1)
+            + .10 * Math.random();
+      lo = Math.min(lo, d); hi = Math.max(hi, d);
+      cells.push({ x:x * size, y:y * size, d:d, i:(y * cols + x) * 4, done:false });
+    }
+    cells.forEach(function(c){ c.d = (c.d - lo) / (hi - lo) * (TOTAL - CELL_MS); });
+
+    var start = performance.now();
+    function frame(){
+      var t = performance.now() - start;
+      if (t >= TOTAL){
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        ctx.drawImage(to, 0, 0);
+        return;
+      }
+      for (var i = 0; i < cells.length; i++){
+        var c = cells[i], k = (t - c.d) / CELL_MS;
+        if (k <= 0 || c.done) continue;
+        if (k >= 1){ k = 1; c.done = true; }
+        var w = Math.min(size, cv.width - c.x), h = Math.min(size, cv.height - c.y);
+        /* the new colour grows from the middle of the pixel, over whatever was painted before
+           (so a new wave can also interrupt a running one) */
+        var grow = 1 - Math.pow(1 - k, 3);
+        var ix = Math.round(w * (1 - grow) / 2), iy = Math.round(h * (1 - grow) / 2);
+        var sw = w - ix * 2, sh = h - iy * 2;
+        if (sw < 1 || sh < 1) continue;
+        var a = .38 * Math.sin(Math.PI * k), j = c.i;      /* a = how bright the flash is */
+        if (rgba[j + 3]){
+          ctx.fillStyle = 'rgb(' + [0, 1, 2].map(function(n){
+            return Math.round(rgba[j + n] * (1 - a) + crest[n] * a);
+          }).join() + ')';
+        } else {                                           /* Portfolio: see-through */
+          ctx.clearRect(c.x + ix, c.y + iy, sw, sh);
+          ctx.fillStyle = 'rgba(' + crest.join() + ',' + (k < 1 ? a.toFixed(3) : 0) + ')';
+        }
+        ctx.fillRect(c.x + ix, c.y + iy, sw, sh);
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    raf = requestAnimationFrame(frame);
+  }
+
+  window.addEventListener('resize', function(){ if (now) show(now); });
+  return { show:show, sweep:sweep };
+})();
+</script>
+<script>
 (function(){
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
   var deck = document.getElementById('deck');
+  var bar = document.querySelector('.tabs');
   var desktop = window.matchMedia('(min-width: 900px)');
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   var current = 'portfolio', busy = false;
 
   function select(id, focus){
     current = id;
+    deck.setAttribute('data-theme', id);   // during a flip this lands while the card is edge-on
+    bar.setAttribute('data-theme', id);
     tabs.forEach(function(t){
       var on = t.getAttribute('aria-controls') === id;
       t.setAttribute('aria-selected', on);
@@ -738,11 +884,13 @@ main{ position:relative; width:100%; max-width:440px; }
   function go(id, focus){
     if (id === current || busy) return;
     try { history.replaceState(null, '', '#' + id); } catch(e){}
-    if (!desktop.matches || calm.matches || !deck.animate){ select(id, focus); return; }
+    if (!desktop.matches || calm.matches || !deck.animate){ select(id, focus); pixelWave.show(id); return; }
 
     busy = true;
     var dir = indexOf(id) > indexOf(current) ? 1 : -1;   // forward flips left, back flips right
+    pixelWave.sweep(id, dir);
     // update the tab pills right away so the click feels instant
+    bar.setAttribute('data-theme', id);
     tabs.forEach(function(t){ t.setAttribute('aria-selected', t.getAttribute('aria-controls') === id); });
 
     /* Coin flip in two halves that join seamlessly at the edge-on moment:
@@ -783,6 +931,7 @@ main{ position:relative; width:100%; max-width:440px; }
 
   var start = location.hash.slice(1);
   select(tabs.some(function(t){ return t.getAttribute('aria-controls') === start; }) ? start : 'portfolio');
+  pixelWave.show(current);
 })();
 </script>
 <script>
